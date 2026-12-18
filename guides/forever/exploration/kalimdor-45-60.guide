@@ -16,7 +16,10 @@ zone map 1414
 # the Era frame it equals); area levels are AreaTable.ExplorationLevel; flight
 # masters come from data/forever/travel.json. Zone order and travel lines are
 # tools/lib/exploration/spec.js; inside a zone the areas are a shortest tour
-# from where you arrive towards the next zone.
+# from where you arrive towards the next zone. Only the areas a zone's Explore
+# achievement counts are listed (the Legacy Explorer challenge: Achievement,
+# CriteriaTree, Criteria), each with its criterion (`achievement <id> criteria
+# <n>`) and the other areas that criterion takes, written "A / B".
 
 step Tanaris (1/3)
   zone Tanaris
@@ -25,58 +28,58 @@ step Tanaris (1/3)
   note "Tanaris is south of Dustwallow Marsh and Thousand Needles. Gadgetzan is a neutral goblin town."
   note "Flight path here: Gadgetzan (Bera Stonehammer)." only Alliance
   note "Flight path here: Gadgetzan (Bulkrek Ragefist)." only Horde
-  explore 39.9,28.4 "Sandsorrow Watch"
-  explore 37.4,12.7 "Zul'Farrak"
-  explore 51.1,27.3 "Gadgetzan"
-  explore 59.9,24.7 "Noonshade Ruins"
-  explore 66.9,21.3 "Steamwheedle Port"
-  explore 66.9,33.3 "Zalashji's Den"
-  explore 59.6,37.8 "Waterspring Field"
+  explore 39.9,28.4 "Sandsorrow Watch" achievement 851 criteria 15
+  explore 37.4,12.7 "Zul'Farrak" achievement 851 criteria 11
+  explore 51.1,27.3 "Gadgetzan" achievement 851 criteria 18
+  explore 59.9,24.7 "Noonshade Ruins" achievement 851 criteria 4
+  explore 66.9,21.3 "Steamwheedle Port" achievement 851 criteria 13
+  explore 66.9,33.3 "Zalashji's Den" achievement 851 criteria 19
+  explore 59.6,37.8 "Waterspring Field" achievement 851 criteria 9
 
 step Tanaris (2/3)
   zone Tanaris
-  explore 53.1,45.7 "Broken Pillar"
-  explore 45.7,42.7 "Abyssal Sands"
-  explore 34.7,45.7 "The Noxious Lair"
-  explore 41.9,56.1 "Dunemaul Compound"
-  explore 64.1,49.4 "Caverns of Time"
-  explore 71.6,47.2 "Lost Rigger Cove"
-  explore 62.4,59.5 "Southbreak Shore"
+  explore 53.1,45.7 "Broken Pillar" achievement 851 criteria 1
+  explore 45.7,42.7 "Abyssal Sands" achievement 851 criteria 16
+  explore 34.7,45.7 "The Noxious Lair" achievement 851 criteria 6
+  explore 41.9,56.1 "Dunemaul Compound" achievement 851 criteria 7
+  explore 64.1,49.4 "Caverns of Time" achievement 851 criteria 20
+  explore 71.6,47.2 "Lost Rigger Cove" achievement 851 criteria 5
+  explore 62.4,59.5 "Southbreak Shore" achievement 851 criteria 17
 
 step Tanaris (3/3)
   zone Tanaris
-  explore 54.4,70.7 "The Gaping Chasm"
-  explore 62.68,72.79 "Land's End Beach"
-  explore 46.7,65.1 "Eastmoon Ruins"
-  explore 40.2,71.5 "Southmoon Ruins"
-  explore 36.9,80.5 "Valley of the Watchers"
-  explore 30.7,62.5 "Thistleshrub Valley"
+  explore 54.4,70.7 "The Gaping Chasm" achievement 851 criteria 8
+  explore 62.68,72.79 "Land's End Beach" achievement 851 criteria 12
+  explore 46.7,65.1 "Eastmoon Ruins" achievement 851 criteria 14
+  explore 40.2,71.5 "Southmoon Ruins" achievement 851 criteria 2
+  explore 36.9,80.5 "Valley of the Watchers" achievement 851 criteria 3
+  explore 30.7,62.5 "Thistleshrub Valley" achievement 851 criteria 10
 
 step Un'Goro Crater
   zone Un'Goro Crater
   tip 7 areas to discover here, levels 48-55.
   note "From western Tanaris take the path down into Un'Goro Crater. Marshal's Refuge in the north is a neutral camp."
   note "Flight path here: Marshal's Refuge (Gryfe)."
-  explore 69.6,63.2 "The Marshlands"
-  explore 76.88,38.92 "Ironstone Plateau"
-  explore 50.6,20.6 "Lakkari Tar Pits"
-  explore 50.4,49.8 "Fire Plume Ridge"
-  explore 51.6,80.1 "The Slithering Scar"
-  explore 37.2,74.1 "Terror Run"
-  explore 30.2,50.1 "Golakka Hot Springs"
+  explore 69.6,63.2 "The Marshlands" achievement 854 criteria 4
+  explore 76.88,38.92 "Ironstone Plateau" achievement 854 criteria 7
+  explore 50.6,20.6 "Lakkari Tar Pits" achievement 854 criteria 6
+  explore 50.4,49.8 "Fire Plume Ridge" achievement 854 criteria 5
+  explore 51.6,80.1 "The Slithering Scar" achievement 854 criteria 3
+  explore 37.2,74.1 "Terror Run" achievement 854 criteria 1
+  explore 30.2,50.1 "Golakka Hot Springs" achievement 854 criteria 2
 
 step Silithus
   zone Silithus
-  tip 6 areas to discover here, level 55. For the Legacy challenge, Valor's Rest counts the same as Southwind Village, and Cenarion Hold the same as Twilight Base Camp: skip those two if your Legacy page already shows Valor's Rest and Cenarion Hold done.
+  tip 6 areas to discover here, level 55.
   note "Silithus is west of Un'Goro Crater, through the pass in its north-west. Cenarion Hold is neutral."
   note "Flight path here: Cenarion Hold (Cloud Skydancer)." only Alliance
   note "Flight path here: Cenarion Hold (Runk Windtamer)." only Horde
-  explore 62.4,53.1 "Southwind Village"
-  explore 50.2,48.5 "Twilight Base Camp"
-  explore 57.1,80.5 "Hive'Regal"
-  explore 28.9,95.1 "The Scarab Wall"
-  explore 24.7,58.4 "Hive'Zora"
-  explore 23.2,17.6 "The Crystal Vale"
+  explore 62.4,53.1 "Southwind Village / Valor's Rest" achievement 856 criteria 2 -- any one of these names counts
+  explore 48.8,36.7 "Twilight Base Camp / Cenarion Hold / The Swarming Pillar" achievement 856 criteria 1 -- any one of these names counts
+  explore 23.2,17.6 "The Crystal Vale" achievement 856 criteria 3
+  explore 24.7,58.4 "Hive'Zora" achievement 856 criteria 5
+  explore 28.9,95.1 "The Scarab Wall / The Scarab Dais" achievement 856 criteria 4 -- any one of these names counts
+  explore 57.1,80.5 "Hive'Regal / Bronzebeard Encampment" achievement 856 criteria 6 -- any one of these names counts
 
 step Azshara (1/3)
   zone Azshara
@@ -85,31 +88,31 @@ step Azshara (1/3)
   note "Fly to Valormok if you have it, otherwise to Splintertree Post, and walk east out of Ashenvale into Azshara." only Horde
   note "Flight path here: Talrendis Point (Jarrodenus)." only Alliance
   note "Flight path here: Valormok (Kroum)." only Horde
-  explore 20.7,60.3 "Haldarr Encampment"
-  explore 21.5,50.5 "Valormok" -- Horde town: Alliance characters only need to touch its edge (guards)
-  explore 36.7,54.3 "Ruins of Eldarath"
-  explore 45.7,46 "The Shattered Strand"
-  explore 37.7,37.4 "Timbermaw Hold"
-  explore 46.9,28.4 "Ursolan"
-  explore 60.9,28.8 "Thalassian Base Camp"
+  explore 20.7,60.3 "Haldarr Encampment" achievement 852 criteria 16
+  explore 21.5,50.5 "Valormok" achievement 852 criteria 5 -- Horde town: Alliance characters only need to touch its edge (guards)
+  explore 36.7,54.3 "Ruins of Eldarath" achievement 852 criteria 17
+  explore 45.7,46 "The Shattered Strand" achievement 852 criteria 8
+  explore 37.7,37.4 "Timbermaw Hold / Blackmaw Hold" achievement 852 criteria 4 -- any one of these names counts
+  explore 46.9,28.4 "Ursolan" achievement 852 criteria 3
+  explore 60.9,28.8 "Thalassian Base Camp" achievement 852 criteria 13
 
 step Azshara (2/3)
   zone Azshara
-  explore 57.9,18 "Legashi Encampment"
-  explore 66.12,9.07 "Jagged Reef"
-  explore 76.6,19.5 "Bitter Reaches"
-  explore 88.3,30.3 "Tower of Eldara"
-  explore 76.6,41.2 "Temple of Arkkoran"
-  explore 58.9,54.6 "Bay of Storms"
-  explore 58.4,71.9 "Southridge Beach"
+  explore 57.9,18 "Legashi Encampment" achievement 852 criteria 2
+  explore 66.12,9.07 "Jagged Reef" achievement 852 criteria 9
+  explore 76.6,19.5 "Bitter Reaches" achievement 852 criteria 12
+  explore 88.3,30.3 "Tower of Eldara" achievement 852 criteria 14
+  explore 76.6,41.2 "Temple of Arkkoran" achievement 852 criteria 15
+  explore 58.9,54.6 "Bay of Storms" achievement 852 criteria 11
+  explore 58.4,71.9 "Southridge Beach" achievement 852 criteria 10
 
 step Azshara (3/3)
   zone Azshara
-  explore 70.6,85 "Ravencrest Monument"
-  explore 58.1,91.7 "The Ruined Reaches"
-  explore 43.2,80.1 "Lake Mennar"
-  explore 29.4,71.5 "Forlorn Ridge"
-  explore 17.5,74.9 "Shadowsong Shrine"
+  explore 70.6,85 "Ravencrest Monument" achievement 852 criteria 6
+  explore 58.1,91.7 "The Ruined Reaches" achievement 852 criteria 19
+  explore 43.2,80.1 "Lake Mennar" achievement 852 criteria 18
+  explore 29.4,71.5 "Forlorn Ridge" achievement 852 criteria 7
+  explore 17.5,74.9 "Shadowsong Shrine" achievement 852 criteria 1
 
 step Felwood (1/2)
   zone Felwood
@@ -117,21 +120,21 @@ step Felwood (1/2)
   note "Felwood is north of Ashenvale."
   note "Flight path here: Talonbranch Glade (Mishellena)." only Alliance
   note "Flight path here: Bloodvenom Post (Brakkar)." only Horde
-  explore 57.6,87.9 "Morlos'Aran"
-  explore 51.6,79.7 "Emerald Sanctuary"
-  explore 49.2,91.3 "Deadwood Village"
-  explore 41.2,82.7 "Jadefire Glen"
-  explore 37.9,69.2 "Ruins of Constellas"
-  explore 36.4,59.9 "Jaedenar"
+  explore 57.6,87.9 "Morlos'Aran" achievement 853 criteria 6
+  explore 51.6,79.7 "Emerald Sanctuary" achievement 853 criteria 4
+  explore 49.2,91.3 "Deadwood Village" achievement 853 criteria 5
+  explore 41.2,82.7 "Jadefire Glen" achievement 853 criteria 12
+  explore 37.9,69.2 "Ruins of Constellas" achievement 853 criteria 8
+  explore 36.4,59.9 "Jaedenar" achievement 853 criteria 3
 
 step Felwood (2/2)
   zone Felwood
-  explore 42.4,48.7 "Bloodvenom Falls"
-  explore 42.2,35.2 "Shatter Scar Vale"
-  explore 41.2,18 "Jadefire Run"
-  explore 50.1,23.6 "Irontree Woods"
-  explore 62.1,24.3 "Talonbranch Glade" -- Alliance town: Horde characters only need to touch its edge (guards)
-  explore 63.4,10.9 "Felpaw Village"
+  explore 42.4,48.7 "Bloodvenom Falls" achievement 853 criteria 1
+  explore 42.2,35.2 "Shatter Scar Vale" achievement 853 criteria 11
+  explore 41.2,18 "Jadefire Run" achievement 853 criteria 2
+  explore 50.1,23.6 "Irontree Woods" achievement 853 criteria 7
+  explore 62.1,24.3 "Talonbranch Glade" achievement 853 criteria 10 -- Alliance town: Horde characters only need to touch its edge (guards)
+  explore 63.4,10.9 "Felpaw Village / Timbermaw Hold" achievement 853 criteria 9 -- any one of these names counts
 
 step Moonglade
   zone Moonglade
@@ -139,7 +142,7 @@ step Moonglade
   note "Take the Timbermaw Hold tunnel in northern Felwood through to Moonglade (druids: Teleport: Moonglade). Nighthaven is neutral."
   note "Flight path here: Moonglade (Sindrayl)." only Alliance
   note "Flight path here: Moonglade (Faustron)." only Horde
-  explore 47.9,67.1 "Moonglade / Lake Elune'ara / Shrine of Remulos / Nighthaven" -- any one of these names counts
+  explore 47.9,67.1 "Moonglade / Lake Elune'ara / Shrine of Remulos / Nighthaven" achievement 855 criteria 1 -- any one of these names counts
 
 step Winterspring (1/2)
   zone Winterspring
@@ -147,37 +150,37 @@ step Winterspring (1/2)
   note "The other exit of the Timbermaw Hold tunnel leads into Winterspring. Everlook is a neutral goblin town with flight masters for both factions."
   note "Flight path here: Everlook (Maethrya)." only Alliance
   note "Flight path here: Everlook (Yugrek)." only Horde
-  explore 33.4,36.7 "Frostfire Hot Springs"
-  explore 40.2,43.4 "Timbermaw Post"
-  explore 49.4,12.7 "Frostsaber Rock"
-  explore 64.6,17.2 "The Hidden Grove"
-  explore 49.7,28.4 "Starfall Village"
-  explore 53.1,43.4 "Lake Kel'Theril"
-  explore 60.9,37.8 "Everlook"
+  explore 33.4,36.7 "Frostfire Hot Springs" achievement 857 criteria 6
+  explore 40.2,43.4 "Timbermaw Post" achievement 857 criteria 7
+  explore 49.4,12.7 "Frostsaber Rock" achievement 857 criteria 10
+  explore 64.6,17.2 "The Hidden Grove" achievement 857 criteria 11
+  explore 49.7,28.4 "Starfall Village" achievement 857 criteria 1
+  explore 53.1,43.4 "Lake Kel'Theril" achievement 857 criteria 2
+  explore 60.9,37.8 "Everlook" achievement 857 criteria 13
 
 step Winterspring (2/2)
   zone Winterspring
-  explore 68.4,36.7 "Winterfall Village"
-  explore 68.1,45.7 "Ice Thistle Hills"
-  explore 58.4,58 "Mazthoril"
-  explore 65.4,61.8 "Owl Wing Thicket"
-  explore 61.9,68.5 "Frostwhisper Gorge"
-  explore 57.9,83.1 "Darkwhisper Gorge"
+  explore 68.4,36.7 "Winterfall Village" achievement 857 criteria 9
+  explore 68.1,45.7 "Ice Thistle Hills" achievement 857 criteria 3
+  explore 58.4,58 "Mazthoril" achievement 857 criteria 12
+  explore 65.4,61.8 "Owl Wing Thicket" achievement 857 criteria 4
+  explore 61.9,68.5 "Frostwhisper Gorge" achievement 857 criteria 8
+  explore 57.9,83.1 "Darkwhisper Gorge" achievement 857 criteria 5
 
 step Mount Hyjal (1/2)
   zone Mount Hyjal
   tip 9 areas to discover here. Its creatures are level 54-60.
   note "Mount Hyjal is reached from Winterspring through Darkwhisper Gorge in the south. Elite demons line the gorge: Evie Whirlbrew in Everlook offers Shroud of the Winter Wilds (level 55+) for Potions of Winterspring Shrouding to ride past them safely. It is Forever's endgame leveling zone."
   note "Flight paths here: Summit of Eternity (Fayran Elthas), Tainted Foothills (Bluebell)."
-  explore 70.6,73 "Tainted Foothills" live
-  explore 50.6,59.1 "Shrine of Aviana" live
-  explore 46.2,76.8 "Felblood Scar" live
-  explore 28.8,70.6 "Malorne's Retreat" live
-  explore 13.9,49.9 "Elderwild" live
+  explore 70.6,73 "Tainted Foothills" live achievement 62356 criteria 9
+  explore 50.6,59.1 "Shrine of Aviana" live achievement 62356 criteria 7
+  explore 46.2,76.8 "Felblood Scar" live achievement 62356 criteria 4
+  explore 28.8,70.6 "Malorne's Retreat" live achievement 62356 criteria 5
+  explore 13.9,49.9 "Elderwild" live achievement 62356 criteria 3
 
 step Mount Hyjal (2/2)
   zone Mount Hyjal
-  explore 24.2,52.7 "Mourning's Rest" live
-  explore 33.8,42.3 "Cradle of Tranquility" live
-  explore 54.4,37.3 "Dae'gun" live
-  explore 78.4,35.2 "Summit of Eternity" live
+  explore 24.2,52.7 "Mourning's Rest" live achievement 62356 criteria 6
+  explore 33.8,42.3 "Cradle of Tranquility" live achievement 62356 criteria 1
+  explore 54.4,37.3 "Dae'gun" live achievement 62356 criteria 2
+  explore 78.4,35.2 "Summit of Eternity" live achievement 62356 criteria 8

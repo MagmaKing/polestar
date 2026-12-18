@@ -83,7 +83,8 @@ function laterTip(goals) {
 function exploreLine(ctx, v, o) {
 	const note = o.notes.length ? ` -- ${o.notes.join('; ')}` : '';
 	const { x, y } = o.discoveryPoint || o;
-	return `  explore ${x},${y} ${quote(P.areaLabel(o))}${ctx.live.has(v.map) ? ' live' : ''}${note}`;
+	const crit = o.criterion ? ` achievement ${o.criterion.achievement} criteria ${o.criterion.index}` : '';
+	return `  explore ${x},${y} ${quote(P.areaLabel(o))}${ctx.live.has(v.map) ? ' live' : ''}${crit}${note}`;
 }
 
 function renderGuide(ctx, guide, blocks) {
@@ -110,6 +111,8 @@ function renderGuide(ctx, guide, blocks) {
 		'(written `live` where Forever moved the map or added it, else the Era frame it equals); area levels are',
 		'AreaTable.ExplorationLevel; flight masters come from data/forever/travel.json. Zone order and travel lines are',
 		'tools/lib/exploration/spec.js; inside a zone the areas are a shortest tour from where you arrive towards the next zone.',
+		"Only the areas a zone's Explore achievement counts are listed (the Legacy Explorer challenge: Achievement, CriteriaTree, Criteria),",
+		'each with its criterion (`achievement <id> criteria <n>`) and the other areas that criterion takes, written "A / B".',
 	].join(' ');
 	for (const line of wrap(intro, 78)) L.push(`# ${line}`);
 	if (guide.comments && guide.comments.length) {
@@ -187,20 +190,12 @@ function checkSpec(ctx) {
 	if (errors.length) throw new Error(`exploration spec:\n  ${errors.join('\n  ')}`);
 }
 
-// Area (overlay) counts per continent name, without the areas a visit skips
-// (spec.js `skip`: its zone's Explore achievement does not count them).
+// Area (overlay) counts per continent name.
 function continentCounts(ctx) {
-	const skip = new Set();
-	for (const g of GUIDES) {
-		for (const route of Object.values(g.routes)) {
-			for (const v of route.visits) for (const name of v.skip || []) skip.add(`${v.zone}:${name}`);
-		}
-	}
 	const out = {};
 	for (const [map, list] of Object.entries(ctx.areas)) {
-		const zone = ctx.zones[map].name;
 		const name = ctx.zones[ctx.continents[map]].name;
-		out[name] = (out[name] || 0) + list.filter((o) => !o.areas.some((a) => skip.has(`${zone}:${a.name}`))).length;
+		out[name] = (out[name] || 0) + list.length;
 	}
 	return out;
 }

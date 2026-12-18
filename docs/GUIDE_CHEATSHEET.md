@@ -171,6 +171,7 @@ the next rank. GUIDE_FORMAT's Cookbook has a whole one, and a dungeon guide
 | `rep <Faction> <Standing>+<points>` | Reach that many points into the standing, as the reputation bar counts them (needs Polestar 0.4.1) | `rep Stormwind Revered+12000` |
 | `achieve <id> "Name"` | Complete an achievement or Legacy Challenge | `achieve 9001 "Kobold Catcher"` |
 | `criteria <n>` | On `achieve`: one criterion of it | `achieve 9001 "Kobold Catcher" criteria 2` |
+| `achievement <id>` | On `explore`, with `criteria`: the area is that criterion of the zone's Explore achievement | `explore 81.4,18.6 "Twilight Base Camp" achievement 856 criteria 1` |
 
 ## Conditions
 

@@ -15,7 +15,7 @@
 //! | kill, talk, sethome?, getfp?, train, vendor | npc | `name` = NPC name; `nearest` (vendor/sethome); `class_trainer` (`train class`) |
 //! | collect, use, buy, destroy | item | `count`, `quest_obj`, `nearest` (collect/buy) |
 //! | interact | object | `quest_obj` |
-//! | goto, explore | — | `at` (positional), `name` = label |
+//! | goto, explore | — | `at` (positional), `name` = label; explore `achievement`, `criteria` |
 //! | sethome, hearth, fly, getfp, enter, die | — | `place` (quoted), or `nearest` (sethome) |
 //! | level | — | `level`, `frac` |
 //! | money | — | `money` (copper) |
@@ -277,6 +277,8 @@ pub struct Goal {
 	pub rewards: Vec<u32>,
 	pub choose: Vec<u32>,
 	pub until: Option<u32>,
+	/// explore `achievement <id>` (with `criteria`): the zone's Explore achievement.
+	pub achievement: Option<u32>,
 	pub criteria: Option<u32>,
 	pub faction_name: Option<String>,
 	pub standing: Option<String>,
@@ -322,6 +324,7 @@ impl Goal {
 			rewards: Vec::new(),
 			choose: Vec::new(),
 			until: None,
+			achievement: None,
 			criteria: None,
 			faction_name: None,
 			standing: None,
@@ -442,6 +445,9 @@ impl Goal {
 		}
 		if let Some(u) = self.until {
 			w.push(format!("until {u}"));
+		}
+		if let Some(a) = self.achievement {
+			w.push(format!("achievement {a}"));
 		}
 		if let Some(c) = self.criteria {
 			w.push(format!("criteria {c}"));
@@ -746,6 +752,7 @@ fn goal_from_compiled(c: &V) -> Option<Goal> {
 	g.seconds = num_u32(c.get("seconds"));
 	g.money = n("money").map(|m| m as u64);
 	g.until = num_u32(c.get("untilSkill"));
+	g.achievement = num_u32(c.get("achievement")).filter(|_| verb == Verb::Explore);
 	g.criteria = num_u32(c.get("criteria"));
 	g.faction_name = s("factionName");
 	g.standing = c.get("standing").as_num().map(crate::js::num_str);

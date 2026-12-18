@@ -8,7 +8,7 @@ zone map 1415
 next forever/exploration/eastern-kingdoms-45-60
 
 # Every discoverable area of Alterac Mountains, Arathi Highlands, Badlands,
-# Riverglades, Swamp of Sorrows, Stranglethorn Vale (97 map overlays), for both
+# Riverglades, Swamp of Sorrows, Stranglethorn Vale (95 map overlays), for both
 # factions. Each `explore` point is the centre of the area's map overlay hit
 # rect in the Forever client's tables (WorldMapOverlay, UiMapXMapArt, UiMap,
 # AreaTable via wago.tools, build 1.60.1.70338), in the map's live frame
@@ -16,7 +16,10 @@ next forever/exploration/eastern-kingdoms-45-60
 # equals); area levels are AreaTable.ExplorationLevel; flight masters come from
 # data/forever/travel.json. Zone order and travel lines are
 # tools/lib/exploration/spec.js; inside a zone the areas are a shortest tour
-# from where you arrive towards the next zone.
+# from where you arrive towards the next zone. Only the areas a zone's Explore
+# achievement counts are listed (the Legacy Explorer challenge: Achievement,
+# CriteriaTree, Criteria), each with its criterion (`achievement <id> criteria
+# <n>`) and the other areas that criterion takes, written "A / B".
 
 step Alterac Mountains (1/2)
   zone Alterac Mountains
@@ -24,24 +27,24 @@ step Alterac Mountains (1/2)
   note "Exploring the entire world map on one character is a Forever Legacy Challenge (1 account-wide Legacy Point)."
   note "Fly to Southshore in Hillsbrad Foothills and walk north into the Alterac Mountains." only Alliance
   note "Fly to Tarren Mill in Hillsbrad Foothills and walk north into the Alterac Mountains." only Horde
-  explore 48.2,83.8 "Corrahn's Dagger"
-  explore 38.9,90.2 "The Headland"
-  explore 30.7,85.7 "Gavin's Naze"
-  explore 20.5,85 "Lordamere Internment Camp"
-  explore 15.2,65.9 "Dalaran"
-  explore 28.2,37.8 "Misty Shore"
-  explore 40.4,17.2 "Dandred's Fold"
-  explore 48.4,41.9 "Crushridge Hold / Slaughter Hollow" -- any one of these names counts
+  explore 48.2,83.8 "Corrahn's Dagger" achievement 760 criteria 2
+  explore 38.9,90.2 "The Headland" achievement 760 criteria 7
+  explore 30.7,85.7 "Gavin's Naze" achievement 760 criteria 11
+  explore 20.5,85 "Lordamere Internment Camp" achievement 760 criteria 4
+  explore 15.2,65.9 "Dalaran" achievement 760 criteria 5
+  explore 28.2,37.8 "Misty Shore" achievement 760 criteria 3
+  explore 40.4,17.2 "Dandred's Fold" achievement 760 criteria 6
+  explore 48.4,41.9 "Crushridge Hold / Slaughter Hollow" achievement 760 criteria 1 -- any one of these names counts
 
 step Alterac Mountains (2/2)
   zone Alterac Mountains
-  explore 39.9,53.5 "Ruins of Alterac"
-  explore 39.7,69.2 "Growless Cave"
-  explore 50.1,58.8 "Gallows' Corner"
-  explore 56.4,27.3 "The Uplands"
-  explore 63.4,45.3 "Strahnbrad"
-  explore 58.4,68.9 "Sofera's Naze"
-  explore 82.1,66.6 "Chillwind Point / Ravenholdt Manor" -- any one of these names counts
+  explore 39.9,53.5 "Ruins of Alterac" achievement 760 criteria 8
+  explore 39.7,69.2 "Growless Cave" achievement 760 criteria 9
+  explore 50.1,58.8 "Gallows' Corner" achievement 760 criteria 14
+  explore 56.4,27.3 "The Uplands" achievement 760 criteria 13
+  explore 63.4,45.3 "Strahnbrad" achievement 760 criteria 15
+  explore 58.4,68.9 "Sofera's Naze" achievement 760 criteria 12
+  explore 82.1,66.6 "Chillwind Point / Ravenholdt Manor" achievement 760 criteria 10 -- any one of these names counts
 
 step Arathi Highlands (1/2)
   zone Arathi Highlands
@@ -51,25 +54,25 @@ step Arathi Highlands (1/2)
   note "Hammerfall in the east is the Horde town; Refuge Pointe in the middle is Alliance." only Horde
   note "Flight path here: Refuge Pointe (Cedrik Prose)." only Alliance
   note "Flight path here: Hammerfall (Urda)." only Horde
-  explore 22.2,25.4 "Circle of West Binding"
-  explore 17.7,37.8 "Thoradin's Wall"
-  explore 31.7,31.4 "Northfold Manor"
-  explore 37.7,41.5 "Boulder'gor"
-  explore 45.9,47.2 "Refuge Pointe" -- Alliance town: Horde characters only need to touch its edge (guards)
-  explore 52.6,52.8 "Circle of Outer Binding"
-  explore 55.1,39.7 "Dabyrie's Farmstead"
-  explore 63.6,34.1 "Circle of East Binding"
+  explore 22.2,25.4 "Circle of West Binding" achievement 761 criteria 13
+  explore 17.7,37.8 "Thoradin's Wall" achievement 761 criteria 7
+  explore 31.7,31.4 "Northfold Manor" achievement 761 criteria 14
+  explore 37.7,41.5 "Boulder'gor" achievement 761 criteria 9
+  explore 45.9,47.2 "Refuge Pointe" achievement 761 criteria 12 -- Alliance town: Horde characters only need to touch its edge (guards)
+  explore 52.6,52.8 "Circle of Outer Binding" achievement 761 criteria 6
+  explore 55.1,39.7 "Dabyrie's Farmstead" achievement 761 criteria 5
+  explore 63.6,34.1 "Circle of East Binding" achievement 761 criteria 16
 
 step Arathi Highlands (2/2)
   zone Arathi Highlands
-  explore 75.1,36.7 "Hammerfall" -- Horde town: Alliance characters only need to touch its edge (guards)
-  explore 61.4,56.5 "Go'Shek Farm"
-  explore 66.6,67 "Witherbark Village"
-  explore 54.1,73.7 "Boulderfist Hall"
-  explore 36.7,61.8 "Circle of Inner Binding"
-  explore 22.7,62.1 "Stromgarde Keep" -- elite Syndicate and ogres inside the walls: the discovery triggers at the gate
-  explore 30.9,79.7 "Faldir's Cove"
-  explore 45.9,83.1 "Thandol Span"
+  explore 75.1,36.7 "Hammerfall / Drywhisker Gorge" achievement 761 criteria 10 -- Horde town: Alliance characters only need to touch its edge (guards); any one of these names counts
+  explore 61.4,56.5 "Go'Shek Farm" achievement 761 criteria 4
+  explore 66.6,67 "Witherbark Village" achievement 761 criteria 3
+  explore 54.1,73.7 "Boulderfist Hall" achievement 761 criteria 8
+  explore 36.7,61.8 "Circle of Inner Binding" achievement 761 criteria 1
+  explore 22.7,62.1 "Stromgarde Keep" achievement 761 criteria 15 -- elite Syndicate and ogres inside the walls: the discovery triggers at the gate
+  explore 30.9,79.7 "Faldir's Cove" achievement 761 criteria 11
+  explore 45.9,83.1 "Thandol Span" achievement 761 criteria 2
 
 step Badlands (1/2)
   zone Badlands
@@ -78,47 +81,45 @@ step Badlands (1/2)
   note "Faster: fly to Thelsamar in Loch Modan." only Alliance
   note "Kargath in the west is the Horde town." only Horde
   note "Flight path here: Kargath (Gorrik)." only Horde
-  explore 66.1,22.5 "Camp Kosh"
-  explore 49.2,16.5 "The Maker's Terrace"
-  explore 42.9,33.3 "Angor Fortress"
-  explore 56.6,36.3 "Hammertoe's Digsite"
-  explore 62.6,46 "Dustwind Gulch"
-  explore 78.3,50.9 "Lethlor Ravine"
-  explore 61.4,72.6 "Camp Boff"
+  explore 66.1,22.5 "Camp Kosh" achievement 765 criteria 10
+  explore 49.2,16.5 "The Maker's Terrace / Uldaman" achievement 765 criteria 9 -- any one of these names counts
+  explore 42.9,33.3 "Angor Fortress" achievement 765 criteria 2
+  explore 56.6,36.3 "Hammertoe's Digsite" achievement 765 criteria 11
+  explore 62.6,46 "Dustwind Gulch" achievement 765 criteria 4
+  explore 78.3,50.9 "Lethlor Ravine" achievement 765 criteria 1
+  explore 61.4,72.6 "Camp Boff" achievement 765 criteria 14
 
 step Badlands (2/2)
   zone Badlands
-  explore 46.4,56.9 "Valley of Fangs"
-  explore 30.4,51.6 "The Dustbowl"
-  explore 8.7,47.5 "Kargath" -- Horde town: Alliance characters only need to touch its edge (guards)
-  explore 15.7,61.8 "Apocryphan's Rest"
-  explore 13.2,81.6 "Camp Cagg"
-  explore 30.7,75.2 "Mirage Flats"
-  explore 47.2,74.1 "Agmond's End"
+  explore 46.4,56.9 "Valley of Fangs" achievement 765 criteria 8
+  explore 30.4,51.6 "The Dustbowl" achievement 765 criteria 7
+  explore 8.7,47.5 "Kargath" achievement 765 criteria 13 -- Horde town: Alliance characters only need to touch its edge (guards)
+  explore 15.7,61.8 "Apocryphan's Rest" achievement 765 criteria 6
+  explore 13.2,81.6 "Camp Cagg / Dustbelch Grotto" achievement 765 criteria 3 -- any one of these names counts
+  explore 30.7,75.2 "Mirage Flats" achievement 765 criteria 12
+  explore 47.2,74.1 "Agmond's End" achievement 765 criteria 5
 
 step Riverglades (1/2)
   zone Riverglades
-  tip 14 areas to discover here, levels 36-44. Flight paths: Farholde Keep in the south-east (Alliance), Rog'mar in the middle (Horde).
+  tip 12 areas to discover here, levels 36-44. Flight paths: Farholde Keep in the south-east (Alliance), Rog'mar in the middle (Horde).
   note "From the south of the Badlands, past Agmond's End, a way leads down into the Riverglades by Twilight's Shroud. (The Riverglades also open off northern Redridge through Blackrock Pass, and a ship runs from Steamwheedle Port in Tanaris to Powderfuse Port, the neutral goblin port on its coast.) Krol'dok Stronghold is an ogre clan's outdoor dungeon."
   note "Flight path here: Farholde Keep (Gretchen Mayberry)." only Alliance
   note "Flight path here: Rog'mar (Grakna)." only Horde
-  explore 27.5,43.9 "Twilight's Shroud" live
-  explore 44.4,26.5 "Krol'dok Stronghold" live
-  explore 65.7,16.4 "Bolder'ok" live
-  explore 76.2,34.2 "Windstead" live
-  explore 76.5,51.8 "Powderfuse Port" live
-  explore 64.8,82.9 "Farholde Keep" live
-  explore 54.2,77.6 "Wheeler's Grange" live
+  explore 27.5,43.9 "Twilight's Shroud" live achievement 62354 criteria 10
+  explore 65.7,16.4 "Bolder'ok" live achievement 62354 criteria 1
+  explore 76.2,34.2 "Windstead" live achievement 62354 criteria 12
+  explore 76.5,51.8 "Powderfuse Port" live achievement 62354 criteria 5
+  explore 64.8,82.9 "Farholde Keep" live achievement 62354 criteria 3
+  explore 54.2,77.6 "Wheeler's Grange" live achievement 62354 criteria 11
 
 step Riverglades (2/2)
   zone Riverglades
-  explore 44.8,81 "Meadowsbrook" live
-  explore 60,64.3 "Terral's Watch" live
-  explore 58.7,46 "Rog'mar" live
-  explore 52.3,45.5 "Elbrim's Farm" live
-  explore 46.1,51.3 "Sunnyglade" live
-  explore 38.1,61 "Turner's Logging Camp" live
-  explore 27.3,62.6 "Bristle Hills" live
+  explore 44.8,81 "Meadowsbrook" live achievement 62354 criteria 4
+  explore 60,64.3 "Terral's Watch" live achievement 62354 criteria 8
+  explore 58.7,46 "Rog'mar" live achievement 62354 criteria 6
+  explore 46.1,51.3 "Sunnyglade" live achievement 62354 criteria 7
+  explore 38.1,61 "Turner's Logging Camp" live achievement 62354 criteria 9
+  explore 27.3,62.6 "Bristle Hills" live achievement 62354 criteria 2
 
 step Swamp of Sorrows (1/2)
   zone Swamp of Sorrows
@@ -126,20 +127,20 @@ step Swamp of Sorrows (1/2)
   note "The Swamp of Sorrows lies south of the Riverglades: swim south from Wheeler's Grange, or walk through Redridge Pass, south of the Bristle Hills."
   note "Stonard is the Horde town." only Horde
   note "Flight path here: Stonard (Breyk)." only Horde
-  explore 65.1,22.5 "Fallow Sanctuary"
-  explore 71.1,52.8 "Pool of Tears"
-  explore 83.8,46.4 "Sorrowmurk"
-  explore 88.3,52.8 "Misty Reed Strand"
-  explore 70.4,79 "Stagalbog"
-  explore 47.7,55 "Stonard" -- Horde town: Alliance characters only need to touch its edge (guards)
+  explore 65.1,22.5 "Fallow Sanctuary" achievement 782 criteria 7
+  explore 71.1,52.8 "Pool of Tears" achievement 782 criteria 6
+  explore 83.8,46.4 "Sorrowmurk" achievement 782 criteria 10
+  explore 88.3,52.8 "Misty Reed Strand / Misty Reed Post" achievement 782 criteria 11 -- any one of these names counts
+  explore 70.4,79 "Stagalbog" achievement 782 criteria 1
+  explore 47.7,55 "Stonard" achievement 782 criteria 9 -- Horde town: Alliance characters only need to touch its edge (guards)
 
 step Swamp of Sorrows (2/2)
   zone Swamp of Sorrows
-  explore 43.9,34.8 "The Shifting Mire"
-  explore 27.7,35.9 "The Harborage"
-  explore 24.5,52.4 "Splinterspear Junction"
-  explore 15,62.9 "Itharius's Cave"
-  explore 13.2,35.9 "Misty Valley"
+  explore 43.9,34.8 "The Shifting Mire" achievement 782 criteria 2
+  explore 27.7,35.9 "The Harborage" achievement 782 criteria 4
+  explore 24.5,52.4 "Splinterspear Junction" achievement 782 criteria 5
+  explore 15,62.9 "Itharius's Cave" achievement 782 criteria 8
+  explore 13.2,35.9 "Misty Valley" achievement 782 criteria 3
 
 step Stranglethorn Vale (1/4)
   zone Stranglethorn Vale
@@ -148,39 +149,39 @@ step Stranglethorn Vale (1/4)
   note "Or take the zeppelin from Orgrimmar or the Undercity to Grom'gol Base Camp." only Horde
   note "Flight path here: Booty Bay (Gyll)." only Alliance
   note "Flight paths here: Booty Bay (Gringer), Grom'gol (Thysta)." only Horde
-  explore 37.4,5.6 "Rebel Camp"
-  explore 25.9,12.4 "Ruins of Zul'Kunda"
-  explore 21.2,15 "Zuuldaia Ruins"
-  explore 29.4,19.8 "Bal'lal Ruins"
-  explore 24.2,27.7 "The Vile Reef"
-  explore 29.4,44.2 "Gurubashi Arena" -- free-for-all PvP inside the arena ring
-  explore 26.9,53.5 "Bloodsail Compound"
+  explore 37.4,5.6 "Rebel Camp" achievement 781 criteria 18
+  explore 25.9,12.4 "Ruins of Zul'Kunda" achievement 781 criteria 20
+  explore 21.2,15 "Zuuldaia Ruins" achievement 781 criteria 14
+  explore 29.4,19.8 "Bal'lal Ruins" achievement 781 criteria 11
+  explore 24.2,27.7 "The Vile Reef" achievement 781 criteria 12
+  explore 29.4,44.2 "Gurubashi Arena" achievement 781 criteria 19 -- free-for-all PvP inside the arena ring
+  explore 26.9,53.5 "Bloodsail Compound" achievement 781 criteria 3
 
 step Stranglethorn Vale (2/4)
   zone Stranglethorn Vale
-  explore 25.7,62.5 "Nek'mani Wellspring"
-  explore 26.2,74.1 "Booty Bay"
-  explore 32.4,79.3 "Wild Shore"
-  explore 38.9,82.3 "Jaguero Isle" -- level 50 area, well above this guide's range
-  explore 33.7,64.4 "Mistvale Valley"
-  explore 39.7,59.1 "Ruins of Aboraz"
-  explore 35.7,51.6 "Ruins of Jubuwal"
+  explore 25.7,62.5 "Nek'mani Wellspring" achievement 781 criteria 24
+  explore 26.2,74.1 "Booty Bay / Janeiro's Point" achievement 781 criteria 2 -- any one of these names counts
+  explore 32.4,79.3 "Wild Shore" achievement 781 criteria 23
+  explore 38.9,82.3 "Jaguero Isle" achievement 781 criteria 6 -- level 50 area, well above this guide's range
+  explore 33.7,64.4 "Mistvale Valley" achievement 781 criteria 25
+  explore 39.7,59.1 "Ruins of Aboraz" achievement 781 criteria 7
+  explore 35.7,51.6 "Ruins of Jubuwal" achievement 781 criteria 26
 
 step Stranglethorn Vale (3/4)
   zone Stranglethorn Vale
-  explore 40.9,50.5 "Crystalvein Mine"
-  explore 40.7,41.2 "Ziata'jai Ruins"
-  explore 46.7,42.3 "Ruins of Zul'Mamwe"
-  explore 49.4,29.9 "Mosh'Ogg Ogre Mound" -- elite ogres: discover it from the edge
-  explore 41.7,31.1 "Balia'mah Ruins"
-  explore 36.9,29.6 "Mizjah Ruins"
-  explore 31.7,27.3 "Grom'gol Base Camp" -- Horde town: Alliance characters only need to touch its edge (guards)
+  explore 40.9,50.5 "Crystalvein Mine" achievement 781 criteria 16
+  explore 40.7,41.2 "Ziata'jai Ruins" achievement 781 criteria 22
+  explore 46.7,42.3 "Ruins of Zul'Mamwe" achievement 781 criteria 4
+  explore 49.4,29.9 "Mosh'Ogg Ogre Mound" achievement 781 criteria 27 -- elite ogres: discover it from the edge
+  explore 41.7,31.1 "Balia'mah Ruins" achievement 781 criteria 8
+  explore 36.9,29.6 "Mizjah Ruins" achievement 781 criteria 9
+  explore 31.7,27.3 "Grom'gol Base Camp" achievement 781 criteria 21 -- Horde town: Alliance characters only need to touch its edge (guards)
 
 step Stranglethorn Vale (4/4)
   zone Stranglethorn Vale
-  explore 34.4,21 "Kal'ai Ruins"
-  explore 34.2,13.1 "Nesingwary's Expedition"
-  explore 40.4,18.7 "Lake Nazferiti"
-  explore 44.2,19.8 "Venture Co. Base Camp"
-  explore 45.4,9.4 "Kurzen's Compound"
-  explore 59.9,18.7 "Zul'Gurub"
+  explore 34.4,21 "Kal'ai Ruins" achievement 781 criteria 5
+  explore 34.2,13.1 "Nesingwary's Expedition" achievement 781 criteria 17
+  explore 40.4,18.7 "Lake Nazferiti" achievement 781 criteria 1
+  explore 44.2,19.8 "Venture Co. Base Camp" achievement 781 criteria 10
+  explore 45.4,9.4 "Kurzen's Compound" achievement 781 criteria 15
+  explore 59.9,18.7 "Zul'Gurub" achievement 781 criteria 13

@@ -118,14 +118,16 @@ const MODS = {
 	// `buff <spellId> ["Name"]`: have that aura; with `off`, be rid of it.
 	buff: [...COMMON, ...COORDS, 'off'],
 	rep: [...COMMON, ...COORDS],
-	explore: [...COMMON, 'map', 'r', 'frame'],
+	// `explore x,y "Area" achievement <id> criteria <n>`: the area is criterion n of that
+	// achievement (a zone's Explore achievement): done when the criterion is.
+	explore: [...COMMON, 'map', 'r', 'frame', 'achievement', 'criteria'],
 	achieve: [...COMMON, ...COORDS, 'criteria'],
 	// `wait <seconds> ["text"]`: done that long after the goals before it in the step are.
 	wait: ['text', 'optional', 'only'],
 };
 const VERBS = Object.keys(MODS);
 const MOD_LABEL = { at: '@x,y', count: 'xN', text: '"text"', until: 'until <N>', upto: 'upto <N>', criteria: 'criteria <n>', frame: 'era`/`live', xp: 'xp <N>', money: 'money <amount>', group: 'group [N]', grind: 'grind <npcId>' };
-const MOD_WORDS = ['map', 'npc', 'object', 'item', 'quest', 'r', 'lvl', 'optional', 'only', 'until', 'criteria', 'era', 'live', 'nearest', 'anywhere', 'gather', 'reward', 'choose', 'xp', 'money', 'group', 'direct', 'gossip', 'grind', 'either', 'off', 'upto', 'lure'];
+const MOD_WORDS = ['map', 'npc', 'object', 'item', 'quest', 'r', 'lvl', 'optional', 'only', 'until', 'criteria', 'era', 'live', 'nearest', 'anywhere', 'gather', 'reward', 'choose', 'xp', 'money', 'group', 'direct', 'gossip', 'grind', 'either', 'off', 'upto', 'lure', 'achievement'];
 // A party or raid: 2 to 40 players.
 const GROUP_MIN = 2;
 const GROUP_MAX = 40;
@@ -1243,6 +1245,14 @@ function parseGoal(verb, line, lex, ln, err, warn) {
 					return err(ln, `radius "${tk.text}" rounds to 0 in the pack (2 decimals): use at least 0.005`), null;
 				}
 				goal.r = Number(tk.text);
+				i += 2;
+				continue;
+			}
+			case 'achievement': {
+				if (!use('achievement')) return null;
+				const v = intArg(i + 1, 'achievement id');
+				if (v === null) return null;
+				goal.achievement = v;
 				i += 2;
 				continue;
 			}

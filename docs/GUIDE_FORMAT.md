@@ -186,7 +186,7 @@ A step must contain at least one goal.
 | `buff` | `<spellId> ["Name"]` | Have an aura (a buff or a debuff) on the character: a blessing, an elixir's effect, a disguise a quest hands out. Done while the aura of that spell id is on the player, and kept once its step had it, so an aura that runs out before the step's other goals are done does not reopen it. With `off` the goal is the other way round: done while the aura is gone (wait out Resurrection Sickness, click a disguise off). The name is the client's for a spell its tables know, else give it: a spell in neither is an error. Coordinates only point the arrow. On a client that cannot read auras the player ticks it. Pack format 11. |
 | `craft` | `<spellId> ["Name"]` | Craft a recipe; `x<N>` crafts, or `until <N>` = until the recipe's profession reaches N. |
 | `rep` | `<Faction> <Standing>[+<points>]` | Reach a standing (`Hated`, `Hostile`, `Unfriendly`, `Neutral`, `Friendly`, `Honored`, `Revered`, `Exalted`, or 1-8) with a faction named in `factions.json`, or `rep <factionId> <Standing>`. `+<points>` asks for that many points into the standing, as the reputation bar counts them (`rep "Timbermaw Hold" Neutral+1500`: 1500/3000 into Neutral, or any higher standing); the guide window counts toward them. Points need pack format 11. |
-| `explore` | `<x>,<y> ["Area"]` | Discover the map area at those coordinates (current zone). |
+| `explore` | `<x>,<y> ["Area"]` | Discover the map area at those coordinates (current zone). `achievement <id> criteria <n>`: the area is criterion n of that achievement (the zone's Explore achievement); the goal is also done when the criterion is. |
 | `achieve` | `<achievementId> ["Name"]` | Complete an achievement / Legacy Challenge; `criteria <n>` targets one criterion. |
 
 **Quests the route leaves out.** Quest automation accepts and hands in only
@@ -238,6 +238,7 @@ Modifiers, in any order after the positional arguments:
 | `"text"` | Display text override (for `goto`: the label). A quoted token directly after the entity id of `kill`, `talk`, `interact`, `train` or `vendor` (like `collect`/`use`/`buy`) names that entity instead, for new Forever content missing from the data. |
 | `r <yards>` | Arrival radius (`goto`, default 8). |
 | `lvl <N>` | Minimum level shown on an `accept`. |
+| `achievement <id>` | On `explore`, with `criteria <n>`: the zone's Explore achievement (a Legacy Explorer challenge part) and the area's criterion of it. The goal is done when the area at its point is explored or when that criterion is, so discovering any area the criterion counts completes it. The exploration guides write it. |
 | `grind <npcId>` | On `level`: the mob the level is reached on; the arrow leads to its nearest spawn area. |
 | `optional` | Never blocks the step. |
 | `gather [<Profession> <rank>] [levels <min>-<max>]` | `collect` only: this bag count is the item's gather way in a profession guide (see "Materials"). `gather Mining 1`: it takes that profession at that rank (Herbalism for a herb, Mining to smelt a bar, Skinning for leather, Enchanting for dust; quoted for two words: `gather "First Aid" 1`); `gather levels 15-30`: it drops from mobs of those levels as the player levels (cloth, meat). Either, both (the profession first) or neither. |

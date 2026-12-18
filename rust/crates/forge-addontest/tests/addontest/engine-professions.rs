@@ -285,3 +285,40 @@ fn suggest_only_picks_leveling_guides_other_categories_are_left_to_the_player() 
 	});
 	assert_eq!(out[0], json!({ "none": false, "pick": "test/lvl" }));
 }
+
+#[test]
+fn an_explore_goal_with_its_criterion_is_done_when_that_criterion_is_wherever_the_area_was_discovered() {
+	// The exploration guides' `explore x,y "Area" achievement <id> criteria <n>`: discovering another area the
+	// criterion counts (Cenarion Hold for Twilight Base Camp) completes it though the point was never reached.
+	let register = r#"Polestar.RegisterGuide({
+	id = "test/explore", pack = "test", title = "Exploration", category = "Exploration", minLevel = 1, maxLevel = 60,
+	steps = {
+		{ goals = { { t = "explore", map = 1429, x = 50, y = 40, text = "Goldshire", achievement = 9003, criteria = 2 } } },
+		{ goals = { { t = "level", level = 99 } } },
+	},
+})
+"#;
+	let before = r#"stub.world.addAchievement(9003, "Explore Elwynn Forest", { { "Northshire Valley", 1 }, { "Goldshire", 1 } })"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}{before}"),
+		addons: vec![core()],
+		script: format!(
+			"\n{TEST_PACK}\n{TEST_SOURCE}\n{register}{}",
+			r#"
+			stub.login()
+			local E, w = Polestar.Engine, stub.world
+			E.SetGuide("test/explore")
+			local function flush() stub.advance(0.25) end
+			flush()
+			local r = { start = E.GetStepIndex() }
+			w.criteria(9003, 1, 1); flush(); r.other = E.GetStepIndex()
+			w.criteria(9003, 2, 1); flush(); r.done = E.GetStepIndex()
+			emit(r)
+		"#
+		),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out, json!({ "start": 1, "other": 1, "done": 2 }));
+}

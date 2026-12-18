@@ -131,7 +131,9 @@ pub const MODS: [(&str, &[&str]); 38] = [
 	// `buff <spellId> ["Name"]`: have that aura; with `off`, be rid of it.
 	("buff", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "off"]),
 	("rep", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame"]),
-	("explore", &["text", "optional", "only", "group", "either", "map", "r", "frame"]),
+	// `explore x,y "Area" achievement <id> criteria <n>`: the area is criterion n of that achievement
+	// (a zone's Explore achievement): done when the criterion is.
+	("explore", &["text", "optional", "only", "group", "either", "map", "r", "frame", "achievement", "criteria"]),
 	("achieve", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "criteria"]),
 	// `wait <seconds> ["text"]`: done that long after the goals before it in the step are.
 	("wait", &["text", "optional", "only"]),
@@ -163,9 +165,9 @@ fn mod_label(m: &str) -> &str {
 		_ => m,
 	}
 }
-pub const MOD_WORDS: [&str; 28] = [
+pub const MOD_WORDS: [&str; 29] = [
 	"map", "npc", "object", "item", "quest", "r", "lvl", "optional", "only", "until", "criteria", "era", "live", "nearest", "anywhere", "gather", "reward", "choose", "xp", "money", "group", "direct",
-	"gossip", "grind", "either", "off", "upto", "lure",
+	"gossip", "grind", "either", "off", "upto", "lure", "achievement",
 ];
 // A party or raid: 2 to 40 players.
 const GROUP_MIN: f64 = 2.0;
@@ -1724,6 +1726,13 @@ fn parse_goal(verb: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut Cx) -> Opti
 				use_!("grind");
 				let v = int_arg(i + 1, "npc id", cx)?;
 				goal.set("grind", v);
+				i += 2;
+				continue;
+			}
+			"achievement" => {
+				use_!("achievement");
+				let v = int_arg(i + 1, "achievement id", cx)?;
+				goal.set("achievement", v);
 				i += 2;
 				continue;
 			}

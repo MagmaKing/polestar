@@ -298,6 +298,22 @@ fn explore_coordinates_in_the_current_zone_or_a_map_with_the_area_name() {
 }
 
 #[test]
+fn explore_with_its_criterion_of_the_zones_explore_achievement() {
+	let (r, g) = goals(&["step S", "  explore 42.1,65.9 \"Goldshire\" achievement 776 criteria 11"]);
+	assert!(r.errors.is_empty(), "{}", r.text);
+	assert_eq!(g[0], json!({ "t": "explore", "text": "Goldshire", "map": 1429, "x": 42.1, "y": 65.9, "f": "e", "achievement": 776, "criteria": 11 }));
+	let src = guide_text(&["step S", "  explore 1,2 achievement 776", "  explore 3,4 criteria 11", "  goto 5,6 achievement 776"]);
+	assert_eq!(
+		compile(&src).errors,
+		vec![
+			format!("test.guide:{}: `explore ... achievement <id>` needs `criteria <n>`, the area's criterion of that achievement", line_of(&src, "  explore 1,2 achievement 776")),
+			format!("test.guide:{}: `explore ... criteria <n>` needs `achievement <id>`", line_of(&src, "  explore 3,4 criteria 11")),
+			format!("test.guide:{}: `achievement` does not apply to `goto`", line_of(&src, "  goto 5,6 achievement 776")),
+		]
+	);
+}
+
+#[test]
 fn achieve_id_required_name_and_optional_criterion() {
 	let (r, g) = goals(&["step S", "  achieve 6 \"Level 10\"", "  achieve 7 \"Legacy: Northshire\" criteria 3 optional"]);
 	assert!(r.errors.is_empty(), "{}", r.text);

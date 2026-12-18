@@ -322,6 +322,8 @@ function formatGoal(fields) {
 	if (f.minLevel !== undefined) push('lvl', `lvl ${f.minLevel}`);
 	if (f.grind !== undefined && verb === 'level') push('grind', `grind ${f.grind}`);
 	if (f.untilSkill !== undefined) push('until', `until ${f.untilSkill}`);
+	// `explore … achievement <id> criteria <n>` (on `achieve` the achievement is positional).
+	if (f.achievement !== undefined && MODS[verb].includes('achievement')) push('achievement', `achievement ${f.achievement}`);
 	if (f.criteria !== undefined) push('criteria', `criteria ${f.criteria}`);
 	if (f.nearest && verb !== 'sethome' && verb !== 'vendor') push('nearest', 'nearest');
 	if (f.anywhere && MODS[verb].includes('anywhere')) push('anywhere', 'anywhere');
@@ -477,6 +479,7 @@ const MODIFIER_FIELDS = {
 	lvl: [fld('minLevel', 'int', 'Minimum level')],
 	grind: [idf('grind', 'NPC ground on')],
 	until: [fld('untilSkill', 'int', 'Until skill')],
+	achievement: [idf('achievement', 'Achievement')],
 	criteria: [fld('criteria', 'int', 'Criterion')],
 	nearest: [fld('nearest', 'bool', 'Nearest')],
 	anywhere: [fld('anywhere', 'bool', 'No place (a bag count, or used where the player stands)')],
@@ -501,7 +504,7 @@ const MODIFIER_FIELDS = {
 	only: [fld('onlyText', 'text', 'Only for')],
 };
 // Modifier order of the schema = the order formatGoal writes them.
-const MOD_ORDER = ['at', 'map', 'r', 'frame', 'npc', 'object', 'item', 'gossip', 'quest', 'count', 'upto', 'lvl', 'grind', 'until', 'criteria', 'nearest', 'anywhere', 'lure', 'gather', 'choose', 'reward', 'xp', 'money', 'direct', 'off', 'group', 'text', 'optional', 'either', 'only'];
+const MOD_ORDER = ['at', 'map', 'r', 'frame', 'npc', 'object', 'item', 'gossip', 'quest', 'count', 'upto', 'lvl', 'grind', 'until', 'achievement', 'criteria', 'nearest', 'anywhere', 'lure', 'gather', 'choose', 'reward', 'xp', 'money', 'direct', 'off', 'group', 'text', 'optional', 'either', 'only'];
 
 function verbSchema() {
 	const verbs = {};
