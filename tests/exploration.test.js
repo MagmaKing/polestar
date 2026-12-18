@@ -145,12 +145,13 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 	assert.match(guide('kalimdor-45-60'), /explore 66\.12,9\.07 "Jagged Reef"/);
 });
 
-test('#6816, #6820, #6828: both factions receive the reported Raptor Grounds, Highperch and Land\'s End Beach targets', () => {
+test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
 	const guide = (band) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', band + '.guide'), 'utf8');
 	const early = guide('kalimdor-1-30');
 	assert.equal(early.split('explore 57.4,52.14 "Raptor Grounds"').length - 1, 2);
 	assert.equal(early.split('explore 14.06,32.59 "Highperch"').length - 1, 2);
 	assert.match(guide('kalimdor-45-60'), /explore 62\.68,72\.79 "Land's End Beach"/);
+	assert.match(guide('kalimdor-45-60'), /explore 76\.88,38\.92 "Ironstone Plateau"/);
 });
 
 test('goal notes: the other faction\'s town, hazards, far-above-band levels, several names', () => {

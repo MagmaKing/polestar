@@ -58,7 +58,7 @@ step Un'Goro Crater
   note "From western Tanaris take the path down into Un'Goro Crater. Marshal's Refuge in the north is a neutral camp."
   note "Flight path here: Marshal's Refuge (Gryfe)."
   explore 69.6,63.2 "The Marshlands"
-  explore 72.4,34.8 "Ironstone Plateau"
+  explore 76.88,38.92 "Ironstone Plateau"
   explore 50.6,20.6 "Lakkari Tar Pits"
   explore 50.4,49.8 "Fire Plume Ridge"
   explore 51.6,80.1 "The Slithering Scar"
