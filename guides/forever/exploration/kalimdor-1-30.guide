@@ -142,7 +142,7 @@ step The Barrens (2/4)
   explore 63.6,45.3 "The Merchant Coast"
   explore 62.6,37.4 "Ratchet"
   explore 55.6,42.7 "The Stagnant Oasis"
-  explore 55.9,51.3 "Raptor Grounds"
+  explore 57.4,52.14 "Raptor Grounds"
 
 step The Barrens (3/4)
   only Alliance
@@ -217,7 +217,7 @@ step Thousand Needles (1/2)
   note "Leave Mulgore by the same pass and ride south through the Barrens to the Great Lift down into Thousand Needles. Freewind Post is a Horde town."
   explore 32.2,22.5 "The Great Lift"
   explore 16.2,17.6 "Camp E'thok"
-  explore 15.9,42.4 "Highperch"
+  explore 14.06,32.59 "Highperch"
   explore 30.7,47.5 "The Screeching Canyon"
   explore 34.9,36.3 "Darkcloud Pinnacle"
 
@@ -284,7 +284,7 @@ step The Barrens (3/4)
   explore 55.6,42.7 "The Stagnant Oasis"
   explore 46.7,38.9 "Lushwater Oasis"
   explore 43.2,48.3 "Agama'gor"
-  explore 55.9,51.3 "Raptor Grounds"
+  explore 57.4,52.14 "Raptor Grounds"
   explore 50.6,58.4 "Bramblescar"
   explore 47.7,83.8 "Bael Modan"
   explore 48.9,91.7 "Razorfen Downs"
@@ -426,7 +426,7 @@ step Thousand Needles (1/2)
   note "Flight path here: Freewind Post (Nyse)."
   explore 32.2,22.5 "The Great Lift"
   explore 16.2,17.6 "Camp E'thok"
-  explore 15.9,42.4 "Highperch"
+  explore 14.06,32.59 "Highperch"
   explore 30.7,47.5 "The Screeching Canyon"
   explore 34.9,36.3 "Darkcloud Pinnacle"
 

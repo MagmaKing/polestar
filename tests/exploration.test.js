@@ -131,6 +131,10 @@ test('an observed discovery outside the hit rect must be inside the texture and 
 	assert.throws(() => extract(point), /outside the usable hit rect/);
 	assert.deepEqual(extract({ ...point, source: 'in-game observation' }).discoveryPoint, { x: 49, y: 42 });
 	assert.throws(() => extract({ ...point, x: 20, source: 'in-game observation' }), /outside the usable hit rect/);
+	// Beyond the texture too only when the observation says so, and still with its source.
+	assert.throws(() => extract({ ...point, x: 20, outsideTexture: true }), /outside the usable hit rect/);
+	assert.deepEqual(extract({ ...point, x: 20, outsideTexture: true, source: 'in-game observation' }).discoveryPoint, { x: 20, y: 42 });
+	assert.throws(() => extract({ ...point, x: 120, outsideTexture: true, source: 'in-game observation' }), /outside the usable hit rect/);
 });
 
 test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery targets', () => {
@@ -139,6 +143,14 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 	assert.equal(ashenvale.split('explore 71.62,49.81 "Night Run"').length - 1, 2);
 	assert.equal(ashenvale.split('explore 52.75,37.59 "The Howling Vale"').length - 1, 2);
 	assert.match(guide('kalimdor-45-60'), /explore 66\.12,9\.07 "Jagged Reef"/);
+});
+
+test('#6816, #6820, #6828: both factions receive the reported Raptor Grounds, Highperch and Land\'s End Beach targets', () => {
+	const guide = (band) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', band + '.guide'), 'utf8');
+	const early = guide('kalimdor-1-30');
+	assert.equal(early.split('explore 57.4,52.14 "Raptor Grounds"').length - 1, 2);
+	assert.equal(early.split('explore 14.06,32.59 "Highperch"').length - 1, 2);
+	assert.match(guide('kalimdor-45-60'), /explore 62\.68,72\.79 "Land's End Beach"/);
 });
 
 test('goal notes: the other faction\'s town, hazards, far-above-band levels, several names', () => {

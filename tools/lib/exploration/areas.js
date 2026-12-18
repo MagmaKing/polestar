@@ -91,7 +91,10 @@ function recordedPoint(o, map, override) {
 	// The hit rect belongs to the map art. A reported discovery can be just beyond it.
 	const tx = num(o.OffsetX), ty = num(o.OffsetY);
 	const insideTexture = px >= tx && px <= tx + num(o.TextureWidth) && py >= ty && py <= ty + num(o.TextureHeight);
-	const observedOutside = override.outsideHitRect === true && override.source && insideTexture;
+	// The area itself can reach past its map art too (Forever's Land's End Beach runs up
+	// Tanaris's east coast, its art only covers the south tip): an observation there says
+	// so with outsideTexture as well.
+	const observedOutside = override.outsideHitRect === true && override.source && (insideTexture || override.outsideTexture === true);
 	if (!(x > 0 && x < 100 && y > 0 && y < 100) || !(insideHitRect || observedOutside)) {
 		throw new Error(`exploration point for map ${map}, overlay ${o.ID}: ${x},${y} is outside the usable hit rect`);
 	}
