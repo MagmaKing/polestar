@@ -182,13 +182,23 @@ function goalNotes(o, side, maxLevel) {
 	return notes;
 }
 
+// A visit's `skip` areas, the ones its zone's Explore achievement does not
+// count, leave the tour. A name that is no area of the zone is a spec error.
+function skipAreas(nodes, v) {
+	const skip = v.skip || [];
+	for (const name of skip) {
+		if (!nodes.some((n) => n.o.areas.some((a) => a.name === name))) throw new Error(`exploration spec: skip area "${name}" is not in ${v.zone}`);
+	}
+	return nodes.filter((n) => !n.o.areas.some((a) => skip.includes(a.name)));
+}
+
 // One route (list of visits) -> planned visits with ordered overlay tours.
 function planRoute(ctx, guide, route, side) {
 	const visits = route.visits.map((v) => ({ ...v, map: mapOf(ctx, v.zone) }));
 	const out = [];
 	let at = null;
 	visits.forEach((v, i) => {
-		const nodes = nodesOf(ctx, v.map);
+		const nodes = skipAreas(nodesOf(ctx, v.map), v);
 		const first = i === 0 ? route.start : v.from;
 		let start = first ? fromPoint(ctx, first) : at;
 		const pick = (name, what) => {
@@ -244,4 +254,4 @@ function planGuide(ctx, guide) {
 	return out;
 }
 
-module.exports = { context, planGuide, planRoute, goalNotes, overlayLevel, isLater, areaLabel, chunks, MAX_GOALS_PER_STEP };
+module.exports = { context, planGuide, planRoute, skipAreas, goalNotes, overlayLevel, isLater, areaLabel, chunks, MAX_GOALS_PER_STEP };

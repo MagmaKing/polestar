@@ -154,6 +154,21 @@ test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grou
 	assert.match(guide('kalimdor-45-60'), /explore 76\.88,38\.92 "Ironstone Plateau"/);
 });
 
+test('#6832: Silithus leaves out Hive\'Ashi, which Explore Silithus does not count, and names the areas that count instead', () => {
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'kalimdor-45-60.guide'), 'utf8');
+	const silithus = guide.slice(guide.indexOf('step Silithus'), guide.indexOf('step', guide.indexOf('step Silithus') + 1));
+	assert.doesNotMatch(silithus, /Hive'Ashi/);
+	assert.equal((silithus.match(/^  explore /gm) || []).length, 6);
+	assert.match(silithus, /Valor's Rest counts the same as Southwind Village, and Cenarion Hold the same as Twilight Base Camp/);
+});
+
+test('a visit\'s skip leaves its areas out and must name an area of the zone', () => {
+	const nodes = [{ o: { areas: [{ name: 'A' }] } }, { o: { areas: [{ name: 'B' }, { name: 'C' }] } }];
+	assert.deepEqual(P.skipAreas(nodes, { zone: 'Z', skip: ['C'] }), [nodes[0]]);
+	assert.deepEqual(P.skipAreas(nodes, { zone: 'Z' }), nodes);
+	assert.throws(() => P.skipAreas(nodes, { zone: 'Z', skip: ['D'] }), /skip area "D" is not in Z/);
+});
+
 test('goal notes: the other faction\'s town, hazards, far-above-band levels, several names', () => {
 	const o = (names, level = 10) => ({ areas: names.map((name, i) => ({ id: i + 1, name, level })) });
 	assert.deepEqual(P.goalNotes(o(['Razor Hill']), 'Horde', 30), []);

@@ -187,12 +187,20 @@ function checkSpec(ctx) {
 	if (errors.length) throw new Error(`exploration spec:\n  ${errors.join('\n  ')}`);
 }
 
-// Area (overlay) counts per continent name.
+// Area (overlay) counts per continent name, without the areas a visit skips
+// (spec.js `skip`: its zone's Explore achievement does not count them).
 function continentCounts(ctx) {
+	const skip = new Set();
+	for (const g of GUIDES) {
+		for (const route of Object.values(g.routes)) {
+			for (const v of route.visits) for (const name of v.skip || []) skip.add(`${v.zone}:${name}`);
+		}
+	}
 	const out = {};
 	for (const [map, list] of Object.entries(ctx.areas)) {
+		const zone = ctx.zones[map].name;
 		const name = ctx.zones[ctx.continents[map]].name;
-		out[name] = (out[name] || 0) + list.length;
+		out[name] = (out[name] || 0) + list.filter((o) => !o.areas.some((a) => skip.has(`${zone}:${a.name}`))).length;
 	}
 	return out;
 }

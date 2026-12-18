@@ -39,6 +39,8 @@
 //   exit     { area: '<area name>' }: visited last, where the road to the
 //            next zone leaves
 //   tip      extra zone tip
+//   skip     names of map areas the zone's Explore achievement (the Legacy
+//            Explorer challenge counts those) has no criterion for: left out
 
 const GUIDES = [
 	{
@@ -349,7 +351,17 @@ const GUIDES = [
 				visits: [
 					{ zone: 'Tanaris', exit: { area: 'Thistleshrub Valley' }, travel: 'Tanaris is south of Dustwallow Marsh and Thousand Needles. Gadgetzan is a neutral goblin town.' },
 					{ zone: "Un'Goro Crater", travel: "From western Tanaris take the path down into Un'Goro Crater. Marshal's Refuge in the north is a neutral camp." },
-					{ zone: 'Silithus', travel: "Silithus is west of Un'Goro Crater, through the pass in its north-west. Cenarion Hold is neutral." },
+					// Forever's Explore Silithus (achievement 856, under Explore Kalimdor and the
+					// Legacy Explorer challenge; client tables 1.60.1.70532) counts the overlays
+					// Crystal Vale, Scarab Wall, Hive'Regal, Hive'Zora, Southwind Village / Valor's
+					// Rest and Cenarion Hold / The Swarming Pillar / Twilight Base Camp, not
+					// Hive'Ashi (#6832).
+					{
+						zone: 'Silithus',
+						travel: "Silithus is west of Un'Goro Crater, through the pass in its north-west. Cenarion Hold is neutral.",
+						skip: ["Hive'Ashi"],
+						tip: "For the Legacy challenge, Valor's Rest counts the same as Southwind Village, and Cenarion Hold the same as Twilight Base Camp: skip those two if your Legacy page already shows Valor's Rest and Cenarion Hold done.",
+					},
 					{
 						zone: 'Azshara',
 						from: { area: 'Haldarr Encampment' },
