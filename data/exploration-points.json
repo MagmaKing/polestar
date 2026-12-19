@@ -24,6 +24,8 @@
 		"5499": { "x": 76.88, "y": 38.92, "source": "#6831, Ironstone Plateau discovered at the reported position" }
 	},
 	"1451": {
-		"5418": { "x": 27.56, "y": 15.32, "source": "#6885, The Crystal Vale discovered at the reported position" }
+		"5416": { "x": 27.91, "y": 43.37, "outsideHitRect": true, "source": "#6886, Hive'Zora discovered at the reported position, north of the hit rect but inside the texture" },
+		"5418": { "x": 27.56, "y": 15.32, "source": "#6885, The Crystal Vale discovered at the reported position" },
+		"5419": { "x": 29.16, "y": 87.36, "outsideHitRect": true, "source": "#6889, The Scarab Wall discovered at the reported position, north of the hit rect but inside the texture" }
 	}
 }
