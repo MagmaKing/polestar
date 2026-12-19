@@ -171,6 +171,8 @@ test("#6832: Silithus lists the six areas Explore Silithus counts, each with its
 	// #6886, #6889: Hive'Zora and The Scarab Wall at the reported spots, north of their hit rects, inside their art.
 	assert.match(silithus, /explore 27\.91,43\.37 "Hive'Zora" achievement 856 criteria 5\b/);
 	assert.match(silithus, /explore 29\.16,87\.36 "The Scarab Wall \/ The Scarab Dais" achievement 856 criteria 4\b/);
+	// #6890: Hive'Regal at the reported spot, just west of its hit rect, inside its art.
+	assert.match(silithus, /explore 48\.79,80\.04 "Hive'Regal \/ Bronzebeard Encampment" achievement 856 criteria 6\b/);
 });
 
 // A zone's Explore achievement: Explore Durotar (728), its criteria under a
