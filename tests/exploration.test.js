@@ -162,6 +162,8 @@ test("#6832: Silithus lists the six areas Explore Silithus counts, each with its
 	assert.deepEqual(crit, [1, 2, 3, 4, 5, 6]);
 	assert.match(silithus, /"Twilight Base Camp \/ Cenarion Hold \/ The Swarming Pillar" achievement 856 criteria 1\b/);
 	assert.match(silithus, /"Southwind Village \/ Valor's Rest" achievement 856 criteria 2\b/);
+	// #6885: The Crystal Vale at the reported discovery spot.
+	assert.match(silithus, /explore 27\.56,15\.32 "The Crystal Vale" achievement 856 criteria 3\b/);
 });
 
 // A zone's Explore achievement: Explore Durotar (728), its criteria under a

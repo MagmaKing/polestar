@@ -76,7 +76,7 @@ step Silithus
   note "Flight path here: Cenarion Hold (Runk Windtamer)." only Horde
   explore 62.4,53.1 "Southwind Village / Valor's Rest" achievement 856 criteria 2 -- any one of these names counts
   explore 48.8,36.7 "Twilight Base Camp / Cenarion Hold / The Swarming Pillar" achievement 856 criteria 1 -- any one of these names counts
-  explore 23.2,17.6 "The Crystal Vale" achievement 856 criteria 3
+  explore 27.56,15.32 "The Crystal Vale" achievement 856 criteria 3
   explore 24.7,58.4 "Hive'Zora" achievement 856 criteria 5
   explore 28.9,95.1 "The Scarab Wall / The Scarab Dais" achievement 856 criteria 4 -- any one of these names counts
   explore 57.1,80.5 "Hive'Regal / Bronzebeard Encampment" achievement 856 criteria 6 -- any one of these names counts
