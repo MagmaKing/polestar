@@ -145,6 +145,8 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 	assert.match(guide('kalimdor-45-60'), /explore 66\.12,9\.07 "Jagged Reef"/);
 	// #6899: Ravencrest Monument at the reported discovery spot.
 	assert.match(guide('kalimdor-45-60'), /explore 66\.39,82\.88 "Ravencrest Monument"/);
+	// #6900: Forlorn Ridge at the reported discovery spot.
+	assert.match(guide('kalimdor-45-60'), /explore 35\.98,70\.53 "Forlorn Ridge"/);
 });
 
 test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
