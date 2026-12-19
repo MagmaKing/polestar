@@ -166,8 +166,35 @@ fn mod_label(m: &str) -> &str {
 	}
 }
 pub const MOD_WORDS: [&str; 29] = [
-	"map", "npc", "object", "item", "quest", "r", "lvl", "optional", "only", "until", "criteria", "era", "live", "nearest", "anywhere", "gather", "reward", "choose", "xp", "money", "group", "direct",
-	"gossip", "grind", "either", "off", "upto", "lure", "achievement",
+	"map",
+	"npc",
+	"object",
+	"item",
+	"quest",
+	"r",
+	"lvl",
+	"optional",
+	"only",
+	"until",
+	"criteria",
+	"era",
+	"live",
+	"nearest",
+	"anywhere",
+	"gather",
+	"reward",
+	"choose",
+	"xp",
+	"money",
+	"group",
+	"direct",
+	"gossip",
+	"grind",
+	"either",
+	"off",
+	"upto",
+	"lure",
+	"achievement",
 ];
 // A party or raid: 2 to 40 players.
 const GROUP_MIN: f64 = 2.0;
