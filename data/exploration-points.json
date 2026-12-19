@@ -18,7 +18,8 @@
 		"5438": { "x": 62.68, "y": 72.79, "outsideHitRect": true, "outsideTexture": true, "source": "#6828, client named Land's End Beach at the reported position and discovered it there" }
 	},
 	"1447": {
-		"5343": { "x": 66.12, "y": 9.07, "source": "#5758, Jagged Reef discovered at the reported position" }
+		"5343": { "x": 66.12, "y": 9.07, "source": "#5758, Jagged Reef discovered at the reported position" },
+		"5346": { "x": 66.39, "y": 82.88, "source": "#6899, Ravencrest Monument discovered at the reported position" }
 	},
 	"1449": {
 		"5499": { "x": 76.88, "y": 38.92, "source": "#6831, Ironstone Plateau discovered at the reported position" }

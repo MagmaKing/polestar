@@ -143,6 +143,8 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 	assert.equal(ashenvale.split('explore 71.62,49.81 "Night Run / Splintertree Post"').length - 1, 2);
 	assert.equal(ashenvale.split('explore 52.75,37.59 "The Howling Vale"').length - 1, 2);
 	assert.match(guide('kalimdor-45-60'), /explore 66\.12,9\.07 "Jagged Reef"/);
+	// #6899: Ravencrest Monument at the reported discovery spot.
+	assert.match(guide('kalimdor-45-60'), /explore 66\.39,82\.88 "Ravencrest Monument"/);
 });
 
 test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
