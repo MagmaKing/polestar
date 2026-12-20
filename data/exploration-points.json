@@ -32,6 +32,7 @@
 		"5419": { "x": 29.16, "y": 87.36, "outsideHitRect": true, "source": "#6889, The Scarab Wall discovered at the reported position, north of the hit rect but inside the texture" }
 	},
 	"1452": {
+		"5508": { "x": 62.12, "y": 67, "source": "#7014, Frostwhisper Gorge discovered at the reported position, above the gorge" },
 		"5514": { "x": 65.04, "y": 18.7, "source": "#7013, The Hidden Grove discovered at the reported position" }
 	}
 }
