@@ -243,3 +243,51 @@ fn supplies_and_studies_is_done_in_the_dustbowl_6517() {
 	write(&mut tree);
 	assert_eq!(tree[file], after);
 }
+
+#[test]
+fn desolace_insane_druids_routes_through_the_barrow_den_entrance_first() {
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| {
+		r["id"] == "6557-desolace-dor-danil-barrow-mouth"
+	}).collect::<Vec<_>>() });
+	let file = "forever/alliance/30-40/02-desolace.guide".to_string();
+	let before = std::fs::read_to_string(root.join("guides").join(&file)).unwrap().replace("\r\n", "\n");
+	let mut tree = BTreeMap::from([(file.clone(), before.clone())]);
+	let rows = apply(&mut tree, std::slice::from_ref(&file), &HashSet::from([1012]), Some("Alliance"), Records { places: None, guide_fixes: Some(&records) }, None);
+	let after = tree[&file].clone();
+	let step = after.split("\nstep ").find(|s| s.lines().any(|l| l.trim_start().starts_with("kill 3940 "))).unwrap();
+	let goal = |l: &str| l.split("--").next().unwrap().trim().to_string();
+	let body: Vec<String> = step.lines().map(goal).filter(|l| l.starts_with("goto ") || l.starts_with("kill ")).collect();
+	assert_eq!(
+		body,
+		[
+			"goto 75.87,75.36 map 1440 live \"The Dor'Danil Barrow Den\"",
+			"kill 3940 quest 1012.1 @77.2,74.0 map 1440",
+			"kill 3941 quest 1012.2 @78.0,72.7 map 1440",
+			"kill 3942 quest 1012.3 @75.1,74.2 map 1440",
+		],
+		"entrance waypoint precedes all three druids ({rows:?})"
+	);
+	assert!(step.contains("\n  tip South from Xavian to Dor'Danil Barrow Den:"), "preserves the step tip");
+	let rows_again = apply(&mut tree, std::slice::from_ref(&file), &HashSet::from([1012]), Some("Alliance"), Records { places: None, guide_fixes: Some(&records) }, None);
+	assert_eq!(tree[&file], after, "idempotent second apply ({rows_again:?})");
+}
+
+/// #6475: the Alliance Searing Gorge guide opened with the gryphon to Thelsamar and the ride through the
+/// Badlands even for a character who could fly straight to Thorium Point.
+#[test]
+fn searing_gorge_opening_walk_is_only_for_a_character_without_thorium_point_6475() {
+	const GUIDE: &str = "forever/alliance/40-50/06-searing-gorge.guide";
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let text = std::fs::read_to_string(root.join("guides").join(GUIDE)).unwrap().replace("\r\n", "\n");
+	let all = document("data/guide-fixes.json");
+	let record = all["fixes"].as_array().unwrap().iter().filter(|r| r["id"] == "6475-sg-thelsamar-way-only-without-thorium-point").cloned().collect::<Vec<_>>();
+	let fixes = json!({ "fixes": record });
+	let records = Records { guide_fixes: Some(&fixes), ..Default::default() };
+	let mut tree: BTreeMap<String, String> = [(GUIDE.to_string(), text)].into_iter().collect();
+	let written: Vec<String> = tree.keys().cloned().collect();
+	apply(&mut tree, &written, &HashSet::new(), Some("Alliance"), records, None);
+	let gated: Vec<&str> = tree[GUIDE].split("\nstep ").filter(|s| s.lines().any(|l| l.trim() == "when !taxi \"Thorium Point\"")).map(|s| s.lines().next().unwrap()).collect();
+	assert_eq!(gated, ["To Ironforge", "Fly to Thelsamar", "Into Searing Gorge", "Searing Gorge"]);
+}

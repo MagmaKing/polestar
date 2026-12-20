@@ -2,6 +2,54 @@
 	"_about": "Polestar's public quest mechanics: how a quest is done beyond its objectives, in our own words, ids and positions. `forge data build --kb` merges it over the private mechanics layers by their rules, into data/forever/mechanics.json. quests: { \"<quest id>\": { kinds, params, steps, note } }. kinds: [{ kind, confidence }]: kind is one of escort, timed, summon-by-item, use-item-at-place, use-item-on-mob, object-click, vendor-buy, crafted, event-start, group/elite, item-from-other-quest, multi-step-in-one-objective, delayed-offer, other; confidence high, medium (default) or low. A kind gains the source `public`; it drives the route when it is high or another source agrees with it; a kind the server data refutes is not added. params: [{ kind, ... }]: the kind's parameters (for example delayed-offer: after, npc, sec, enter (the instance map id whose first visit opens the offer; the Codex carries it as the quest's `enterFirst`); summon-by-item: item, npc); they join a kind some layer keeps, replacing the row with the same kind and item. steps: [{ n, action, target, raises, item, count, place, fact, confidence }]: step n replaces the step with that n or is added; raises is { type, id } with type `npc`, on a step whose target is an NPC: the creature that rises where the target dies (a Darrowshire Spirit from each ghoul and flayer), which the quest database ties to the objective that asks for it, so the target is marked as the one to look for; place is { map, x, y, f } (uiMapID, map percent, f `e` for the Classic frame). note: where each fact comes from (an in-game check, a recording, a player report with its issue number, the game's data). Check an edit with `forge data check-corrections`. See docs/forge/data.md, Changing the data. Hand-checked mechanics fixes, applied over every layer and always driving the route, live in forever-db/corrections/mechanics.json.",
 	"schema": 1,
 	"quests": {
+		"8746": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "use-item",
+					"item": 21315,
+					"fact": "Open the Smokywood Satchel from your bags to get the Pouch of Reindeer Dust. Keep the pouch in your bags and talk to Metzen to free him.",
+					"confidence": "high"
+				}
+			],
+			"note": "Forever gives the Smokywood Satchel (21315) on accepting Metzen the Reindeer. The Pouch of Reindeer Dust (21211) is inside. The quest text says to carry the pouch to Metzen and return it after he is freed. In-game report #6575 and the Forever quest and item records."
+		},
+		"8762": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "use-item",
+					"item": 21315,
+					"fact": "Open the Smokywood Satchel from your bags to get the Pouch of Reindeer Dust. Keep the pouch in your bags and talk to Metzen to free him.",
+					"confidence": "high"
+				}
+			],
+			"note": "Forever gives the Smokywood Satchel (21315) on accepting Metzen the Reindeer. The Pouch of Reindeer Dust (21211) is inside. The quest text says to carry the pouch to Metzen and return it after he is freed. In-game report #6575 and the Forever quest and item records."
+		},
+		"95165": {
+			"kinds": [
+				{
+					"kind": "use-item-at-place",
+					"confidence": "high"
+				}
+			],
+			"params": [
+				{
+					"kind": "use-item-at-place",
+					"item": 268505
+				}
+			],
+			"steps": [
+				{
+					"n": 1,
+					"action": "use-item",
+					"item": 268505,
+					"fact": "Board each of the three Eastsea ships and plant a Remote Explosive Charge at its marked spot.",
+					"confidence": "high"
+				}
+			],
+			"note": "See Ya, Scallywags! issues the Remote Explosive Charges (268505). The quest text and the trusted objective positions in data/recorded/quests.json show one charge on each ship. Lookup report #5772."
+		},
 		"2842": {
 			"steps": [
 				{
@@ -1366,6 +1414,12 @@
 			"note": "Dreadsteed of Xoroth (7631, Warlocks): the summoning with the Black Lodestone (18629) is its spell 23061 (the client's item effect table), which takes a Soul Shard (6265) as its reagent (the client's spell reagent table), and no objective names the shard. Step 50 names it so Lookup's guides have it in the bags first (#4351's sweep); its number leaves the server's own steps 1-5 as they are."
 		},
 		"84318": {
+			"kinds": [
+				{ "kind": "summon-by-item", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "summon-by-item", "item": 227687, "npc": 228619, "npcName": "Orthas" }
+			],
 			"steps": [
 				{
 					"n": 1,
@@ -1375,11 +1429,42 @@
 					"place": { "map": 1423, "x": 23.0, "y": 73.5, "f": "l" },
 					"fact": "Kill a Slack-Jawed Ghoul near the Undercroft in south-western Eastern Plaguelands to make Orthas appear and offer the quest.",
 					"confidence": "high"
+				},
+				{
+					"n": 2,
+					"action": "use-item",
+					"item": 227687,
+					"fact": "At Corin's Crossing in Eastern Plaguelands, use Orthas' Favorite Gold Tooth to summon Orthas, recover his Ornate Warhammer on the upper floor of the eastern building, and turn the quest in to him.",
+					"confidence": "high"
 				}
 			],
-			"note": "Oi! (84318, start of Orthas's Paladin chain in Eastern Plaguelands leading into Oh No Ye Don't! 84319 and A Wee Bit O' Necromancy 84330): Orthas (228619) is not standing there until a Slack-Jawed Ghoul (228620) near the Undercroft is killed. Source: players' in-game recordings meeting Orthas near the Undercroft among the Slack-Jawed Ghouls and the reporter's in-game confirmation on #5298."
+			"note": "Oi! (84318, start of Orthas's Paladin chain in Eastern Plaguelands leading into Oh No Ye Don't! 84319, A Wee Bit O' Necromancy 84330, Send Me On Me Way 84414 and A Thane's Gratitude 84332): Orthas (228619) appears when a Slack-Jawed Ghoul (228620) near the Undercroft is killed, and Orthas' Favorite Gold Tooth (227687) summons him at Corin's Crossing and for turn-ins. Source: players' in-game recordings and reporters' in-game confirmations on #5298 and #6724."
+		},
+		"84319": {
+			"kinds": [
+				{ "kind": "summon-by-item", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "summon-by-item", "item": 227687, "npc": 228619, "npcName": "Orthas" }
+			],
+			"steps": [
+				{
+					"n": 1,
+					"action": "use-item",
+					"item": 227687,
+					"fact": "Use Orthas' Favorite Gold Tooth from your bags to summon Orthas whenever you need to take or turn in Oh No Ye Don't! after looting his Partially-Digested Plate Armor in the Plaguewood.",
+					"confidence": "high"
+				}
+			],
+			"note": "Oh No Ye Don't! (84319): second quest in Orthas's (228619) Paladin chain. Use Orthas' Favorite Gold Tooth (227687) to summon Orthas to accept and hand in the quest. Source: players' in-game recordings and #6724."
 		},
 		"84330": {
+			"kinds": [
+				{ "kind": "summon-by-item", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "summon-by-item", "item": 227687, "npc": 228619, "npcName": "Orthas" }
+			],
 			"steps": [
 				{
 					"n": 1,
@@ -1389,9 +1474,28 @@
 					"place": { "map": 1423, "x": 23.0, "y": 73.5, "f": "l" },
 					"fact": "Kill a Slack-Jawed Ghoul near the Undercroft in south-western Eastern Plaguelands to make Orthas appear (or summon him with Orthas' Favorite Gold Tooth from earlier in his chain).",
 					"confidence": "high"
+				},
+				{
+					"n": 2,
+					"action": "turnin",
+					"target": { "type": "npc", "id": 229018 },
+					"fact": "Bring the Necrotic Runestone to the Rotting Dwarf Corpse west of Darrowshire in Eastern Plaguelands to turn in the quest and pick up Send Me On Me Way.",
+					"confidence": "high"
 				}
 			],
-			"note": "A Wee Bit O' Necromancy (84330): third quest in Orthas's (228619) Paladin chain after Oi! (84318) and Oh No Ye Don't! (84319). Orthas appears when you kill a Slack-Jawed Ghoul (228620) near the Undercroft in south-western Eastern Plaguelands (or via Orthas' Favorite Gold Tooth 227687 given by 84318). Source: players' in-game recordings and the reporter's in-game confirmation on #5298."
+			"note": "A Wee Bit O' Necromancy (84330): third quest in Orthas's (228619) Paladin chain after Oi! (84318) and Oh No Ye Don't! (84319), handed in at the Rotting Dwarf Corpse (229018) west of Darrowshire. Source: players' in-game recordings and #5298 / #6724."
+		},
+		"84414": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "interact",
+					"target": { "type": "object", "id": 462236 },
+					"fact": "Complete the spirit ritual at the Rotting Dwarf Corpse west of Darrowshire to send Orthas' spirit on his way, then interact with his remains to turn in the quest and take A Thane's Gratitude.",
+					"confidence": "high"
+				}
+			],
+			"note": "Send Me On Me Way (84414): fourth quest in Orthas's Paladin chain, taken at the Rotting Dwarf Corpse (229018) and turned in at object 462236 before A Thane's Gratitude (84332). Source: players' in-game recordings and #6724."
 		},
 		"99258": {
 			"kinds": [
