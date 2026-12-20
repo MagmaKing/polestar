@@ -30,5 +30,8 @@
 		"5416": { "x": 27.91, "y": 43.37, "outsideHitRect": true, "source": "#6886, Hive'Zora discovered at the reported position, north of the hit rect but inside the texture" },
 		"5418": { "x": 27.56, "y": 15.32, "source": "#6885, The Crystal Vale discovered at the reported position" },
 		"5419": { "x": 29.16, "y": 87.36, "outsideHitRect": true, "source": "#6889, The Scarab Wall discovered at the reported position, north of the hit rect but inside the texture" }
+	},
+	"1452": {
+		"5514": { "x": 65.04, "y": 18.7, "source": "#7013, The Hidden Grove discovered at the reported position" }
 	}
 }
