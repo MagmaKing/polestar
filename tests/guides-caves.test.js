@@ -194,6 +194,12 @@ for (const c of FLOORS) {
 	});
 }
 
+test("Miner's Fortune targets the group below the lone high Overseer (#5717)", { skip }, () => {
+	const goal = compiled('forever/horde/02-the-barrens.guide').steps.flatMap((s) => s.goals).find((g) => g.item === 5097);
+	const camp = goal.spots.find((s) => s.x === 61.4 && s.y === 5.3);
+	assert.equal(camp.z, 89.8, JSON.stringify(goal.spots));
+});
+
 // Goals whose spawn spots lie off their spawns: each spot carries its floor's height (heights.js spotHeight), so the
 // walk to the spot the arrow picks ends there, not on the ground above.
 const SPOTS = [

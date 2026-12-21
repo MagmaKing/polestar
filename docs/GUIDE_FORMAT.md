@@ -1522,7 +1522,13 @@ lie 19 to 26 yards from their nearest spawn, #4352; a spot no spawn gives a
 height, a record of `data/goal-heights.json` within 5 yards of it) and to every candidate of a
 smart target (`nearest`, class and profession trainers, by the candidate's
 own NPC), so the walk to the place or NPC the arrow picks ends on its floor
-too. Any other `goto`, `explore` (places), `collect … nearest`'s farm spots
+too. For a `collect` camp with at least five spawns and a matching count of
+nearby source spawns, the nearest can be alone on another floor (#5717).
+If the others span at most 8 yards vertically and the nearest is more than
+16 yards above or below them, their 8-yard arrival ranges do not overlap.
+The camp then uses the closest of those others.
+
+Any other `goto`, `explore` (places), `collect … nearest`'s farm spots
 (a cluster of several droppers) and any other `use` never get one. `compile` prints how many got one ("heights: N of M NPC or object goals,
 N of M smart-target candidates and N of M spawn spots got z"). In the game the
 walk is searched with the height and asked again without it when that finds
