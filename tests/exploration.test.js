@@ -153,7 +153,7 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 	assert.match(guide('kalimdor-45-60'), /explore 62\.12,67 "Frostwhisper Gorge"/);
 });
 
-test('#7191, #7192, #7193, #7194: Misty Shore, The Uplands and the Circles of West and East Binding aim at the reported discovery spots', () => {
+test("#7191, #7192, #7193, #7194, #7195: Misty Shore, The Uplands, the Circles of West and East Binding and Faldir's Cove aim at the reported discovery spots", () => {
 	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-30-45.guide'), 'utf8');
 	// Misty Shore: south of its hit rect, inside its art.
 	assert.match(guide, /explore 25\.3,50\.61 "Misty Shore" achievement 760 criteria 3\b/);
@@ -163,6 +163,8 @@ test('#7191, #7192, #7193, #7194: Misty Shore, The Uplands and the Circles of We
 	assert.match(guide, /explore 23\.67,29\.06 "Circle of West Binding" achievement 761 criteria 13\b/);
 	// #7194: Circle of East Binding at the reported discovery spot.
 	assert.match(guide, /explore 66\.38,31\.89 "Circle of East Binding" achievement 761 criteria 16\b/);
+	// #7195: Faldir's Cove at the reported discovery spot.
+	assert.match(guide, /explore 22\.15,79\.94 "Faldir's Cove" achievement 761 criteria 11\b/);
 });
 
 test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {

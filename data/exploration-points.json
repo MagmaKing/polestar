@@ -13,7 +13,8 @@
 	},
 	"1417": {
 		"5089": { "x": 66.38, "y": 31.89, "source": "#7194, Circle of East Binding discovered at the reported position" },
-		"5092": { "x": 23.67, "y": 29.06, "source": "#7193, Circle of West Binding discovered at the reported position" }
+		"5092": { "x": 23.67, "y": 29.06, "source": "#7193, Circle of West Binding discovered at the reported position" },
+		"5094": { "x": 22.15, "y": 79.94, "source": "#7195, Faldir's Cove discovered at the reported position" }
 	},
 	"1440": {
 		"5330": { "x": 71.62, "y": 49.81, "outsideHitRect": true, "source": "#6570, client named Night Run at the reported position" },
