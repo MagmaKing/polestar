@@ -11,6 +11,9 @@
 		"5044": { "x": 25.3, "y": 50.61, "outsideHitRect": true, "source": "#7191, Misty Shore discovered at the reported position, south of the hit rect but inside the texture" },
 		"5050": { "x": 32.02, "y": 31.92, "outsideHitRect": true, "outsideTexture": true, "source": "#7192, client named The Uplands at the reported position and discovered it there, west of its map art" }
 	},
+	"1417": {
+		"5092": { "x": 23.67, "y": 29.06, "source": "#7193, Circle of West Binding discovered at the reported position" }
+	},
 	"1440": {
 		"5330": { "x": 71.62, "y": 49.81, "outsideHitRect": true, "source": "#6570, client named Night Run at the reported position" },
 		"5333": { "x": 52.75, "y": 37.59, "source": "#6566, The Howling Vale discovered at the reported position" }

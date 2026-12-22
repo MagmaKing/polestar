@@ -55,7 +55,7 @@ step Arathi Highlands (1/2)
   note "Hammerfall in the east is the Horde town; Refuge Pointe in the middle is Alliance." only Horde
   note "Flight path here: Refuge Pointe (Cedrik Prose)." only Alliance
   note "Flight path here: Hammerfall (Urda)." only Horde
-  explore 22.2,25.4 "Circle of West Binding" achievement 761 criteria 13
+  explore 23.67,29.06 "Circle of West Binding" achievement 761 criteria 13
   explore 17.7,37.8 "Thoradin's Wall" achievement 761 criteria 7
   explore 31.7,31.4 "Northfold Manor" achievement 761 criteria 14
   explore 37.7,41.5 "Boulder'gor" achievement 761 criteria 9
