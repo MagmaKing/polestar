@@ -12,6 +12,7 @@
 		"5050": { "x": 32.02, "y": 31.92, "outsideHitRect": true, "outsideTexture": true, "source": "#7192, client named The Uplands at the reported position and discovered it there, west of its map art" }
 	},
 	"1417": {
+		"5089": { "x": 66.38, "y": 31.89, "source": "#7194, Circle of East Binding discovered at the reported position" },
 		"5092": { "x": 23.67, "y": 29.06, "source": "#7193, Circle of West Binding discovered at the reported position" }
 	},
 	"1440": {
