@@ -71,6 +71,10 @@ local function polyMarks(attr)
 	return m
 end
 
+local function interior(attr)
+	return attr % 8 == 4 or floor(attr / 32) % 2 == 1
+end
+
 local function desireTier(attr)
 	return floor(attr / 64)
 end
@@ -297,8 +301,13 @@ local function scanTileSurfaces(tile, wx, wy, out, areas)
 		end
 	end
 	-- Recast erodes walkable indoor/city decks and narrow ramps inward by agent_radius (~0.6-1.0 yd)
-	-- from walls and ledges. Include distinct-height indoor/city/covered floors within ERODE_R (1.5 yd)
-	-- so hugging a cave ledge or narrow Undercity ramp never drops floor tracking onto a floor 12 yd below.
+	-- from walls and ledges. Include eroded indoor/city/covered ledges except when a single exact
+	-- city WMO floor covers (wx, wy) and the eroded polygon lies beneath it — preventing elevator
+	-- chambers (e.g. Undercity bottom/top lifts) from picking up phantom shaft floors 20-96 yd below
+	-- while preserving eroded upper balconies and multi-level ramps (e.g. Ironforge, Booty Bay, Ban'ethil).
+	local exactN = n
+	local hasExactCityWmo = hasCityWmo
+	local maxExactCityZ = topCityZ
 	local sx0 = floor((wx - ERODE_R - tile.wx0) * INV_CELL)
 	local sx1 = floor((wx + ERODE_R - tile.wx0) * INV_CELL)
 	local sy0 = floor((wy - ERODE_R - tile.wy0) * INV_CELL)
@@ -317,7 +326,7 @@ local function scanTileSurfaces(tile, wx, wy, out, areas)
 				local bc = attr % 8
 				if bc == 4 or bc == 5 or floor(attr / 32) % 2 == 1 then
 					local _, _, cz, d2 = closestPointOnPoly(tile, pid, wx, wy)
-					if d2 > 0 and d2 <= ERODE_R2 then
+					if d2 > 0 and d2 <= ERODE_R2 and (not (exactN == 1 and hasExactCityWmo) or cz > maxExactCityZ + 2.0) then
 						local dup = false
 						for k = 1, n do
 							if abs(cz - out[k]) < 2.0 then
@@ -346,8 +355,13 @@ local function scanTileSurfaces(tile, wx, wy, out, areas)
 	end
 	-- Suppress buried underground terrain (cls==0, area==0) lying > 3 yd beneath an open city WMO floor
 	-- (e.g. Durotar terrain beneath Orgrimmar's Valley of Strength), and clear SURFACE_INDOOR on the
-	-- exposed top street of a city WMO when no upper floor sits above it.
+	-- exposed top street of a stacked city WMO (e.g. Ruins of Lordaeron courtyard above Undercity)
+	-- when no higher floor sits above it, while preserving single-floor roofed interiors (e.g. tunnels).
 	if hasCityWmo and n > 0 then
+		local maxZ = -huge
+		for i = 1, n do
+			if out[i] > maxZ then maxZ = out[i] end
+		end
 		local write = 0
 		for i = 1, n do
 			local pid = scanPid[i]
@@ -359,7 +373,11 @@ local function scanTileSurfaces(tile, wx, wy, out, areas)
 			if not buriedUnderCity then
 				write = write + 1
 				out[write] = z
-				out[-write] = out[-i]
+				local m = out[-i]
+				if n >= 2 and bc == 5 and area > 0 and m == SURFACE_INDOOR and z >= maxZ - 0.5 then
+					m = 0
+				end
+				out[-write] = m
 				if areas then
 					areas[write] = areas[i]
 				end
@@ -614,6 +632,8 @@ function Spatial.TrailFloor(map, wx, wy, reach, near, subzoneId, indoors)
 		if z ~= nil then
 			local dt = desireTier(pa[pid])
 			local dz = near and abs(z - near) or 0
+			-- Traffic alone must not turn a basement into a known player height.
+			if indoors == false and interior(pa[pid]) then dt = 0 end
 			if dt > 0 and dz <= ZTOL and (dt > bestTier or (dt == bestTier and dz < bestDz)) then
 				bestZ, bestTier, bestDz = z, dt, dz
 			end
@@ -709,9 +729,7 @@ end
 
 -- Score an exact containing candidate during heightless SnapPoly disambiguation.
 local function pickHeightlessCandidate(st, tile, sx, sy, wx, wy, n, opts)
-	if n == 1 then
-		return 1
-	end
+	if n == 1 and not (opts and opts.indoors == false) then return 1 end
 	local floors = opts and opts.floors
 	local subzoneId = opts and opts.subzoneId
 	local indoors = opts and opts.indoors
@@ -755,9 +773,12 @@ local function pickHeightlessCandidate(st, tile, sx, sy, wx, wy, n, opts)
 	end
 	local bestIdx, bestScore = 1, huge
 	local pa = tile.pa
-	local topCityZ = -huge
+	local topCityZ, openZ = -huge, -huge
 	for i = 1, n do
 		local pid = candPoly[i]
+		if indoors == false and not interior(pa[pid]) and candMarks[i] == 0 then
+			openZ = max(openZ, candZ[i])
+		end
 		if (pa[pid] % 8) == 5 and (candArea[i] or 0) > 0 and candZ[i] > topCityZ then
 			topCityZ = candZ[i]
 		end
@@ -769,6 +790,9 @@ local function pickHeightlessCandidate(st, tile, sx, sy, wx, wy, n, opts)
 		local score = heightlessBonus(pa[pid], polyInternalDegree(tile, pid), candZ[i], zp, area, hasCityAbove)
 		if indoors == true and candMarks[i] >= SURFACE_INDOOR then
 			score = score - 15.0
+		elseif indoors == false and interior(pa[pid]) and openZ > candZ[i] + 3
+			and not (zp and abs(zp - candZ[i]) <= 3) then
+			score = score + 20
 		end
 		if subzoneId and subzoneId > 0 and area == subzoneId then
 			score = score - 20.0
@@ -778,7 +802,10 @@ local function pickHeightlessCandidate(st, tile, sx, sy, wx, wy, n, opts)
 			bestIdx = i
 		end
 	end
-	return bestIdx
+	-- A small gap at a terrain edge can leave only the basement directly below.
+	local edge = indoors == false and openZ == -huge and interior(pa[candPoly[bestIdx]])
+		and not (zp and abs(zp - candZ[bestIdx]) <= 3) and not floors and not subzoneId
+	return bestIdx, edge
 end
 
 -- Multi-floor Z-aware polygon snapping with 3x3 sub-grid edge fallback & rescue tracking.
@@ -804,6 +831,7 @@ function Spatial.SnapPoly(st, wx, wy, wz, opts)
 		if wz then zTol = 3 end
 	end
 	-- Pass 1: exact containing polygons in the target tile's sub-grid cell.
+	local outdoorEdge
 	local p1Tile, p1Poly, p1Z, p1Dz = nil, nil, nil, huge
 	if tile then
 		local sx, sy, cell = subCellIndex(tile, wx, wy)
@@ -839,8 +867,10 @@ function Spatial.SnapPoly(st, wx, wy, wz, opts)
 					p1Tile, p1Poly, p1Z, p1Dz = tile, candPoly[bestIdx], candZ[bestIdx], bestDz
 				end
 			else
-				local pick = pickHeightlessCandidate(st, tile, sx, sy, wx, wy, n, opts)
-				return tile, candPoly[pick], wx, wy, candZ[pick], false
+				local pick, edge = pickHeightlessCandidate(st, tile, sx, sy, wx, wy, n, opts)
+				if not edge then return tile, candPoly[pick], wx, wy, candZ[pick], false end
+				outdoorEdge = true
+				p1Tile, p1Poly, p1Z = tile, candPoly[pick], candZ[pick]
 			end
 		end
 	end
@@ -868,7 +898,7 @@ function Spatial.SnapPoly(st, wx, wy, wz, opts)
 	local maxDz = rescue and 30.0 or zTol
 
 	for pass = 1, 2 do
-		local rad = pass == 1 and maxR or 35.0
+		local rad = outdoorEdge and 1.5 or (pass == 1 and maxR or 35.0)
 		local r2 = rad * rad
 		local cSpan = floor(rad * INV_CELL) + 1
 		if cSpan > 6 then cSpan = 6 end
@@ -894,12 +924,14 @@ function Spatial.SnapPoly(st, wx, wy, wz, opts)
 					for idx = sgOff[cell], sgOff[cell + 1] - 1 do
 						local pid = sgPolys[idx]
 						local px, py, pz, d2 = closestPointOnPoly(nt, pid, wx, wy)
-						if d2 <= r2 then
+						if d2 <= r2 and (not outdoorEdge or (pz > p1Z + 3 and not interior(pa[pid]) and pa[pid] % 8 ~= 6)) then
 							local dz = wz and abs(pz - wz) or 0
 							local allowZ = (wz == nil) or (dz <= maxDz) or (rescue and pz < wz and (wz - pz) <= 30.0)
 							if allowZ then
 								local score
-								if wz ~= nil then
+								if outdoorEdge then
+									score = d2
+								elseif wz ~= nil then
 									score = sqrt(d2) + dz * 2.0 - desireTier(pa[pid]) * 0.15
 								else
 									score = sqrt(d2) + heightlessBonus(pa[pid], polyInternalDegree(nt, pid), pz, priorZ)

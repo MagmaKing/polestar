@@ -64,7 +64,7 @@ return {
 
 	-- Step 14: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {zone:1453} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}."] = "{npc:6122}在{zone:1453}的{object:2101}，就在{object:2164}的地下室里。",
+	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}. Take the stairs behind {npc:6122} down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle."] = "",
 	-- {npc:5676} Summoned Voidwalker · {item:6928} Bloodstone Choker
 	["{npc:5676}: use the {item:6928} at the circle"] = "{npc:5676}：在法阵处使用{item:6928}",
 
@@ -294,7 +294,6 @@ return {
 	-- Step 56: Shaman training
 	["Shaman training"] = "萨满祭司训练",
 	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {area:1537} Ironforge · {npc:1573} Gryth Thurden · {object:32372} Great Forge · {npc:258098} Eldrun Stormbreaker
-	-- was: ["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back for the boat."] = "前往{zone:1453}。那里没有萨满祭司训练师：从{object:28027}乘{area:2257}前往{zone:1455}，在{npc:258098}处学习技能，然后乘地铁返回坐船。"
 	["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {area:1537}, learn the {area:1537} flight path from {npc:1573} in the {object:32372}, train with {npc:258098}, then ride the tram back for the boat."] = "前往{zone:1453}。城里没有萨满祭司训练师，先从{object:28027}乘{area:2257}去{area:1537}。在{object:32372}找{npc:1573}开通{area:1537}的飞行点，再找{npc:258098}学习技能，然后坐地铁回去乘船。",
 	-- {npc:1573} Gryth Thurden · {object:32372} Great Forge
 	["{npc:1573}, in the {object:32372}"] = "{npc:1573}，在{object:32372}",
@@ -476,6 +475,7 @@ return {
 	-- ["{npc:476} walks around {area:54}: look inside the circle on the map"] = "{npc:476}在{area:54}附近走动：在地图上的圆圈里找",
 	-- ["{npc:523}; skip the free flight it offers"] = "{npc:523}；不要乘坐它提供的免费飞行",
 	-- ["{npc:6089}: Defensive Stance"] = "{npc:6089}：防御姿态",
+	-- ["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}."] = "{npc:6122}在{zone:1453}的{object:2101}，就在{object:2164}的地下室里。",
 	-- ["{object:81}'s tower and {npc:523}"] = "哨兵岭的塔和{npc:523}",
 	-- ["{quest:153}: every Defias drops them"] = "{quest:153}：每个迪菲亚都会掉落",
 	-- ["{quest:153}: every Defias drops them, from {area:111} to the {area:916}"] = "{quest:153}：每个迪菲亚都会掉落，从{area:111}到{area:916}",

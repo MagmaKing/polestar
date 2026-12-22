@@ -205,6 +205,28 @@ fn northshire_abbey_takes_mcbrides_follow_ups_before_brother_paxton() {
 	assert_eq!(after.lines().count(), before.lines().count(), "lines move, none is added or dropped");
 }
 
+#[test]
+fn elwynn_binding_sends_the_warlock_down_to_the_circle_before_using_the_choker() {
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 5775).collect::<Vec<_>>() });
+	for (file, expected_steps) in [("forever/alliance/human/01-elwynn-forest.guide", 1), ("forever/alliance/02-westfall.guide", 2)] {
+		let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap();
+		let mut tree = BTreeMap::from([(file.to_string(), seed.clone())]);
+		apply(&mut tree, &[file.into()], &HashSet::from([1689]), Some("Alliance"), Records { guide_fixes: Some(&records), ..Records::default() }, None);
+		let out = &tree[file];
+		let steps = out.split("\nstep The Binding\n").skip(1);
+		assert_eq!(steps.clone().count(), expected_steps, "{file}");
+		for section in steps {
+			let step = section.split("\nstep ").next().unwrap();
+			let tip = step.lines().find(|line| line.trim_start().starts_with("tip ")).unwrap();
+			assert!(tip.contains("stairs behind Gakin") && tip.contains("left") && tip.contains("summoning circle"), "{file}: {tip}");
+			assert!(!tip.to_ascii_lowercase().contains("use the"), "{file}: tip repeats use row: {tip}");
+		}
+		assert_eq!(without_tips(out), without_tips(&seed));
+	}
+}
+
 // BigEasy (#6517): Supplies and Studies (97663) pointed at the Dustbelcher camp in the east of the Badlands
 // (62.0,70.2), which has the ogres but neither Etched Stone. The quest asks for ogres in the Dustbowl, where
 // both stones stand beside the ogre camp (players' recordings: 30.21,58.25, 31.68,60.9 and 28.85,60.4).
@@ -290,4 +312,38 @@ fn searing_gorge_opening_walk_is_only_for_a_character_without_thorium_point_6475
 	apply(&mut tree, &written, &HashSet::new(), Some("Alliance"), records, None);
 	let gated: Vec<&str> = tree[GUIDE].split("\nstep ").filter(|s| s.lines().any(|l| l.trim() == "when !taxi \"Thorium Point\"")).map(|s| s.lines().next().unwrap()).collect();
 	assert_eq!(gated, ["To Ironforge", "Fly to Thelsamar", "Into Searing Gorge", "Searing Gorge"]);
+}
+
+// jvlar (#6748): The Black Shield's venom-sac step (1322.1) looped over one spot, the Darkfang Spider (4413) by
+// Brackenwall (twice: 42.72,13.85 and 42.9,14.2), which has two spawns in Dustwallow Marsh, and the player found nothing there. Every Darkfang kind drops
+// the sacs; the place record adds the two nearest Darkfang Lurker camps in the same woods to the loop, where players
+// looted them (data/recorded/quests.json: 40.9,18.71 and 43.67,22.46).
+#[test]
+fn black_shield_venom_sacs_loop_over_the_lurker_camps_6748() {
+	let file = "forever/horde/30-40/04-dustwallow-marsh.guide";
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let before = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap().replace("\r\n", "\n");
+	let all = document("data/places.json");
+	let places = json!({ "places": all["places"].as_array().unwrap().iter().filter(|r| r["issue"] == 6748).collect::<Vec<_>>() });
+	let step_of = |text: &str| text.split("\nstep ").find(|s| s.lines().any(|l| l.trim_start().starts_with("collect 5959 quest 1322.1"))).unwrap().to_string();
+	let gotos = |step: &str| step.lines().filter(|l| l.trim_start().starts_with("goto ")).map(|l| l.trim().to_string()).collect::<Vec<_>>();
+	assert_eq!(gotos(&step_of(&before)), ["goto 42.72,13.85 map 1445 r 30", "goto 42.9,14.2 map 1445 r 30"], "the seed loops over the one Darkfang Spider spawn");
+	let mut tree = BTreeMap::from([(file.to_string(), before.clone())]);
+	let write = |tree: &mut BTreeMap<String, String>| apply(tree, &[file.into()], &HashSet::from([1322]), Some("Horde"), Records { places: Some(&places), guide_fixes: None }, None);
+	let rows = write(&mut tree);
+	assert!(rows.len() == 1 && rows[0].state == "applied", "{rows:?}");
+	let after = tree[file].clone();
+	let step = step_of(&after);
+	assert_eq!(gotos(&step), ["goto 42.72,13.85 map 1445 era", "goto 40.9,18.71 map 1445 era", "goto 43.67,22.46 map 1445 era"], "{step}");
+	assert!(step.contains("  loop\n  goto 42.72,13.85"), "{step}");
+	// Outside the step nothing moves, and a second write changes nothing.
+	let rest = |text: &str| text.split("\nstep ").filter(|s| !s.contains("collect 5959 quest 1322.1")).map(str::to_string).collect::<Vec<_>>();
+	assert_eq!(rest(&before), rest(&after));
+	let again = write(&mut tree);
+	assert_eq!(tree[file], after);
+	assert!(again.iter().all(|r| r.state == "redundant"), "{again:?}");
+	// The Alliance routes do not take the record.
+	let mut alliance = BTreeMap::from([(file.to_string(), before.clone())]);
+	apply(&mut alliance, &[file.into()], &HashSet::from([1322]), Some("Alliance"), Records { places: Some(&places), guide_fixes: None }, None);
+	assert_eq!(alliance[file], before);
 }

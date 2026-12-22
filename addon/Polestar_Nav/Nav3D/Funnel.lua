@@ -19,7 +19,7 @@ local VOXEL = TileStore.VOXEL
 local SIDE_DTX = TileStore.SIDE_DTX
 local SIDE_DTY = TileStore.SIDE_DTY
 
-local CORNER_INSET = 2.75 -- yd wall/cliff clearance (capped at 0.42 * W)
+local CORNER_INSET = 2.75 -- yd wall/cliff/canal-rim clearance (capped at 0.42 * W)
 local INSET_FRAC = 0.42
 local HEIGHT_DEV_MAX = 2.0 -- yd max chord Z deviation over hills/bridges/ramps
 local MAX_SEG_LEN = 40.0 -- yd max segment span for Follow.lua & RouteLines.lua
@@ -42,45 +42,55 @@ local function triArea2(ax, ay, bx, by, cx, cy)
 	return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
 end
 
--- Check whether vertex `vid` on `tile` touches any solid wall/cliff edge (0 allocs).
-local function isWallVertex(st, tile, pid, vid)
+-- Check whether vertex `vid` on `tile` touches any solid wall/cliff edge or dry-to-water rim (0 allocs).
+local function isWallVertex(st, tile, pid, vid, waterWalking)
 	local pv = tile.p[pid]
 	local nv = (pv % 8) + 3
 	local coff = floor(pv / 32)
-	local c, v = tile.c, tile.v
+	local c, v, pa = tile.c, tile.v, tile.pa
+	local dryPoly = not waterWalking and (pa[pid] % 8) ~= 6
 	for e = 0, nv - 1 do
 		local ck = c[coff + e + 1]
 		local vA = ck % 65536
 		local vB = c[coff + ((e + 1) % nv) + 1] % 65536
-		if (vA == vid or vB == vid) and ck < 65536 then
-			-- Unlinked edge: check if it is a linked cross-tile border edge.
-			local pkA, pkB = v[vA], v[vB]
-			local gxA, gxB = pkA % 256, pkB % 256
-			local gzA = floor(pkA / 256) % 256
-			local gzB = floor(pkB / 256) % 256
-			local side = nil
-			if gxA == 200 and gxB == 200 then side = 0
-			elseif gxA == 0 and gxB == 0 then side = 4
-			elseif gzA == 200 and gzB == 200 then side = 2
-			elseif gzA == 0 and gzB == 0 then side = 6
-			end
-			if side == nil then
-				return true
-			end
-			local nbrT = TileStore.GetLoaded(st, tile.tx + SIDE_DTX[side], tile.ty + SIDE_DTY[side])
-			local xl = nbrT and tile.xNbr[side] == nbrT and tile.xLinks[side] or nil
-			local pl = xl and xl[pid]
-			local linked = false
-			if pl then
-				for j = 1, #pl, 4 do
-					if pl[j] == e then
-						linked = true
-						break
+		if vA == vid or vB == vid then
+			if ck < 65536 then
+				-- Unlinked edge: check if it is a linked cross-tile border edge.
+				local pkA, pkB = v[vA], v[vB]
+				local gxA, gxB = pkA % 256, pkB % 256
+				local gzA = floor(pkA / 256) % 256
+				local gzB = floor(pkB / 256) % 256
+				local side = nil
+				if gxA == 200 and gxB == 200 then side = 0
+				elseif gxA == 0 and gxB == 0 then side = 4
+				elseif gzA == 200 and gzB == 200 then side = 2
+				elseif gzA == 0 and gzB == 0 then side = 6
+				end
+				if side == nil then
+					return true
+				end
+				local nbrT = TileStore.GetLoaded(st, tile.tx + SIDE_DTX[side], tile.ty + SIDE_DTY[side])
+				local xl = nbrT and tile.xNbr[side] == nbrT and tile.xLinks[side] or nil
+				local pl = xl and xl[pid]
+				local linked = false
+				if pl then
+					for j = 1, #pl, 4 do
+						if pl[j] == e then
+							linked = true
+							if dryPoly and nbrT.pa and (nbrT.pa[pl[j + 1]] % 8) == 6 then
+								return true
+							end
+						end
 					end
 				end
-			end
-			if not linked then
-				return true
+				if not linked then
+					return true
+				end
+			elseif dryPoly then
+				local nbrPoly = floor(ck / 65536)
+				if nbrPoly > 0 and (pa[nbrPoly] % 8) == 6 then
+					return true
+				end
 			end
 		end
 	end
@@ -88,7 +98,7 @@ local function isWallVertex(st, tile, pid, vid)
 end
 
 -- Extract portal segment (R = vA clipped at bmin, L = vB clipped at bmax) for corridor step k -> k+1.
-local function extractPortal(st, t1, p1, t2, p2, linkCode)
+local function extractPortal(st, t1, p1, t2, p2, linkCode, waterWalking)
 	local pv = t1.p[p1]
 	local nv = (pv % 8) + 3
 	local coff = floor(pv / 32)
@@ -118,12 +128,14 @@ local function extractPortal(st, t1, p1, t2, p2, linkCode)
 	local t1f = bmax * (1 / 255)
 	local rx, ry, rz = ax + (bx - ax) * t0, ay + (by - ay) * t0, az + (bz - az) * t0
 	local lx, ly, lz = ax + (bx - ax) * t1f, ay + (by - ay) * t1f, az + (bz - az) * t1f
-	local wallR = isWallVertex(st, t1, p1, vA)
-	local wallL = isWallVertex(st, t1, p1, vB)
+	-- Preserve intentional dry <-> water transitions (planned swim entry/exit) without pushing away from shore.
+	local allowWater = waterWalking or (t1.pa[p1] % 8) == 6 or (t2.pa[p2] % 8) == 6
+	local wallR = isWallVertex(st, t1, p1, vA, allowWater)
+	local wallL = isWallVertex(st, t1, p1, vB, allowWater)
 	-- Also check if endpoints touch wall edges on destination polygon (same tile only).
 	if t1 == t2 then
-		if not wallR then wallR = isWallVertex(st, t2, p2, vA) end
-		if not wallL then wallL = isWallVertex(st, t2, p2, vB) end
+		if not wallR then wallR = isWallVertex(st, t2, p2, vA, allowWater) end
+		if not wallL then wallL = isWallVertex(st, t2, p2, vB, allowWater) end
 	end
 	return rx, ry, rz, lx, ly, lz, wallR, wallL
 end
@@ -194,6 +206,10 @@ local function appendPoint(points, map, x, y, z, covered, detail, cls, rideFrom,
 	return pt
 end
 
+local function sheltered(attr)
+	return attr % 8 == 4 or floor(attr / 32) % 2 == 1
+end
+
 -- Emit straight segment (ax,ay,az) -> (bx,by,bz) spanning portals [iA..iB], preserving hill/bridge
 -- crests (|dz| <= HEIGHT_DEV_MAX) and subdividing outdoor spans > MAX_SEG_LEN (40 yd).
 local function emitSpan(points, map, a, ax, ay, az, bx, by, bz, iA, iB, covered, detail, cls, waterWalking, depth)
@@ -214,17 +230,37 @@ local function emitSpan(points, map, a, ax, ay, az, bx, by, bz, iA, iB, covered,
 				local s = (qx * py - qy * px) / denom
 				local t = (qx * segDy - qy * segDx) / denom
 				if s > 0.02 and s < 0.98 then
+					-- A straight, level tunnel has no corner or crest to
+					-- preserve its mouth. Split at the actual crossing,
+					-- keeping the same chord and the depth bound above.
+					local doorway = t >= 0 and t <= 1 and sheltered(pAttr[j]) ~= sheltered(pAttr[j + 1])
 					if t < 0 then t = 0 elseif t > 1 then t = 1 end
 					local zMesh = rz + (pLz[j] - rz) * t
 					local zChord = az + (bz - az) * s
 					local dev = abs(zMesh - zChord)
-					if dev > bestDev then
-						bestDev = dev
+					if dev > bestDev or (doorway and not bestJ) then
+						bestDev = max(bestDev, dev)
 						bestJ = j
 						bestX = rx + px * t
 						bestY = ry + py * t
 						bestZ = zMesh
 					end
+				end
+			end
+		end
+		-- A straight span can cut across a forbidden climb even though
+		-- the corridor bends round it. Keep a portal only if both halves
+		-- are clear. The final boundary check still rejects unsafe walks.
+		local cuts = a.spanCuts
+		if not bestJ and cuts and TileStore.CutBlocked(cuts, ax, ay, az, bx, by, bz) then
+			for j = iA + 1, iB - 1 do
+				local x, y, z = (pRx[j]+pLx[j])*.5, (pRy[j]+pLy[j])*.5, (pRz[j]+pLz[j])*.5
+				if not TileStore.CutBlocked(cuts, ax, ay, az, x, y, z)
+					and not TileStore.CutBlocked(cuts, x, y, z, bx, by, bz)
+					and Raycast.SightClear(map, ax, ay, az, x, y, z, nil, true, .25)
+					and Raycast.SightClear(map, x, y, z, bx, by, bz, nil, true, .25) then
+					bestJ, bestX, bestY, bestZ = j, x, y, z
+					break
 				end
 			end
 		end
@@ -426,6 +462,7 @@ local function smoothWalkSubCorridor(points, st, a, segStart, segEnd, sx, sy, sz
 	local waterWalking = opts and opts.waterWalking and true or false
 	local map = st.map
 
+	a.spanCuts = st.D and st.D.cuts
 	local firstAttr = tbTile[segStart].pa[tbPoly[segStart]]
 	local firstCov = floor(firstAttr / 32) % 2 == 1
 	local firstCls = clsOfAttr(firstAttr, waterWalking)
@@ -448,7 +485,7 @@ local function smoothWalkSubCorridor(points, st, a, segStart, segEnd, sx, sy, sz
 		end
 		local t1, p1 = tbTile[k], tbPoly[k]
 		local t2, p2 = tbTile[k + 1], tbPoly[k + 1]
-		local rx, ry, rz, lx, ly, lz, wallR, wallL = extractPortal(st, t1, p1, t2, p2, tbLink[k])
+		local rx, ry, rz, lx, ly, lz, wallR, wallL = extractPortal(st, t1, p1, t2, p2, tbLink[k], waterWalking)
 		local dx, dy, dz = lx - rx, ly - ry, lz - rz
 		local b1, b2 = t1.pa[p1] % 8, t2.pa[p2] % 8
 		local W = sqrt(dx * dx + dy * dy)
@@ -472,7 +509,8 @@ local function smoothWalkSubCorridor(points, st, a, segStart, segEnd, sx, sy, sz
 
 		local curW = funnelPolyWeight(t2, p2, opts)
 		local majorShift = abs(curW - prevW) >= 0.24 or (b1 == 1) ~= (b2 == 1) or (b1 == 6) ~= (b2 == 6)
-		if majorShift and abs(curW - prevW) > 0.05 then
+		-- Pin slide portals even when the terrain weights match on both sides.
+		if t1.p[p1] % 32 >= 24 or t2.p[p2] % 32 >= 24 or (majorShift and abs(curW - prevW) > 0.05) then
 			nTrans = nTrans + 1
 			snellIdx[nTrans] = nP
 			snellX[nTrans] = (rx + lx) * 0.5
@@ -832,7 +870,7 @@ function Funnel.Finalize(st, points, opts, job)
 		local i = 2
 		while i < #points do
 			local p0, p1, p2 = points[i - 1], points[i], points[i + 1]
-			if not p1.rideFrom and not p1.boarding and p2.rideFrom ~= p1 then
+			if not p1.detail and not p2.detail and not p1.rideFrom and not p1.boarding and p2.rideFrom ~= p1 then
 				local level = p0.z and p1.z and p2.z and abs(p0.z - p1.z) < 5 and abs(p2.z - p1.z) < 5
 				local ux, uy = p1.x - p0.x, p1.y - p0.y
 				local vx, vy = p2.x - p1.x, p2.y - p1.y
@@ -861,7 +899,7 @@ function Funnel.Finalize(st, points, opts, job)
 	local hasRide = false
 	for i = 1, n do
 		local b = points[i]
-		b.covered = nil
+		b.roof, b.covered = b.covered, nil
 		if b.rideFrom then hasRide = true end
 	end
 
@@ -921,7 +959,8 @@ function Funnel.Finalize(st, points, opts, job)
 				local prev = a
 				for j = i + 1, maxJ do
 					local cur = points[j]
-					if cur.rideFrom or cur.boarding or cur.cls == 2 or cur.covered then
+					if cur.detail or cur.rideFrom or cur.boarding or cur.cls == 2 or cur.covered
+						or (cur.roof or cur.cls == 5) ~= (a.roof or a.cls == 5) then
 						break
 					end
 					local sdx, sdy = cur.x - prev.x, cur.y - prev.y
@@ -992,7 +1031,7 @@ function Funnel.Finalize(st, points, opts, job)
 					if not clear then
 						p1.terrainTurn = true
 					end
-				elseif cosA < 0.99 and p0.z and p2.z and abs(p2.z - p0.z) >= 0.15 * (l1 + l2) then
+				elseif cosA < 0.966 and (not p1.cls or p1.cls == 0) and p0.z and p2.z and abs(p2.z - p0.z) >= 0.15 * (l1 + l2) then
 					turnOps = turnOps + 1
 					if turnOps >= 4 then turnOps = 0; checkpoint() end
 					if Raycast and not Raycast.SightClear(map, p0.x, p0.y, p0.z, p2.x, p2.y, p2.z, nil, true, 1.0) then
@@ -1126,7 +1165,8 @@ function Funnel.Build(st, a, corridorLen, sx, sy, sz, gx, gy, gz, opts, outPoint
 					end
 					appendPoint(points, map, omEx, omEy, omEz, false, true, 7, boardPt, boardInfo)
 				elseif moveType == 2 or moveType == 3 or moveType == 4 then
-					appendPoint(points, map, omEx, omEy, omEz, false, true, 4, nil, nil)
+					local landing = appendPoint(points, map, omEx, omEy, omEz, false, true, 4, nil, nil)
+					if moveType == 3 then landing.waterDrop = true end
 				elseif moveType == 5 then
 					appendPoint(points, map, omEx, omEy, omEz, false, true, 6, nil, nil)
 				elseif moveType == 6 then
