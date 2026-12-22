@@ -9,12 +9,13 @@ next forever/exploration/eastern-kingdoms-45-60
 
 # Every discoverable area of Alterac Mountains, Arathi Highlands, Badlands,
 # Riverglades, Swamp of Sorrows, Stranglethorn Vale (95 map overlays), for both
-# factions. Each `explore` point is the centre of the area's map overlay hit
-# rect in the Forever client's tables (WorldMapOverlay, UiMapXMapArt, UiMap,
-# AreaTable via wago.tools, build 1.60.1.70338), in the map's live frame
-# (written `live` where Forever moved the map or added it, else the Era frame it
-# equals); area levels are AreaTable.ExplorationLevel; flight masters come from
-# data/forever/travel.json. Zone order and travel lines are
+# factions. An `explore` point uses a recorded discovery location where one is
+# specified in data/exploration-points.json, otherwise the centre of the area's
+# map overlay hit rect in the Forever client's tables (WorldMapOverlay,
+# UiMapXMapArt, UiMap, AreaTable via wago.tools, build 1.60.1.70338), in the
+# map's live frame (written `live` where Forever moved the map or added it, else
+# the Era frame it equals); area levels are AreaTable.ExplorationLevel; flight
+# masters come from data/forever/travel.json. Zone order and travel lines are
 # tools/lib/exploration/spec.js; inside a zone the areas are a shortest tour
 # from where you arrive towards the next zone. Only the areas a zone's Explore
 # achievement counts are listed (the Legacy Explorer challenge: Achievement,
@@ -32,7 +33,7 @@ step Alterac Mountains (1/2)
   explore 30.7,85.7 "Gavin's Naze" achievement 760 criteria 11
   explore 20.5,85 "Lordamere Internment Camp" achievement 760 criteria 4
   explore 15.2,65.9 "Dalaran" achievement 760 criteria 5
-  explore 28.2,37.8 "Misty Shore" achievement 760 criteria 3
+  explore 25.3,50.61 "Misty Shore" achievement 760 criteria 3
   explore 40.4,17.2 "Dandred's Fold" achievement 760 criteria 6
   explore 48.4,41.9 "Crushridge Hold / Slaughter Hollow" achievement 760 criteria 1 -- any one of these names counts
 

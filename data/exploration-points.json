@@ -7,6 +7,9 @@
 	"1413": {
 		"5476": { "x": 57.4, "y": 52.14, "source": "#6816, Raptor Grounds discovered at the reported position" }
 	},
+	"1416": {
+		"5044": { "x": 25.3, "y": 50.61, "outsideHitRect": true, "source": "#7191, Misty Shore discovered at the reported position, south of the hit rect but inside the texture" }
+	},
 	"1440": {
 		"5330": { "x": 71.62, "y": 49.81, "outsideHitRect": true, "source": "#6570, client named Night Run at the reported position" },
 		"5333": { "x": 52.75, "y": 37.59, "source": "#6566, The Howling Vale discovered at the reported position" }

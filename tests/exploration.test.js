@@ -153,6 +153,11 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 	assert.match(guide('kalimdor-45-60'), /explore 62\.12,67 "Frostwhisper Gorge"/);
 });
 
+test('#7191: Misty Shore aims at the reported discovery spot, south of its hit rect, inside its art', () => {
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-30-45.guide'), 'utf8');
+	assert.match(guide, /explore 25\.3,50\.61 "Misty Shore" achievement 760 criteria 3\b/);
+});
+
 test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
 	const guide = (band) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', band + '.guide'), 'utf8');
 	const early = guide('kalimdor-1-30');
