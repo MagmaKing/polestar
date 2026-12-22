@@ -45,13 +45,13 @@ step Zephras Isle (2/3)
   explore 41.1,29.6 "Thendal Grove" live
   explore 45.8,38.8 "Windsong Standing Stones" live
   explore 44.5,44.6 "Shen'dar Village" live
-  explore 51.8,47.3 "Windsong Lake" live
-  explore 49.9,54.9 "Falaath Village" live
+  explore 36.8,50.3 "Shen'dar Highlands" live
+  explore 40.6,64 "West Pylon Watchtower" live
 
 step Zephras Isle (3/3)
   zone map 2521
-  explore 36.8,50.3 "Shen'dar Highlands" live
-  explore 40.6,64 "West Pylon Watchtower" live
+  explore 51.8,47.3 "Windsong Lake" live
+  explore 49.9,54.9 "Falaath Village" live
   explore 49.2,62 "Shen'dar Highlands" live
   explore 48.1,69.1 "Overlook Standing Stones" live
   explore 46.8,82 "Windfield Orchard" live

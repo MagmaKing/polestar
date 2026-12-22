@@ -9,7 +9,7 @@
 	},
 	"1416": {
 		"5044": { "x": 25.3, "y": 50.61, "outsideHitRect": true, "source": "#7191, Misty Shore discovered at the reported position, south of the hit rect but inside the texture" },
-		"5050": { "x": 32.02, "y": 31.92, "outsideHitRect": true, "outsideTexture": true, "source": "#7192, client named The Uplands at the reported position and discovered it there, west of its map art" }
+		"5050": { "x": 32.02, "y": 31.92, "outsideHitRect": true, "outsideTexture": true, "tourAtPoint": true, "source": "#7192, client named The Uplands at the reported position and discovered it there, west of its map art" }
 	},
 	"1417": {
 		"5089": { "x": 66.38, "y": 31.89, "source": "#7194, Circle of East Binding discovered at the reported position" },

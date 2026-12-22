@@ -57,11 +57,11 @@ step Searing Gorge
   note "Flight path here: Thorium Point (Lanie Reed)." only Alliance
   note "Flight path here: Thorium Point (Grisha)." only Horde
   explore 64.9,58.8 "Grimesilt Dig Site" achievement 774 criteria 1134
+  explore 69.4,76.3 "Tanner Camp" achievement 774 criteria 1133
   explore 67.4,29.2 "Dustfire Valley" achievement 774 criteria 1135
+  explore 46.2,49.4 "The Cauldron" achievement 774 criteria 1130
   explore 27.9,33.7 "Firewatch Ridge" achievement 774 criteria 1129
   explore 23,73.4 "Blackchar Cave" achievement 774 criteria 1131
-  explore 46.2,49.4 "The Cauldron" achievement 774 criteria 1130
-  explore 69.4,76.3 "Tanner Camp" achievement 774 criteria 1133
   explore 44.9,84.2 "The Sea of Cinders" achievement 774 criteria 1132
 
 step Burning Steppes (1/2)
@@ -98,16 +98,16 @@ step Blasted Lands (1/2)
   note "Ride east out of Deadwind Pass into the Swamp of Sorrows and take the road south into the Blasted Lands; Nethergarde Keep (Alliance) stands just inside."
   note "Flight path here: Nethergarde Keep (Alexandra Constantine)." only Alliance
   explore 43.2,14.2 "Dreadmaul Hold" achievement 766 criteria 1028
+  explore 39.7,31.8 "Altar of Storms" achievement 766 criteria 1033
+  explore 48.7,29.9 "Rise of the Defiler" achievement 766 criteria 1036
   explore 55.9,13.8 "Garrison Armory" achievement 766 criteria 1029
   explore 64.4,18.3 "Nethergarde Keep" achievement 766 criteria 1030 -- Alliance town: Horde characters only need to touch its edge (guards)
-  explore 62.9,33.3 "Serpent's Coil" achievement 766 criteria 1031
-  explore 58.4,56.5 "The Dark Portal" achievement 766 criteria 1032 -- level 63 area, well above this guide's range
 
 step Blasted Lands (2/2)
   zone Blasted Lands
+  explore 62.9,33.3 "Serpent's Coil" achievement 766 criteria 1031
+  explore 58.4,56.5 "The Dark Portal" achievement 766 criteria 1032 -- level 63 area, well above this guide's range
   explore 50.4,44.2 "Dreadmaul Post" achievement 766 criteria 1034
-  explore 48.7,29.9 "Rise of the Defiler" achievement 766 criteria 1036
-  explore 39.7,31.8 "Altar of Storms" achievement 766 criteria 1033
   explore 37.9,62.5 "The Tainted Scar" achievement 766 criteria 1035
 
 step Western Plaguelands (1/2)
@@ -145,19 +145,19 @@ step Eastern Plaguelands (1/3)
   explore 44.8,68.9 "Pestilent Scar" live achievement 771 criteria 1087
   explore 53.8,74 "Lake Mereldar" live achievement 771 criteria 1089
   explore 68.4,76.4 "Tyr's Hand" live achievement 771 criteria 1090
-  explore 84.3,41.5 "The Noxious Glade" live achievement 771 criteria 1093
-  explore 56.3,16.77 "Zul'Mashar" live achievement 771 criteria 1097
+  explore 42.64,62.93 "The Infectis Scar" live achievement 771 criteria 1092
+  explore 71.7,49.6 "Light's Hope Chapel" live achievement 771 criteria 1091
 
 step Eastern Plaguelands (2/3)
   zone Eastern Plaguelands
+  explore 84.3,41.5 "The Noxious Glade" live achievement 771 criteria 1093
+  explore 70.6,31.8 "Northdale" live achievement 771 criteria 1096
+  explore 56.3,16.77 "Zul'Mashar" live achievement 771 criteria 1097
   explore 44.89,16.18 "Quel'Lithien Lodge" live achievement 771 criteria 1099
   explore 57.9,28.4 "Northpass Tower" live achievement 771 criteria 1098
   explore 60.3,38.9 "Eastwall Tower" live achievement 771 criteria 1094
-  explore 70.6,31.8 "Northdale" live achievement 771 criteria 1096
-  explore 71.7,49.6 "Light's Hope Chapel" live achievement 771 criteria 1091
-  explore 42.64,62.93 "The Infectis Scar" live achievement 771 criteria 1092
-  explore 52.9,54.9 "Corin's Crossing" live achievement 771 criteria 1088
   explore 44.34,43.75 "Blackwood Lake" live achievement 771 criteria 1095
+  explore 52.9,54.9 "Corin's Crossing" live achievement 771 criteria 1088
 
 step Eastern Plaguelands (3/3)
   zone Eastern Plaguelands

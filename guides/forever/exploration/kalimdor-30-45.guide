@@ -32,19 +32,19 @@ step Desolace (1/2)
   explore 54.4,12.4 "Tethris Aran" achievement 848 criteria 1365
   explore 64.9,9.4 "Nijel's Point" achievement 848 criteria 1366 -- Alliance town: Horde characters only need to touch its edge (guards)
   explore 75.8,22.8 "Sargeron" achievement 848 criteria 1367
-  explore 54.4,28.1 "Thunder Axe Fortress" achievement 848 criteria 1368
   explore 64.4,40.4 "Kormek's Hut" achievement 848 criteria 1373
   explore 74.4,48.7 "Kolkar Village" achievement 848 criteria 1374
   explore 80.3,79.3 "Shadowbreak Ravine" achievement 848 criteria 1382
   explore 71.1,73 "Magram Village" achievement 848 criteria 1381
+  explore 53.4,79.3 "Mannoroc Coven" achievement 848 criteria 1380
 
 step Desolace (2/2)
   zone Desolace
-  explore 53.4,79.3 "Mannoroc Coven" achievement 848 criteria 1380
   explore 38.4,89.1 "Gelkis Village" achievement 848 criteria 1379
   explore 25.4,70.4 "Shadowprey Village" achievement 848 criteria 1378 -- Horde town: Alliance characters only need to touch its edge (guards)
   explore 33.2,52 "Valley of Spears" achievement 848 criteria 1376
   explore 50.6,58 "Kodo Graveyard" achievement 848 criteria 1377
+  explore 54.4,28.1 "Thunder Axe Fortress" achievement 848 criteria 1368
   explore 40.9,30.7 "Ethel Rethor" achievement 848 criteria 1375
   explore 28.9,8.2 "Ranazjar Isle" achievement 848 criteria 1383
 

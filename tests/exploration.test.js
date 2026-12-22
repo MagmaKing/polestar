@@ -425,3 +425,22 @@ test('generated exploration guides cover every zone area for both factions, are 
 	for (const [key, list] of Object.entries(crits)) assert.equal(new Set(list).size, list.length, `${key}: a criterion twice`);
 	assert.equal(crits['Kalimdor:Alliance'].length, counts.Kalimdor);
 });
+
+test('moveRuns moves a run of areas to where it shortens the tour, and never lengthens it', () => {
+	const pt = (y) => ({ pt: { c: 0, wx: 0, wy: y }, y });
+	const start = { c: 0, wx: 0, wy: 0 };
+	// From 0, the order 3, 1, 2 walks 6; moving 3 to the end walks 3.
+	assert.deepEqual(P.moveRuns(start, [pt(3), pt(1), pt(2)], null).map((n) => n.y), [1, 2, 3]);
+	// A pair visited on the way out goes where it belongs, with the end fixed.
+	const end = { c: 0, wx: 0, wy: 10 };
+	assert.deepEqual(P.moveRuns(start, [pt(6), pt(7), pt(1), pt(2), pt(9)], end).map((n) => n.y), [1, 2, 6, 7, 9]);
+	const best = [pt(1), pt(2), pt(3)];
+	assert.deepEqual(P.moveRuns(start, best, null), best);
+});
+
+test('#7192: The Uplands is placed by its recorded point and comes right after Misty Shore, in Alterac part one', () => {
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-30-45.guide'), 'utf8');
+	const one = guide.slice(guide.indexOf('step Alterac Mountains (1/2)'), guide.indexOf('step Alterac Mountains (2/2)'));
+	const names = [...one.matchAll(/^ {2}explore \S+ "([^"]+)"/gm)].map((m) => m[1]);
+	assert.deepEqual(names.slice(-3), ['Misty Shore', 'The Uplands', "Dandred's Fold"]);
+});

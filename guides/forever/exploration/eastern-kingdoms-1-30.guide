@@ -31,20 +31,20 @@ step Elwynn Forest (1/2)
   note "Exploring the entire world map on one character is a Forever Legacy Challenge (1 account-wide Legacy Point)."
   note "Northshire Valley opens onto Elwynn Forest; Goldshire is south down the road."
   explore 51.1,42.3 "Northshire Valley" achievement 776 criteria 1146
+  explore 41.2,64.7 "Goldshire" achievement 776 criteria 1147
+  explore 52.6,64 "Crystal Lake" achievement 776 criteria 1156
+  explore 67.6,66.6 "Tower of Azora / Jasperlode Mine" achievement 776 criteria 1152 -- any one of these names counts
   explore 75.1,49.8 "Stone Cairn Lake" achievement 776 criteria 1157
   explore 83.6,66.2 "Eastvale Logging Camp" achievement 776 criteria 1154
-  explore 85.1,80.5 "Ridgepoint Tower" achievement 776 criteria 1155
-  explore 67.4,79.3 "Brackwell Pumpkin Patch" achievement 776 criteria 1153
-  explore 67.6,66.6 "Tower of Azora / Jasperlode Mine" achievement 776 criteria 1152 -- any one of these names counts
 
 step Elwynn Forest (2/2)
   only Alliance
   zone Elwynn Forest
-  explore 52.6,64 "Crystal Lake" achievement 776 criteria 1156
+  explore 85.1,80.5 "Ridgepoint Tower" achievement 776 criteria 1155
+  explore 67.4,79.3 "Brackwell Pumpkin Patch" achievement 776 criteria 1153
   explore 53.6,83.1 "Jerod's Landing" achievement 776 criteria 1151
   explore 38.4,84.2 "Fargodeep Mine / The Stonefield Farm / The Maclure Vineyards" achievement 776 criteria 1148 -- any one of these names counts
   explore 25,81.6 "Forest's Edge / Westbrook Garrison" achievement 776 criteria 1150 -- any one of these names counts
-  explore 41.2,64.7 "Goldshire" achievement 776 criteria 1147
   explore 24.2,35.6 "Stormwind City / Valley of Heroes / Stormwind Mountains" achievement 776 criteria 1149 -- any one of these names counts
 
 step Dun Morogh (1/3)
@@ -88,14 +88,14 @@ step Loch Modan (1/2)
   explore 20.5,73.7 "Valley of Kings" achievement 779 criteria 1184
   explore 34.9,77.8 "Stonesplinter Valley" achievement 779 criteria 1183
   explore 45.2,68.9 "Grizzlepaw Ridge" achievement 779 criteria 1181
+  explore 50.1,42.3 "The Loch" achievement 779 criteria 1176
   explore 69.4,65.5 "Ironband's Excavation Site" achievement 779 criteria 1180
   explore 83.1,62.9 "The Farstrider Lodge" achievement 779 criteria 1179
-  explore 70.9,25.1 "Mo'grosh Stronghold" achievement 779 criteria 1175
 
 step Loch Modan (2/2)
   only Alliance
   zone Loch Modan
-  explore 50.1,42.3 "The Loch" achievement 779 criteria 1176
+  explore 70.9,25.1 "Mo'grosh Stronghold" achievement 779 criteria 1175
   explore 47.9,12.7 "Stonewrought Dam" achievement 779 criteria 1174
   explore 34.4,21.7 "Silver Stream Mine" achievement 779 criteria 1177
   explore 22.5,15.3 "North Gate Pass / Algaz Station" achievement 779 criteria 1178 -- any one of these names counts
@@ -113,13 +113,13 @@ step Westfall (1/2)
   explore 44.9,36.3 "The Molsen Farm" achievement 802 criteria 1253
   explore 31.4,41.5 "Gold Coast Quarry" achievement 802 criteria 1254
   explore 38.2,52.4 "Alexston Farmstead" achievement 802 criteria 1257
-  explore 31.2,69.6 "Demont's Place" achievement 802 criteria 1258
+  explore 44.2,65.5 "Moonbrook / Stendel's Pond" achievement 802 criteria 1256 -- any one of these names counts
 
 step Westfall (2/2)
   only Alliance
   zone Westfall
+  explore 31.2,69.6 "Demont's Place" achievement 802 criteria 1258
   explore 31.9,86.1 "Westfall Lighthouse" achievement 802 criteria 1259
-  explore 44.2,65.5 "Moonbrook / Stendel's Pond" achievement 802 criteria 1256 -- any one of these names counts
   explore 46.9,79 "The Dagger Hills" achievement 802 criteria 1260
   explore 63.4,72.6 "The Dust Plains" achievement 802 criteria 1261
   explore 62.4,61.4 "The Dead Acre" achievement 802 criteria 1255
@@ -135,15 +135,15 @@ step Redridge Mountains (1/2)
   explore 21.4,45.3 "Lakeshire" live achievement 780 criteria 1185
   explore 23.4,28.7 "Redridge Canyons / Rethban Caverns" live achievement 780 criteria 1189 -- any one of these names counts
   explore 34.1,14.7 "Render's Camp / Render's Rock" live achievement 780 criteria 1190 -- any one of these names counts
+  explore 47.9,42.7 "Alther's Mill" live achievement 780 criteria 1191
   explore 71.1,42 "Galardell Valley / Tower of Ilgalar" live achievement 780 criteria 1195 -- any one of these names counts
   explore 73.2,67.2 "Stonewatch Falls" live achievement 780 criteria 1194
-  explore 70.4,79.1 "Render's Valley" live achievement 780 criteria 1193
 
 step Redridge Mountains (2/2)
   only Alliance
   zone Redridge Mountains
+  explore 70.4,79.1 "Render's Valley" live achievement 780 criteria 1193
   explore 62.3,56.9 "Stonewatch / Stonewatch Tower" live achievement 780 criteria 1192 -- any one of these names counts
-  explore 47.9,42.7 "Alther's Mill" live achievement 780 criteria 1191
   explore 42,59.8 "Lake Everstill" live achievement 780 criteria 1188
   explore 37.3,76.9 "Lakeridge Highway" live achievement 780 criteria 1187
   explore 11.9,73.3 "Three Corners" live achievement 780 criteria 1186
@@ -155,19 +155,19 @@ step Duskwood (1/2)
   note "From Three Corners take the road south into Duskwood; Darkshire is east along its main road. Most of Duskwood is level 24-30: come with Redridge behind you."
   note "Flight path here: Darkshire (Felicia Maline)."
   explore 74.4,33.7 "Manor Mistmantle" achievement 778 criteria 1172
+  explore 62.6,40.8 "Brightwood Grove" achievement 778 criteria 1168
   explore 54.6,21.3 "The Darkened Bank" achievement 778 criteria 1173
+  explore 47.7,40.4 "Twilight Grove" achievement 778 criteria 1166
   explore 20.2,41.9 "Raven Hill Cemetery / Forlorn Rowe" achievement 778 criteria 1164 -- any one of these names counts
   explore 10,44.5 "The Hushed Bank" achievement 778 criteria 1161
   explore 20.7,56.1 "Raven Hill" achievement 778 criteria 1163
-  explore 21.7,69.2 "Addle's Stead" achievement 778 criteria 1162
-  explore 36.2,73.4 "Vul'Gol Ogre Mound" achievement 778 criteria 1165
 
 step Duskwood (2/2)
   only Alliance
   zone Duskwood
+  explore 21.7,69.2 "Addle's Stead" achievement 778 criteria 1162
+  explore 36.2,73.4 "Vul'Gol Ogre Mound" achievement 778 criteria 1165
   explore 49.2,73.4 "The Yorgen Farmstead" achievement 778 criteria 1167
-  explore 47.7,40.4 "Twilight Grove" achievement 778 criteria 1166
-  explore 62.6,40.8 "Brightwood Grove" achievement 778 criteria 1168
   explore 64.1,73 "The Rotting Orchard" achievement 778 criteria 1169
   explore 80.1,70 "Tranquil Gardens Cemetery" achievement 778 criteria 1170
   explore 77.1,44.9 "Darkshire / Beggar's Haunt" achievement 778 criteria 1171 -- any one of these names counts
@@ -179,11 +179,11 @@ step Wetlands (1/2)
   note "Fly from Darkshire to Thelsamar in Loch Modan and ride north through the Dun Algaz pass into the Wetlands."
   note "Flight path here: Menethil Harbor (Shellei Brondir)."
   explore 56.4,68.9 "Thelgen Rock / Dun Algaz" achievement 841 criteria 1271 -- any one of these names counts
+  explore 61.9,54.6 "Mosshide Fen" achievement 841 criteria 1273
   explore 80.1,63.2 "Grim Batol / Dragonmaw Gates" achievement 841 criteria 1276 -- the discovery triggers at the Dragonmaw Gates: do not go into Grim Batol itself; any one of these names counts
   explore 72.1,38.2 "Raptor Ridge" achievement 841 criteria 1275
   explore 60.6,32.6 "Direforge Hill" achievement 841 criteria 1274
   explore 53.6,36.7 "The Green Belt" achievement 841 criteria 1272
-  explore 61.9,54.6 "Mosshide Fen" achievement 841 criteria 1273
   explore 47.4,48.3 "Angerfang Encampment" achievement 841 criteria 1270
   explore 35.9,49 "Whelgar's Excavation Site" achievement 841 criteria 1265
 
@@ -204,21 +204,21 @@ step Hillsbrad Foothills (1/2)
   tip 12 areas to discover here, levels 20-31.
   note "Take the boat from Menethil Harbor to Southshore."
   note "Flight path here: Southshore (Darla Harris)."
-  explore 49.7,55.4 "Southshore" achievement 772 criteria 1109
-  explore 63.9,55.4 "Nethander Stead" achievement 772 criteria 1107
   explore 61.9,74.5 "Eastern Strand" achievement 772 criteria 1108
   explore 72.1,71.5 "Dun Garok" achievement 772 criteria 1106
+  explore 63.9,55.4 "Nethander Stead" achievement 772 criteria 1107
   explore 76.8,40.8 "Durnholde Keep" achievement 772 criteria 1105
   explore 61.1,25.8 "Tarren Mill" achievement 772 criteria 1104 -- Horde guards: touch the edge of Tarren Mill and move on
+  explore 50.9,33.7 "Darrow Hill" achievement 772 criteria 1103
 
 step Hillsbrad Foothills (2/2)
   only Alliance
   zone Hillsbrad Foothills
-  explore 50.9,33.7 "Darrow Hill" achievement 772 criteria 1103
+  explore 49.7,55.4 "Southshore" achievement 772 criteria 1109
   explore 34.9,44.9 "Hillsbrad Fields" achievement 772 criteria 1110
-  explore 26.2,57.3 "Azurelode Mine" achievement 772 criteria 1112
   explore 35.7,68.1 "Western Strand" achievement 772 criteria 1111
   explore 17.2,79.7 "Purgation Isle" achievement 772 criteria 1114
+  explore 26.2,57.3 "Azurelode Mine" achievement 772 criteria 1112
   explore 15.5,46 "Southpoint Tower" achievement 772 criteria 1113
 
 step Silverpine Forest (1/2)
@@ -226,23 +226,23 @@ step Silverpine Forest (1/2)
   zone Silverpine Forest
   tip 15 areas to discover here, levels 10-20.
   note "Follow the road west from Hillsbrad past Southpoint Tower into Silverpine Forest, Horde country with Horde guards at the Sepulcher."
+  explore 63.4,62.9 "Ambermill" achievement 769 criteria 1063
+  explore 58.9,72.2 "Beren's Peril" achievement 769 criteria 1067
   explore 46.4,86.1 "The Greymane Wall" achievement 769 criteria 1066
   explore 44.9,73.7 "Pyrewood Village" achievement 769 criteria 1065
   explore 44.2,66.2 "Shadowfang Keep" achievement 769 criteria 1064
   explore 46.9,53.9 "Olsen's Farthing" achievement 769 criteria 1062
   explore 44.7,40.8 "The Sepulcher" achievement 769 criteria 1060 -- Horde guards: touch the edge of The Sepulcher and move on
   explore 40.4,28.4 "North Tide's Hollow" achievement 769 criteria 1057
-  explore 37.4,15.7 "The Skittering Dark" achievement 769 criteria 1056
-  explore 46.4,21.7 "The Dead Field" achievement 769 criteria 1055
 
 step Silverpine Forest (2/2)
   only Alliance
   zone Silverpine Forest
+  explore 37.4,15.7 "The Skittering Dark" achievement 769 criteria 1056
+  explore 46.4,21.7 "The Dead Field" achievement 769 criteria 1055
   explore 54.1,22.8 "The Shining Strand / Valgan's Field" achievement 769 criteria 1054 -- any one of these names counts
   explore 55.4,36.3 "The Decrepit Ferry" achievement 769 criteria 1059
   explore 56.1,48.3 "Deep Elem Mine" achievement 769 criteria 1061
-  explore 58.9,72.2 "Beren's Peril" achievement 769 criteria 1067
-  explore 63.4,62.9 "Ambermill" achievement 769 criteria 1063
   explore 71.9,28.8 "Fenris Isle / The Dawning Isles" achievement 769 criteria 1058 -- any one of these names counts
   explore 56.6,10.5 "Malden's Orchard / The Ivar Patch" achievement 769 criteria 1053 -- any one of these names counts
 
@@ -251,11 +251,11 @@ step Tirisfal Glades (1/2)
   zone Tirisfal Glades
   tip 16 areas to discover here, levels 5-10.
   note "Silverpine's road north leads into Tirisfal Glades. Brill, Deathknell and the Undercity ruins are Horde ground."
+  explore 47.3,66.3 "Nightmare Vale" achievement 768 criteria 1041
   explore 34.4,63.9 "Deathknell" achievement 768 criteria 1037 -- Horde guards: touch the edge of Deathknell and move on
   explore 36,49.5 "Solliden Farmstead" achievement 768 criteria 1038
   explore 45.2,36.4 "Agamand Mills" achievement 768 criteria 1039
   explore 48,51.3 "Stillwater Pond" achievement 768 criteria 1040
-  explore 47.3,66.3 "Nightmare Vale" achievement 768 criteria 1041
   explore 53.7,60 "Cold Hearth Manor" achievement 768 criteria 1042
   explore 59.6,55.2 "Brill" achievement 768 criteria 1043 -- Horde guards: touch the edge of Brill and move on
   explore 57.8,38.2 "Garren's Haunt" achievement 768 criteria 1044
@@ -282,23 +282,23 @@ step Tirisfal Glades (1/2)
   note "Deathknell opens onto Tirisfal Glades; Brill is east along the road. Orcs, trolls and tauren arrive at the zeppelin tower by the Undercity."
   explore 34.4,63.9 "Deathknell" achievement 768 criteria 1037
   explore 36,49.5 "Solliden Farmstead" achievement 768 criteria 1038
-  explore 45.2,36.4 "Agamand Mills" achievement 768 criteria 1039
   explore 48,51.3 "Stillwater Pond" achievement 768 criteria 1040
-  explore 53.7,60 "Cold Hearth Manor" achievement 768 criteria 1042
-  explore 59.6,55.2 "Brill" achievement 768 criteria 1043
+  explore 45.2,36.4 "Agamand Mills" achievement 768 criteria 1039
   explore 57.8,38.2 "Garren's Haunt" achievement 768 criteria 1044
   explore 68.3,42.1 "Brightwater Lake" achievement 768 criteria 1046
+  explore 77.8,32.9 "Scarlet Watch Post" achievement 768 criteria 1049
+  explore 87.2,37.9 "Terrace of Repose / Whispering Gardens" achievement 768 criteria 1050 -- any one of these names counts
 
 step Tirisfal Glades (2/2)
   only Horde
   zone Tirisfal Glades
-  explore 77.8,32.9 "Scarlet Watch Post" achievement 768 criteria 1049
-  explore 87.2,37.9 "Terrace of Repose / Whispering Gardens" achievement 768 criteria 1050 -- any one of these names counts
   explore 87.2,48.5 "Venomweb Vale" achievement 768 criteria 1051
   explore 77.9,51.4 "Crusader Outpost" achievement 768 criteria 1048
   explore 83.6,69.6 "The Bulwark" achievement 768 criteria 1052
   explore 72.8,61.7 "Balnir Farmstead" achievement 768 criteria 1047
   explore 62.2,73.2 "Ruins of Lordaeron / Undercity" achievement 768 criteria 1045 -- any one of these names counts
+  explore 59.6,55.2 "Brill" achievement 768 criteria 1043
+  explore 53.7,60 "Cold Hearth Manor" achievement 768 criteria 1042
   explore 47.3,66.3 "Nightmare Vale" achievement 768 criteria 1041
 
 step Silverpine Forest (1/2)
@@ -308,21 +308,21 @@ step Silverpine Forest (1/2)
   note "Silverpine Forest is south of Tirisfal Glades: follow the road south from Brill."
   note "Flight path here: The Sepulcher (Karos Razok)."
   explore 56.6,10.5 "Malden's Orchard / The Ivar Patch" achievement 769 criteria 1053 -- any one of these names counts
+  explore 71.9,28.8 "Fenris Isle / The Dawning Isles" achievement 769 criteria 1058 -- any one of these names counts
   explore 54.1,22.8 "The Shining Strand / Valgan's Field" achievement 769 criteria 1054 -- any one of these names counts
   explore 46.4,21.7 "The Dead Field" achievement 769 criteria 1055
   explore 37.4,15.7 "The Skittering Dark" achievement 769 criteria 1056
   explore 40.4,28.4 "North Tide's Hollow" achievement 769 criteria 1057
   explore 44.7,40.8 "The Sepulcher" achievement 769 criteria 1060
-  explore 46.9,53.9 "Olsen's Farthing" achievement 769 criteria 1062
   explore 55.4,36.3 "The Decrepit Ferry" achievement 769 criteria 1059
 
 step Silverpine Forest (2/2)
   only Horde
   zone Silverpine Forest
-  explore 71.9,28.8 "Fenris Isle / The Dawning Isles" achievement 769 criteria 1058 -- any one of these names counts
   explore 56.1,48.3 "Deep Elem Mine" achievement 769 criteria 1061
   explore 63.4,62.9 "Ambermill" achievement 769 criteria 1063
   explore 58.9,72.2 "Beren's Peril" achievement 769 criteria 1067
+  explore 46.9,53.9 "Olsen's Farthing" achievement 769 criteria 1062
   explore 44.2,66.2 "Shadowfang Keep" achievement 769 criteria 1064
   explore 44.9,73.7 "Pyrewood Village" achievement 769 criteria 1065
   explore 46.4,86.1 "The Greymane Wall" achievement 769 criteria 1066
@@ -334,9 +334,9 @@ step Hillsbrad Foothills (1/2)
   note "At the south end of Silverpine the road turns east into Hillsbrad Foothills by Southpoint Tower. Tarren Mill in the north-east is the Horde town; Southshore is Alliance."
   note "Flight path here: Tarren Mill (Zarise)."
   explore 15.5,46 "Southpoint Tower" achievement 772 criteria 1113
+  explore 26.2,57.3 "Azurelode Mine" achievement 772 criteria 1112
   explore 17.2,79.7 "Purgation Isle" achievement 772 criteria 1114
   explore 35.7,68.1 "Western Strand" achievement 772 criteria 1111
-  explore 26.2,57.3 "Azurelode Mine" achievement 772 criteria 1112
   explore 34.9,44.9 "Hillsbrad Fields" achievement 772 criteria 1110
   explore 49.7,55.4 "Southshore" achievement 772 criteria 1109 -- Alliance guards: touch the edge of Southshore and move on
 
@@ -384,15 +384,15 @@ step Loch Modan (1/2)
   explore 70.9,25.1 "Mo'grosh Stronghold" achievement 779 criteria 1175
   explore 83.1,62.9 "The Farstrider Lodge" achievement 779 criteria 1179
   explore 69.4,65.5 "Ironband's Excavation Site" achievement 779 criteria 1180
+  explore 50.1,42.3 "The Loch" achievement 779 criteria 1176
   explore 45.2,68.9 "Grizzlepaw Ridge" achievement 779 criteria 1181
-  explore 34.9,77.8 "Stonesplinter Valley" achievement 779 criteria 1183
 
 step Loch Modan (2/2)
   only Horde
   zone Loch Modan
+  explore 34.9,77.8 "Stonesplinter Valley" achievement 779 criteria 1183
   explore 20.5,73.7 "Valley of Kings" achievement 779 criteria 1184
   explore 34.9,46 "Thelsamar" achievement 779 criteria 1182 -- Alliance guards: touch the edge of Thelsamar and move on
-  explore 50.1,42.3 "The Loch" achievement 779 criteria 1176
   explore 34.4,21.7 "Silver Stream Mine" achievement 779 criteria 1177
   explore 22.5,15.3 "North Gate Pass / Algaz Station" achievement 779 criteria 1178 -- any one of these names counts
 
@@ -433,19 +433,19 @@ step Duskwood (1/2)
   zone Duskwood
   tip 13 areas to discover here, levels 10-30.
   note "Hearth or fly back to the Undercity (or go to Orgrimmar), take the zeppelin to Grom'gol Base Camp in Stranglethorn Vale and walk north along the road into Duskwood. Northern Stranglethorn is level 30+ off the road."
-  explore 36.2,73.4 "Vul'Gol Ogre Mound" achievement 778 criteria 1165
   explore 49.2,73.4 "The Yorgen Farmstead" achievement 778 criteria 1167
   explore 64.1,73 "The Rotting Orchard" achievement 778 criteria 1169
   explore 80.1,70 "Tranquil Gardens Cemetery" achievement 778 criteria 1170
   explore 77.1,44.9 "Darkshire / Beggar's Haunt" achievement 778 criteria 1171 -- Alliance guards: touch the edge of Darkshire and move on; any one of these names counts
   explore 74.4,33.7 "Manor Mistmantle" achievement 778 criteria 1172
   explore 62.6,40.8 "Brightwood Grove" achievement 778 criteria 1168
+  explore 54.6,21.3 "The Darkened Bank" achievement 778 criteria 1173
 
 step Duskwood (2/2)
   only Horde
   zone Duskwood
-  explore 54.6,21.3 "The Darkened Bank" achievement 778 criteria 1173
   explore 47.7,40.4 "Twilight Grove" achievement 778 criteria 1166
+  explore 36.2,73.4 "Vul'Gol Ogre Mound" achievement 778 criteria 1165
   explore 21.7,69.2 "Addle's Stead" achievement 778 criteria 1162
   explore 20.7,56.1 "Raven Hill" achievement 778 criteria 1163
   explore 20.2,41.9 "Raven Hill Cemetery / Forlorn Rowe" achievement 778 criteria 1164 -- any one of these names counts
@@ -456,24 +456,24 @@ step Westfall (1/2)
   zone Westfall
   tip 14 areas to discover here, levels 9-18.
   note "Westfall borders Duskwood to the west. Sentinel Hill is an Alliance town."
+  explore 55.9,49.8 "Sentinel Hill" achievement 802 criteria 1248 -- Alliance guards: touch the edge of Sentinel Hill and move on
   explore 62.4,61.4 "The Dead Acre" achievement 802 criteria 1255
   explore 63.4,72.6 "The Dust Plains" achievement 802 criteria 1261
   explore 46.9,79 "The Dagger Hills" achievement 802 criteria 1260
-  explore 44.2,65.5 "Moonbrook / Stendel's Pond" achievement 802 criteria 1256 -- any one of these names counts
   explore 31.9,86.1 "Westfall Lighthouse" achievement 802 criteria 1259
   explore 31.2,69.6 "Demont's Place" achievement 802 criteria 1258
-  explore 38.2,52.4 "Alexston Farmstead" achievement 802 criteria 1257
+  explore 44.2,65.5 "Moonbrook / Stendel's Pond" achievement 802 criteria 1256 -- any one of these names counts
 
 step Westfall (2/2)
   only Horde
   zone Westfall
+  explore 38.2,52.4 "Alexston Farmstead" achievement 802 criteria 1257
   explore 31.4,41.5 "Gold Coast Quarry" achievement 802 criteria 1254
   explore 44.9,36.3 "The Molsen Farm" achievement 802 criteria 1253
   explore 44.7,24.3 "Jangolode Mine" achievement 802 criteria 1252
   explore 50.9,21.3 "Furlbrow's Pumpkin Farm" achievement 802 criteria 1250
-  explore 56.6,17.6 "The Jansen Stead" achievement 802 criteria 1251
   explore 55.4,32.6 "Saldean's Farm" achievement 802 criteria 1249
-  explore 55.9,49.8 "Sentinel Hill" achievement 802 criteria 1248 -- Alliance guards: touch the edge of Sentinel Hill and move on
+  explore 56.6,17.6 "The Jansen Stead" achievement 802 criteria 1251
 
 step Elwynn Forest (1/2)
   only Horde
@@ -482,9 +482,9 @@ step Elwynn Forest (1/2)
   note "Elwynn Forest is north of Westfall and Duskwood. Goldshire, Northshire Valley and Stormwind's gates are Alliance ground with guards."
   explore 25,81.6 "Forest's Edge / Westbrook Garrison" achievement 776 criteria 1150 -- any one of these names counts
   explore 38.4,84.2 "Fargodeep Mine / The Stonefield Farm / The Maclure Vineyards" achievement 776 criteria 1148 -- any one of these names counts
+  explore 41.2,64.7 "Goldshire" achievement 776 criteria 1147 -- Alliance guards: touch the edge of Goldshire and move on
   explore 24.2,35.6 "Stormwind City / Valley of Heroes / Stormwind Mountains" achievement 776 criteria 1149 -- Alliance guards: touch the edge of Stormwind City and move on; any one of these names counts
   explore 51.1,42.3 "Northshire Valley" achievement 776 criteria 1146 -- Alliance guards: touch the edge of Northshire Valley and move on
-  explore 41.2,64.7 "Goldshire" achievement 776 criteria 1147 -- Alliance guards: touch the edge of Goldshire and move on
   explore 52.6,64 "Crystal Lake" achievement 776 criteria 1156
 
 step Elwynn Forest (2/2)
@@ -513,7 +513,7 @@ step Redridge Mountains (2/2)
   only Horde
   zone Redridge Mountains
   explore 37.3,76.9 "Lakeridge Highway" live achievement 780 criteria 1187
-  explore 70.4,79.1 "Render's Valley" live achievement 780 criteria 1193
-  explore 73.2,67.2 "Stonewatch Falls" live achievement 780 criteria 1194
   explore 62.3,56.9 "Stonewatch / Stonewatch Tower" live achievement 780 criteria 1192 -- any one of these names counts
   explore 71.1,42 "Galardell Valley / Tower of Ilgalar" live achievement 780 criteria 1195 -- any one of these names counts
+  explore 73.2,67.2 "Stonewatch Falls" live achievement 780 criteria 1194
+  explore 70.4,79.1 "Render's Valley" live achievement 780 criteria 1193

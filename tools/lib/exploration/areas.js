@@ -102,7 +102,9 @@ function overlayCentre(o) {
 }
 
 // Keep the overlay centre for tour ordering, and use the recorded point for
-// the player's waypoint. This keeps existing exploration steps in order.
+// the player's waypoint. This keeps existing exploration steps in order. An
+// override with tourAtPoint orders the tour by its recorded point too, for a
+// spot far from the area's map art (The Uplands is discovered well west of it).
 function recordedPoint(o, map, override) {
 	const { x, y } = override;
 	const rect = hitRect(o);
@@ -228,7 +230,10 @@ function extractAreas(tables, { islands = [], discoveryPoints = DISCOVERY_POINTS
 			if (!continentZone(map)) continue;
 			const entry = { overlay: num(o.ID), ...overlayCentre(o), areas: list };
 			const override = discoveryPoints[map]?.[o.ID];
-			if (override) entry.discoveryPoint = recordedPoint(o, map, override);
+			if (override) {
+				entry.discoveryPoint = recordedPoint(o, map, override);
+				if (override.tourAtPoint === true) entry.tourAtPoint = true;
+			}
 			(out[map] = out[map] || []).push(entry);
 		}
 	}

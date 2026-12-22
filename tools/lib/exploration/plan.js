@@ -1,14 +1,19 @@
 'use strict';
 // Exploration routes: for each guide in spec.js, per route (faction or both),
 // the zones in spec order, and inside each zone a shortest tour over its
-// overlay centres (nearest neighbour + 2-opt, route/tour.js) from where the
-// player arrives towards the next zone they walk to.
+// overlay centres (nearest neighbour + 2-opt, route/tour.js, then moving runs
+// of up to three areas elsewhere while that shortens it) from where the player
+// arrives towards the next zone they walk to. An area whose recorded discovery
+// point is marked tourAtPoint (data/exploration-points.json) is placed by that
+// point instead of its overlay centre.
 
 const { makeProjector, dist } = require('../route/geo');
-const { planTour } = require('../route/tour');
+const { planTour, pathLength } = require('../route/tour');
 const { TOWNS, CAUTIONS } = require('./spec');
 
 const MAX_GOALS_PER_STEP = 8;
+// Longest run of areas the tour tries to move elsewhere (or-opt).
+const MAX_MOVED_RUN = 3;
 // Area levels this far above a guide's top level get a warning.
 const DANGER_MARGIN = 5;
 const MAX_PLAYER_LEVEL = 60;
@@ -127,7 +132,42 @@ function fromPoint(ctx, from) {
 }
 
 function nodesOf(ctx, map) {
-	return ctx.areas[map].map((o) => ({ o, pt: ctx.project.point(map, o.x, o.y, 'e') }));
+	return ctx.areas[map].map((o) => {
+		const { x, y } = o.tourAtPoint ? o.discoveryPoint : o;
+		return { o, pt: ctx.project.point(map, x, y, 'e') };
+	});
+}
+
+// Or-opt after 2-opt: move a run of up to MAX_MOVED_RUN areas (either way
+// round) to another place in the tour while that strictly shortens it. 2-opt
+// only reverses runs, so it can leave a pair of areas visited on the way out
+// that belong further along (Alterac's Ruins of Alterac and Growless Cave once
+// The Uplands moved west). Start and end stay fixed.
+function moveRuns(start, order, end) {
+	let seq = order.slice();
+	let best = pathLength(start, seq, end);
+	for (let improved = true; improved; ) {
+		improved = false;
+		for (let len = 1; len <= MAX_MOVED_RUN && !improved; len++) {
+			for (let i = 0; i + len <= seq.length && !improved; i++) {
+				const run = seq.slice(i, i + len);
+				const rest = seq.slice(0, i).concat(seq.slice(i + len));
+				for (let k = 0; k <= rest.length && !improved; k++) {
+					for (const r of [run, run.slice().reverse()]) {
+						const cand = rest.slice(0, k).concat(r, rest.slice(k));
+						const len2 = pathLength(start, cand, end);
+						if (len2 < best - 1e-9) {
+							seq = cand;
+							best = len2;
+							improved = true;
+							break;
+						}
+					}
+				}
+			}
+		}
+	}
+	return seq;
 }
 
 function centroid(nodes) {
@@ -214,7 +254,8 @@ function planRoute(ctx, guide, route, side) {
 		}
 		const max = guide.levels[1];
 		const now = rest.filter((n) => !isLater(n.o, max));
-		const order = [...head, ...planTour(head.length ? head[0].pt : start, now, end), ...tail];
+		const from = head.length ? head[0].pt : start;
+		const order = [...head, ...moveRuns(from, planTour(from, now, end), end), ...tail];
 		at = order[order.length - 1].pt;
 		const later = rest.filter((n) => isLater(n.o, max));
 		const levels = nodes.map((n) => overlayLevel(n.o)).filter((l) => l > 0);
@@ -245,4 +286,4 @@ function planGuide(ctx, guide) {
 	return out;
 }
 
-module.exports = { context, planGuide, planRoute, goalNotes, overlayLevel, isLater, areaLabel, chunks, MAX_GOALS_PER_STEP };
+module.exports = { context, planGuide, planRoute, goalNotes, overlayLevel, isLater, areaLabel, chunks, moveRuns, MAX_GOALS_PER_STEP };
