@@ -6010,8 +6010,9 @@ end
 -- when that criterion is, so discovering any area the criterion counts
 -- (Cenarion Hold for Twilight Base Camp) does, wherever the player was when
 -- it happened. The criterion is found by its ID: the client's list order is
--- its own (Explore Swamp of Sorrows lists Misty Valley 10th).
-local function exploreCriterionDone(goal)
+-- its own (Explore Swamp of Sorrows lists Misty Valley 10th). On Own, as the
+-- main chunk is at its cap of top-level locals.
+function Own.exploreCriterionDone(goal)
 	if not (goal.achievement and goal.criteria) then return false end
 	local fn = Compat().GetAchievement
 	local a = fn and fn(goal.achievement)
@@ -6905,7 +6906,7 @@ function Own.goalDoneLive(s, g, goal)
 		-- area's trigger). Arrival counts only on a client that can't tell.
 		-- The area's criterion of its zone's Explore achievement counts too:
 		-- any area that criterion takes discovers it.
-		if exploreCriterionDone(goal) then return true end
+		if Own.exploreCriterionDone(goal) then return true end
 		if supports("explore") then return exploredAt(goal) end
 		return arrived[goal] or false
 	elseif t == "die" then
