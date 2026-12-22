@@ -275,9 +275,7 @@ pub fn spot_height(data: &Data, goal: &V, spot: &V) -> Option<V> {
 	let point: V = obj! { "map" => goal.get("map"), "x" => spot.get("x"), "y" => spot.get("y"), "f" => goal.get("f") }.into();
 	let radius = spot.get("r").num().max(HEIGHT_YARDS);
 	let camp = if goal.get("t").as_str() == Some("collect") { spot.get("n").as_num() } else { None };
-	nearest_within(data, &list, &point, radius, camp)
-		.or_else(|| point_height(data, &point))
-		.or_else(|| walk_height(data, goal, &point))
+	nearest_within(data, &list, &point, radius, camp).or_else(|| point_height(data, &point)).or_else(|| walk_height(data, goal, &point))
 }
 
 /// A smart target's candidate's height ({ npc, map, x, y, f }), or None: by its own NPC.
