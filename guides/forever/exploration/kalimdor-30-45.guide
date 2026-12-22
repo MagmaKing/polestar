@@ -18,8 +18,8 @@ next forever/exploration/kalimdor-45-60
 # the areas are a shortest tour from where you arrive towards the next zone.
 # Only the areas a zone's Explore achievement counts are listed (the Legacy
 # Explorer challenge: Achievement, CriteriaTree, Criteria), each with its
-# criterion (`achievement <id> criteria <n>`) and the other areas that criterion
-# takes, written "A / B".
+# criterion (`achievement <id> criteria <criterion id>`) and the other areas
+# that criterion takes, written "A / B".
 
 step Desolace (1/2)
   zone Desolace
@@ -29,35 +29,35 @@ step Desolace (1/2)
   note "Fly to Sun Rock Retreat and take the road south-west into Desolace; Shadowprey Village on the west coast is the Horde town." only Horde
   note "Flight path here: Nijel's Point (Baritanas Skyriver)." only Alliance
   note "Flight path here: Shadowprey Village (Thalon)." only Horde
-  explore 54.4,12.4 "Tethris Aran" achievement 848 criteria 12
-  explore 64.9,9.4 "Nijel's Point" achievement 848 criteria 1 -- Alliance town: Horde characters only need to touch its edge (guards)
-  explore 75.8,22.8 "Sargeron" achievement 848 criteria 2
-  explore 54.4,28.1 "Thunder Axe Fortress" achievement 848 criteria 3
-  explore 64.4,40.4 "Kormek's Hut" achievement 848 criteria 4
-  explore 74.4,48.7 "Kolkar Village" achievement 848 criteria 5
-  explore 80.3,79.3 "Shadowbreak Ravine" achievement 848 criteria 10
-  explore 71.1,73 "Magram Village" achievement 848 criteria 15
+  explore 54.4,12.4 "Tethris Aran" achievement 848 criteria 1365
+  explore 64.9,9.4 "Nijel's Point" achievement 848 criteria 1366 -- Alliance town: Horde characters only need to touch its edge (guards)
+  explore 75.8,22.8 "Sargeron" achievement 848 criteria 1367
+  explore 54.4,28.1 "Thunder Axe Fortress" achievement 848 criteria 1368
+  explore 64.4,40.4 "Kormek's Hut" achievement 848 criteria 1373
+  explore 74.4,48.7 "Kolkar Village" achievement 848 criteria 1374
+  explore 80.3,79.3 "Shadowbreak Ravine" achievement 848 criteria 1382
+  explore 71.1,73 "Magram Village" achievement 848 criteria 1381
 
 step Desolace (2/2)
   zone Desolace
-  explore 53.4,79.3 "Mannoroc Coven" achievement 848 criteria 7
-  explore 38.4,89.1 "Gelkis Village" achievement 848 criteria 14
-  explore 25.4,70.4 "Shadowprey Village" achievement 848 criteria 13 -- Horde town: Alliance characters only need to touch its edge (guards)
-  explore 33.2,52 "Valley of Spears" achievement 848 criteria 6
-  explore 50.6,58 "Kodo Graveyard" achievement 848 criteria 9
-  explore 40.9,30.7 "Ethel Rethor" achievement 848 criteria 8
-  explore 28.9,8.2 "Ranazjar Isle" achievement 848 criteria 11
+  explore 53.4,79.3 "Mannoroc Coven" achievement 848 criteria 1380
+  explore 38.4,89.1 "Gelkis Village" achievement 848 criteria 1379
+  explore 25.4,70.4 "Shadowprey Village" achievement 848 criteria 1378 -- Horde town: Alliance characters only need to touch its edge (guards)
+  explore 33.2,52 "Valley of Spears" achievement 848 criteria 1376
+  explore 50.6,58 "Kodo Graveyard" achievement 848 criteria 1377
+  explore 40.9,30.7 "Ethel Rethor" achievement 848 criteria 1375
+  explore 28.9,8.2 "Ranazjar Isle" achievement 848 criteria 1383
 
 step Shen'dralas
   zone Shen'dralas
   tip 6 areas to discover here.
   note "Shen'dralas, the ruins between Desolace and Mulgore, is entered from southern Desolace through the Valley of Bones."
-  explore 39,25.7 "Valley of Bones" live achievement 63684 criteria 6
-  explore 74.9,31.1 "Bristleback Retreat" live achievement 63684 criteria 1
-  explore 72.7,73.1 "Forlorn Gardens" live achievement 63684 criteria 3
-  explore 62.2,55.3 "Magram Front" live achievement 63684 criteria 4
-  explore 30.7,49.2 "Evenshade's Overlook" live achievement 63684 criteria 2
-  explore 29.6,77.1 "Outcast Hideaway" live achievement 63684 criteria 5
+  explore 39,25.7 "Valley of Bones" live achievement 63684 criteria 116913
+  explore 74.9,31.1 "Bristleback Retreat" live achievement 63684 criteria 116908
+  explore 72.7,73.1 "Forlorn Gardens" live achievement 63684 criteria 116910
+  explore 62.2,55.3 "Magram Front" live achievement 63684 criteria 116911
+  explore 30.7,49.2 "Evenshade's Overlook" live achievement 63684 criteria 116909
+  explore 29.6,77.1 "Outcast Hideaway" live achievement 63684 criteria 116912
 
 step Feralas (1/2)
   zone Feralas
@@ -67,29 +67,29 @@ step Feralas (1/2)
   note "Camp Mojache in the east is the Horde town." only Horde
   note "Flight paths here: Thalanaar (Thyssiana), Feathermoon (Fyldren Moonfeather)." only Alliance
   note "Flight path here: Camp Mojache (Shyn)." only Horde
-  explore 47.2,25.4 "The Twin Colossals" achievement 849 criteria 16
-  explore 39.7,10.9 "Ruins of Ravenwind" achievement 849 criteria 11
-  explore 30.2,50.1 "Sardor Isle" achievement 849 criteria 15 -- Alliance town: Horde characters only need to touch its edge (guards)
-  explore 29.7,79 "Isle of Dread" achievement 849 criteria 8
-  explore 46.4,62.1 "The Forgotten Coast" achievement 849 criteria 6
-  explore 54.4,56.9 "Feral Scar Vale" achievement 849 criteria 4
-  explore 53.6,71.1 "Frayfeather Highlands" achievement 849 criteria 13
+  explore 47.2,25.4 "The Twin Colossals" achievement 849 criteria 1372
+  explore 39.7,10.9 "Ruins of Ravenwind" achievement 849 criteria 1371
+  explore 30.2,50.1 "Sardor Isle" achievement 849 criteria 1393 -- Alliance town: Horde characters only need to touch its edge (guards)
+  explore 29.7,79 "Isle of Dread" achievement 849 criteria 1394
+  explore 46.4,62.1 "The Forgotten Coast" achievement 849 criteria 1384
+  explore 54.4,56.9 "Feral Scar Vale" achievement 849 criteria 1386
+  explore 53.6,71.1 "Frayfeather Highlands" achievement 849 criteria 1387
 
 step Feralas (2/2)
   zone Feralas
-  explore 61.4,67 "Ruins of Isildien" achievement 849 criteria 7
-  explore 72.9,61 "The Writhing Deep / Woodpaw Hills" achievement 849 criteria 3 -- any one of these names counts
-  explore 58.9,41.9 "Dire Maul" achievement 849 criteria 2
-  explore 67.9,40.4 "Grimtotem Compound" achievement 849 criteria 1
-  explore 75.3,42.3 "Camp Mojache" achievement 849 criteria 10 -- Horde town: Alliance characters only need to touch its edge (guards)
-  explore 77.3,31.1 "Gordunni Outpost" achievement 849 criteria 14
-  explore 86.1,43 "Lower Wilds" achievement 849 criteria 9
+  explore 61.4,67 "Ruins of Isildien" achievement 849 criteria 1388
+  explore 72.9,61 "The Writhing Deep / Woodpaw Hills" achievement 849 criteria 1389 -- any one of these names counts
+  explore 58.9,41.9 "Dire Maul" achievement 849 criteria 1385
+  explore 67.9,40.4 "Grimtotem Compound" achievement 849 criteria 1391
+  explore 75.3,42.3 "Camp Mojache" achievement 849 criteria 1390 -- Horde town: Alliance characters only need to touch its edge (guards)
+  explore 77.3,31.1 "Gordunni Outpost" achievement 849 criteria 1392
+  explore 86.1,43 "Lower Wilds" achievement 849 criteria 1395
 
 step Feralas: level 60+ areas
   zone Feralas
   tip Oneiros and Dream Bough are level 60 areas, far above this guide. Skip this step for now and come back near that level: exploring the whole map needs them.
-  explore 54.6,16.8 "Oneiros" achievement 849 criteria 12 -- level 60 area, well above this guide's range
-  explore 51.4,10.1 "Dream Bough" achievement 849 criteria 5 -- level 60 area, well above this guide's range
+  explore 54.6,16.8 "Oneiros" achievement 849 criteria 1370 -- level 60 area, well above this guide's range
+  explore 51.4,10.1 "Dream Bough" achievement 849 criteria 1369 -- level 60 area, well above this guide's range
 
 step Dustwallow Marsh
   zone Dustwallow Marsh
@@ -98,14 +98,14 @@ step Dustwallow Marsh
   note "Dustwallow Marsh is east of the southern Barrens; Brackenwall Village in the north-west is the Horde town." only Horde
   note "Flight path here: Theramore (Baldruc)." only Alliance
   note "Flight path here: Brackenwall Village (Shardi)." only Horde
-  explore 36.9,61.4 "The Den of Flame / Stonemaul Ruins / Bloodfen Burrow / The Dragonmurk" achievement 850 criteria 4 -- any one of these names counts
-  explore 44.4,48.7 "The Quagmire / Beezil's Wreck / Tidefury Cove" achievement 850 criteria 2 -- any one of these names counts
-  explore 36.9,22.8 "Brackenwall Village / Darkmist Cavern / Bluefen" achievement 850 criteria 1 -- Horde town: Alliance characters only need to touch its edge (guards); any one of these names counts
-  explore 53.9,22.8 "Witch Hill / Dreadmurk Shore / North Point Tower / Dustwallow Bay" achievement 850 criteria 6 -- any one of these names counts
-  explore 68.1,51.3 "Theramore Isle / Sentry Point" achievement 850 criteria 5 -- Alliance town: Horde characters only need to touch its edge (guards); any one of these names counts
-  explore 52.6,75.2 "Wyrmbog / Tidefury Cove" achievement 850 criteria 7 -- any one of these names counts
+  explore 36.9,61.4 "The Den of Flame / Stonemaul Ruins / Bloodfen Burrow / The Dragonmurk" achievement 850 criteria 1396 -- any one of these names counts
+  explore 44.4,48.7 "The Quagmire / Beezil's Wreck / Tidefury Cove" achievement 850 criteria 1364 -- any one of these names counts
+  explore 36.9,22.8 "Brackenwall Village / Darkmist Cavern / Bluefen" achievement 850 criteria 1363 -- Horde town: Alliance characters only need to touch its edge (guards); any one of these names counts
+  explore 53.9,22.8 "Witch Hill / Dreadmurk Shore / North Point Tower / Dustwallow Bay" achievement 850 criteria 1362 -- any one of these names counts
+  explore 68.1,51.3 "Theramore Isle / Sentry Point" achievement 850 criteria 1361 -- Alliance town: Horde characters only need to touch its edge (guards); any one of these names counts
+  explore 52.6,75.2 "Wyrmbog / Tidefury Cove" achievement 850 criteria 1397 -- any one of these names counts
 
 step Dustwallow Marsh: level 61+ area
   zone Dustwallow Marsh
   tip Alcaz Island is a level 61 area, far above this guide. Skip this step for now and come back near that level: exploring the whole map needs it.
-  explore 75.6,17.6 "Alcaz Island" achievement 850 criteria 3 -- level 61 area, well above this guide's range
+  explore 75.6,17.6 "Alcaz Island" achievement 850 criteria 1398 -- level 61 area, well above this guide's range

@@ -4358,12 +4358,12 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 			"explore" => {
 				if !g.get("achievement").is_undef() {
 					if g.get("criteria").is_undef() {
-						r.err(&ln, "`explore ... achievement <id>` needs `criteria <n>`, the area's criterion of that achievement".to_string(), None);
+						r.err(&ln, "`explore ... achievement <id>` needs `criteria <id>`, the ID of the area's criterion of that achievement".to_string(), None);
 					}
 					goal.set("achievement", g.get("achievement"));
 					goal.set("criteria", g.get("criteria"));
 				} else if !g.get("criteria").is_undef() {
-					r.err(&ln, "`explore ... criteria <n>` needs `achievement <id>`".to_string(), None);
+					r.err(&ln, "`explore ... criteria <id>` needs `achievement <id>`".to_string(), None);
 				}
 			}
 			"achieve" => {

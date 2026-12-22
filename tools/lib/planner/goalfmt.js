@@ -322,7 +322,7 @@ function formatGoal(fields) {
 	if (f.minLevel !== undefined) push('lvl', `lvl ${f.minLevel}`);
 	if (f.grind !== undefined && verb === 'level') push('grind', `grind ${f.grind}`);
 	if (f.untilSkill !== undefined) push('until', `until ${f.untilSkill}`);
-	// `explore … achievement <id> criteria <n>` (on `achieve` the achievement is positional).
+	// `explore … achievement <id> criteria <id>` (on `achieve` the achievement is positional).
 	if (f.achievement !== undefined && MODS[verb].includes('achievement')) push('achievement', `achievement ${f.achievement}`);
 	if (f.criteria !== undefined) push('criteria', `criteria ${f.criteria}`);
 	if (f.nearest && verb !== 'sethome' && verb !== 'vendor') push('nearest', 'nearest');

@@ -133,8 +133,11 @@ function overlayAreas(o, areas) {
 }
 
 // The "Explore <zone>" achievement of each zone name -> { id, title,
-// criteria: [{ index, overlay, areas }] } in the criteria's order (CriteriaTree
-// OrderIndex, depth first), index 1-based as GetAchievementCriteriaInfo counts.
+// criteria: [{ index, id, overlay, areas }] } in CriteriaTree order (OrderIndex,
+// then ID, depth first). id is the Criteria ID, the criteriaID that
+// GetAchievementCriteriaInfo returns: the guides name a criterion by it. The
+// client lists the criteria in an order of its own (Explore Swamp of Sorrows'
+// 10th is Misty Valley there, Sorrowmurk here), so index only keys this file.
 function exploreAchievements({ Achievement, CriteriaTree, Criteria, WorldMapOverlay }, areas) {
 	const kids = new Map();
 	for (const t of CriteriaTree) {
@@ -159,7 +162,7 @@ function exploreAchievements({ Achievement, CriteriaTree, Criteria, WorldMapOver
 			criteria: list.map((c, i) => {
 				const o = overlays.get(num(c.Asset));
 				if (!o) throw new Error(`exploration: achievement ${a.ID} criterion ${c.ID}: no WorldMapOverlay ${c.Asset}`);
-				return { index: i + 1, overlay: o, areas: overlayAreas(o, areas) };
+				return { index: i + 1, id: num(c.ID), overlay: o, areas: overlayAreas(o, areas) };
 			}),
 		});
 	}
@@ -182,7 +185,7 @@ function countedOverlays(list, ach, overlays, zone) {
 		if (taken.has(c.index)) throw new Error(`exploration: ${zone} overlays ${taken.get(c.index)} and ${e.overlay} match the same criterion of achievement ${ach.id}`);
 		taken.set(c.index, e.overlay);
 		const extra = c.areas.filter((a) => !ids.has(a.id));
-		out.push({ ...e, areas: [...e.areas, ...extra], criterion: { achievement: ach.id, index: c.index } });
+		out.push({ ...e, areas: [...e.areas, ...extra], criterion: { achievement: ach.id, id: c.id } });
 	}
 	const missed = ach.criteria.filter((c) => !taken.has(c.index));
 	if (missed.length) {
@@ -195,7 +198,7 @@ function countedOverlays(list, ach, overlays, zone) {
 // -> { [uiMapID]: [{ overlay, x, y, areas: [{ id, name, level }], criterion? }] }
 // for the zone maps of the continents and the islands (uiMapIDs;
 // battlegrounds and cities without overlays drop out), each list in overlay
-// ID order. criterion = { achievement, index } when the zone has an Explore
+// ID order. criterion = { achievement, id } when the zone has an Explore
 // achievement; then only its counted overlays are listed. The achievement
 // tables are optional (the test fixtures leave them out).
 function extractAreas(tables, { islands = [], discoveryPoints = DISCOVERY_POINTS } = {}) {

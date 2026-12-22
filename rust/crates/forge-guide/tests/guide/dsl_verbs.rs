@@ -306,8 +306,8 @@ fn explore_with_its_criterion_of_the_zones_explore_achievement() {
 	assert_eq!(
 		compile(&src).errors,
 		vec![
-			format!("test.guide:{}: `explore ... achievement <id>` needs `criteria <n>`, the area's criterion of that achievement", line_of(&src, "  explore 1,2 achievement 776")),
-			format!("test.guide:{}: `explore ... criteria <n>` needs `achievement <id>`", line_of(&src, "  explore 3,4 criteria 11")),
+			format!("test.guide:{}: `explore ... achievement <id>` needs `criteria <id>`, the ID of the area's criterion of that achievement", line_of(&src, "  explore 1,2 achievement 776")),
+			format!("test.guide:{}: `explore ... criteria <id>` needs `achievement <id>`", line_of(&src, "  explore 3,4 criteria 11")),
 			format!("test.guide:{}: `achievement` does not apply to `goto`", line_of(&src, "  goto 5,6 achievement 776")),
 		]
 	);

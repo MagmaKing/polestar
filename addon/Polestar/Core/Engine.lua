@@ -6006,16 +6006,21 @@ local function exploredAt(goal)
 end
 
 -- An explore goal that names its criterion of the zone's Explore achievement
--- (`achievement <id> criteria <n>`, the exploration guides): done when that
--- criterion is, so discovering any area the criterion counts (Cenarion Hold
--- for Twilight Base Camp) does, wherever the player was when it happened.
+-- (`achievement <id> criteria <criterion id>`, the exploration guides): done
+-- when that criterion is, so discovering any area the criterion counts
+-- (Cenarion Hold for Twilight Base Camp) does, wherever the player was when
+-- it happened. The criterion is found by its ID: the client's list order is
+-- its own (Explore Swamp of Sorrows lists Misty Valley 10th).
 local function exploreCriterionDone(goal)
 	if not (goal.achievement and goal.criteria) then return false end
 	local fn = Compat().GetAchievement
 	local a = fn and fn(goal.achievement)
 	if not a then return false end
-	local c = a.criteria and a.criteria[goal.criteria]
-	return a.completed or (c and c.completed) or false
+	if a.completed then return true end
+	for _, c in ipairs(a.criteria or {}) do
+		if c.id == goal.criteria then return c.completed or false end
+	end
+	return false
 end
 
 -- Whether bag-count collect g of step s gets the one item that starts a

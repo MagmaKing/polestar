@@ -360,11 +360,11 @@ function world.explore(id)
 	fire("MAP_EXPLORATION_UPDATED")
 end
 
--- criteria: { { text, max }, ... }
+-- criteria: { { text, max [, criterion id] }, ... }
 function world.addAchievement(id, name, criteria)
 	local list = {}
 	for i, c in ipairs(criteria or {}) do
-		list[i] = { text = c[1], cur = 0, max = c[2] or 1, completed = false }
+		list[i] = { text = c[1], cur = 0, max = c[2] or 1, completed = false, id = c[3] }
 	end
 	world.achievements[id] = { name = name, completed = false, criteria = list }
 end
@@ -812,10 +812,10 @@ function GetAchievementNumCriteria(id)
 	local a = world.achievements[id]
 	return a and #a.criteria or 0
 end
--- criteriaString, criteriaType, completed, quantity, reqQuantity, charName, flags, assetID, quantityString
+-- criteriaString, criteriaType, completed, quantity, reqQuantity, charName, flags, assetID, quantityString, criteriaID
 function GetAchievementCriteriaInfo(id, i)
 	local c = world.achievements[id].criteria[i]
-	return c.text, 0, c.completed, c.cur, c.max, "Testchar", 0, 0, ("%d/%d"):format(c.cur, c.max)
+	return c.text, 0, c.completed, c.cur, c.max, "Testchar", 0, 0, ("%d/%d"):format(c.cur, c.max), c.id
 end
 
 return world

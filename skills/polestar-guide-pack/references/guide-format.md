@@ -144,7 +144,7 @@ After the arguments, in any order.
 | `gather [<Profession> <rank>] [levels <min>-<max>]` | On `collect`: the item's gather way in a profession guide, beside an `auction` goal for the same item; Polestar applies one of the two per item: the player's pick on the step, else gathered when the character can. `gather Mining 1` names the profession it takes, `gather levels 15-30` the levels of the mobs it drops from (Polestar 0.4.0) |
 | `until <N>` | On `craft`: until the profession reaches N |
 | `grind <npc>` | On `level`: the mob the level is reached on; the arrow leads to its nearest spawn area, the step's goto only when the data has none (Polestar 0.3.7) |
-| `criteria <n>` | On `achieve`: one criterion. On `explore`, with `achievement`: the area's criterion of that achievement |
+| `criteria <n>` | On `achieve`: one criterion, by its place. On `explore`, with `achievement`: the area's criterion of that achievement, by its criterion ID |
 | `achievement <id>` | On `explore`, with `criteria`: the zone's Explore achievement; the goal is also done when that criterion is (any area it counts discovered) |
 | `choose <item> ...` / `reward <item> ...` | On `turnin`: the rewards to pick from, the ones given outright |
 | `xp <N>` / `money <amount>` | On `turnin`: what it pays (`money 1g50s`) |

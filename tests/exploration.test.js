@@ -156,15 +156,15 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 test("#7191, #7192, #7193, #7194, #7195: Misty Shore, The Uplands, the Circles of West and East Binding and Faldir's Cove aim at the reported discovery spots", () => {
 	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-30-45.guide'), 'utf8');
 	// Misty Shore: south of its hit rect, inside its art.
-	assert.match(guide, /explore 25\.3,50\.61 "Misty Shore" achievement 760 criteria 3\b/);
+	assert.match(guide, /explore 25\.3,50\.61 "Misty Shore" achievement 760 criteria 956\b/);
 	// The Uplands: the client names it well west of its map art.
-	assert.match(guide, /explore 32\.02,31\.92 "The Uplands" achievement 760 criteria 13\b/);
+	assert.match(guide, /explore 32\.02,31\.92 "The Uplands" achievement 760 criteria 961\b/);
 	// #7193: Circle of West Binding at the reported discovery spot.
-	assert.match(guide, /explore 23\.67,29\.06 "Circle of West Binding" achievement 761 criteria 13\b/);
+	assert.match(guide, /explore 23\.67,29\.06 "Circle of West Binding" achievement 761 criteria 962\b/);
 	// #7194: Circle of East Binding at the reported discovery spot.
-	assert.match(guide, /explore 66\.38,31\.89 "Circle of East Binding" achievement 761 criteria 16\b/);
+	assert.match(guide, /explore 66\.38,31\.89 "Circle of East Binding" achievement 761 criteria 975\b/);
 	// #7195: Faldir's Cove at the reported discovery spot.
-	assert.match(guide, /explore 22\.15,79\.94 "Faldir's Cove" achievement 761 criteria 11\b/);
+	assert.match(guide, /explore 22\.15,79\.94 "Faldir's Cove" achievement 761 criteria 966\b/);
 });
 
 test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
@@ -180,17 +180,18 @@ test("#6832: Silithus lists the six areas Explore Silithus counts, each with its
 	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'kalimdor-45-60.guide'), 'utf8');
 	const silithus = guide.slice(guide.indexOf('step Silithus'), guide.indexOf('step', guide.indexOf('step Silithus') + 1));
 	assert.doesNotMatch(silithus, /Hive'Ashi/);
-	const crit = [...silithus.matchAll(/^ {2}explore .* achievement 856 criteria (\d)\b/gm)].map((m) => Number(m[1])).sort();
-	assert.deepEqual(crit, [1, 2, 3, 4, 5, 6]);
-	assert.match(silithus, /"Twilight Base Camp \/ Cenarion Hold \/ The Swarming Pillar" achievement 856 criteria 1\b/);
-	assert.match(silithus, /"Southwind Village \/ Valor's Rest" achievement 856 criteria 2\b/);
+	const crit = [...silithus.matchAll(/^ {2}explore .* achievement 856 criteria (\d+)\b/gm)].map((m) => Number(m[1])).sort((a, b) => a - b);
+	// Criteria IDs, as GetAchievementCriteriaInfo's 10th return gives them.
+	assert.deepEqual(crit, [1460, 1462, 1463, 1468, 1469, 1470]);
+	assert.match(silithus, /"Twilight Base Camp \/ Cenarion Hold \/ The Swarming Pillar" achievement 856 criteria 1463\b/);
+	assert.match(silithus, /"Southwind Village \/ Valor's Rest" achievement 856 criteria 1462\b/);
 	// #6885: The Crystal Vale at the reported discovery spot.
-	assert.match(silithus, /explore 27\.56,15\.32 "The Crystal Vale" achievement 856 criteria 3\b/);
+	assert.match(silithus, /explore 27\.56,15\.32 "The Crystal Vale" achievement 856 criteria 1460\b/);
 	// #6886, #6889: Hive'Zora and The Scarab Wall at the reported spots, north of their hit rects, inside their art.
-	assert.match(silithus, /explore 27\.91,43\.37 "Hive'Zora" achievement 856 criteria 5\b/);
-	assert.match(silithus, /explore 29\.16,87\.36 "The Scarab Wall \/ The Scarab Dais" achievement 856 criteria 4\b/);
+	assert.match(silithus, /explore 27\.91,43\.37 "Hive'Zora" achievement 856 criteria 1468\b/);
+	assert.match(silithus, /explore 29\.16,87\.36 "The Scarab Wall \/ The Scarab Dais" achievement 856 criteria 1470\b/);
 	// #6890: Hive'Regal at the reported spot, just west of its hit rect, inside its art.
-	assert.match(silithus, /explore 48\.79,80\.04 "Hive'Regal \/ Bronzebeard Encampment" achievement 856 criteria 6\b/);
+	assert.match(silithus, /explore 48\.79,80\.04 "Hive'Regal \/ Bronzebeard Encampment" achievement 856 criteria 1469\b/);
 });
 
 // A zone's Explore achievement: Explore Durotar (728), its criteria under a
@@ -233,9 +234,9 @@ test('a zone with an Explore achievement gives each overlay its criterion and th
 		out[1411].map((o) => [o.overlay, o.areas.map((a) => a.name), o.criterion]),
 		[
 			// Razor Hill by its area; Razorwind Canyon, the old overlay's other area, counts too.
-			[252, ['Razor Hill', 'Razorwind Canyon'], { achievement: 728, index: 2 }],
-			// Drygulch Ravine shares no area with criterion 1: the same spot (texture offset within 3 px).
-			[260, ['Drygulch Ravine'], { achievement: 728, index: 1 }],
+			[252, ['Razor Hill', 'Razorwind Canyon'], { achievement: 728, id: 500 }],
+			// Drygulch Ravine shares no area with criterion 501: the same spot (texture offset within 3 px).
+			[260, ['Drygulch Ravine'], { achievement: 728, id: 501 }],
 		],
 	);
 });

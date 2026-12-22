@@ -118,8 +118,8 @@ const MODS = {
 	// `buff <spellId> ["Name"]`: have that aura; with `off`, be rid of it.
 	buff: [...COMMON, ...COORDS, 'off'],
 	rep: [...COMMON, ...COORDS],
-	// `explore x,y "Area" achievement <id> criteria <n>`: the area is criterion n of that
-	// achievement (a zone's Explore achievement): done when the criterion is.
+	// `explore x,y "Area" achievement <id> criteria <id>`: the area is that criterion (by its
+	// ID) of that achievement (a zone's Explore achievement): done when the criterion is.
 	explore: [...COMMON, 'map', 'r', 'frame', 'achievement', 'criteria'],
 	achieve: [...COMMON, ...COORDS, 'criteria'],
 	// `wait <seconds> ["text"]`: done that long after the goals before it in the step are.

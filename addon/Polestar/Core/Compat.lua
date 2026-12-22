@@ -1944,11 +1944,13 @@ function Compat.GetAchievement(id)
 	local n = GetAchievementNumCriteria and GetAchievementNumCriteria(id) or 0
 	if GetAchievementCriteriaInfo then
 		for i = 1, n do
-			local text, _, done, cur, max = GetAchievementCriteriaInfo(id, i)
+			-- The 10th return is the criterion's ID (Criteria.ID), which stays
+			-- put where the list's order does not.
+			local text, _, done, cur, max, _, _, _, _, cid = GetAchievementCriteriaInfo(id, i)
 			done = done and true or false
 			cur, max = tonumber(cur) or 0, tonumber(max) or 0
 			if max <= 0 then cur, max = done and 1 or 0, 1 end
-			criteria[i] = { text = text or "", completed = done, cur = cur, max = max }
+			criteria[i] = { text = text or "", completed = done, cur = cur, max = max, id = tonumber(cid) }
 		end
 	end
 	return { completed = completed and true or false, name = name, criteria = criteria }

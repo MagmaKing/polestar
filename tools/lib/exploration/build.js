@@ -83,7 +83,7 @@ function laterTip(goals) {
 function exploreLine(ctx, v, o) {
 	const note = o.notes.length ? ` -- ${o.notes.join('; ')}` : '';
 	const { x, y } = o.discoveryPoint || o;
-	const crit = o.criterion ? ` achievement ${o.criterion.achievement} criteria ${o.criterion.index}` : '';
+	const crit = o.criterion ? ` achievement ${o.criterion.achievement} criteria ${o.criterion.id}` : '';
 	return `  explore ${x},${y} ${quote(P.areaLabel(o))}${ctx.live.has(v.map) ? ' live' : ''}${crit}${note}`;
 }
 
@@ -112,7 +112,7 @@ function renderGuide(ctx, guide, blocks) {
 		'AreaTable.ExplorationLevel; flight masters come from data/forever/travel.json. Zone order and travel lines are',
 		'tools/lib/exploration/spec.js; inside a zone the areas are a shortest tour from where you arrive towards the next zone.',
 		"Only the areas a zone's Explore achievement counts are listed (the Legacy Explorer challenge: Achievement, CriteriaTree, Criteria),",
-		'each with its criterion (`achievement <id> criteria <n>`) and the other areas that criterion takes, written "A / B".',
+		'each with its criterion (`achievement <id> criteria <criterion id>`) and the other areas that criterion takes, written "A / B".',
 	].join(' ');
 	for (const line of wrap(intro, 78)) L.push(`# ${line}`);
 	if (guide.comments && guide.comments.length) {

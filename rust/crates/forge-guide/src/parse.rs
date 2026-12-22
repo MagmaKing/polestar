@@ -131,8 +131,8 @@ pub const MODS: [(&str, &[&str]); 38] = [
 	// `buff <spellId> ["Name"]`: have that aura; with `off`, be rid of it.
 	("buff", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "off"]),
 	("rep", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame"]),
-	// `explore x,y "Area" achievement <id> criteria <n>`: the area is criterion n of that achievement
-	// (a zone's Explore achievement): done when the criterion is.
+	// `explore x,y "Area" achievement <id> criteria <id>`: the area is that criterion (by its ID) of that
+	// achievement (a zone's Explore achievement): done when the criterion is.
 	("explore", &["text", "optional", "only", "group", "either", "map", "r", "frame", "achievement", "criteria"]),
 	("achieve", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "criteria"]),
 	// `wait <seconds> ["text"]`: done that long after the goals before it in the step are.

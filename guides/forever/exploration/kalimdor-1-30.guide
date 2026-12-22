@@ -20,7 +20,7 @@ next forever/exploration/kalimdor-30-45
 # from where you arrive towards the next zone. Only the areas a zone's Explore
 # achievement counts are listed (the Legacy Explorer challenge: Achievement,
 # CriteriaTree, Criteria), each with its criterion (`achievement <id> criteria
-# <n>`) and the other areas that criterion takes, written "A / B".
+# <criterion id>`) and the other areas that criterion takes, written "A / B".
 
 # ---------------------------------------------------------------- Alliance
 
@@ -31,21 +31,21 @@ step Teldrassil (1/2)
   note "Exploring the entire world map on one character is a Forever Legacy Challenge (1 account-wide Legacy Point)."
   note "Shadowglen opens onto Teldrassil; Dolanaar is south along the road. Rut'theran Village, at the foot of the tree, is reached through the portal in Darnassus."
   note "Flight path here: Rut'theran Village (Vesprystus)."
-  explore 59.6,40 "Shadowglen" achievement 842 criteria 4
-  explore 65.6,57.6 "Starbreeze Village" achievement 842 criteria 7
-  explore 57.6,71.1 "Lake Al'Ameth" achievement 842 criteria 3
-  explore 55.6,90.9 "Rut'theran Village" achievement 842 criteria 1
-  explore 43.9,74.9 "Gnarlpine Hold" achievement 842 criteria 11
-  explore 40.4,63.6 "Pools of Arlithrien" achievement 842 criteria 2
+  explore 59.6,40 "Shadowglen" achievement 842 criteria 1299
+  explore 65.6,57.6 "Starbreeze Village" achievement 842 criteria 1305
+  explore 57.6,71.1 "Lake Al'Ameth" achievement 842 criteria 1303
+  explore 55.6,90.9 "Rut'theran Village" achievement 842 criteria 1309
+  explore 43.9,74.9 "Gnarlpine Hold" achievement 842 criteria 1302
+  explore 40.4,63.6 "Pools of Arlithrien" achievement 842 criteria 1304
 
 step Teldrassil (2/2)
   only Alliance
   zone Teldrassil
-  explore 46.4,57.3 "Ban'ethil Hollow" achievement 842 criteria 5
-  explore 55.1,56.9 "Dolanaar" achievement 842 criteria 6
-  explore 46.9,35.6 "Wellspring Lake / Wellspring River" achievement 842 criteria 9 -- any one of these names counts
-  explore 37.9,36.3 "The Oracle Glade" achievement 842 criteria 8
-  explore 27.4,57.6 "Darnassus / Warrior's Terrace / Tradesmen's Terrace" achievement 842 criteria 10 -- any one of these names counts
+  explore 46.4,57.3 "Ban'ethil Hollow" achievement 842 criteria 1300
+  explore 55.1,56.9 "Dolanaar" achievement 842 criteria 1301
+  explore 46.9,35.6 "Wellspring Lake / Wellspring River" achievement 842 criteria 1307 -- any one of these names counts
+  explore 37.9,36.3 "The Oracle Glade" achievement 842 criteria 1306
+  explore 27.4,57.6 "Darnassus / Warrior's Terrace / Tradesmen's Terrace" achievement 842 criteria 1308 -- any one of these names counts
 
 step Darkshore (1/2)
   only Alliance
@@ -53,19 +53,19 @@ step Darkshore (1/2)
   tip 9 areas to discover here, levels 11-19.
   note "Take the boat from Rut'theran Village to Auberdine."
   note "Flight path here: Auberdine (Caylais Moonfeather)."
-  explore 39.2,43.8 "Auberdine" achievement 844 criteria 4
-  explore 44.9,36.3 "Bashal'Aran" achievement 844 criteria 1
-  explore 58.6,16.5 "Ruins of Mathystra" achievement 844 criteria 2
-  explore 56.4,26.2 "Tower of Althalaxx" achievement 844 criteria 5
-  explore 53.6,33.3 "Cliffspring River / Cliffspring Falls" achievement 844 criteria 8 -- any one of these names counts
+  explore 39.2,43.8 "Auberdine" achievement 844 criteria 1314
+  explore 44.9,36.3 "Bashal'Aran" achievement 844 criteria 1318
+  explore 58.6,16.5 "Ruins of Mathystra" achievement 844 criteria 1315
+  explore 56.4,26.2 "Tower of Althalaxx" achievement 844 criteria 1316
+  explore 53.6,33.3 "Cliffspring River / Cliffspring Falls" achievement 844 criteria 1317 -- any one of these names counts
 
 step Darkshore (2/2)
   only Alliance
   zone Darkshore
-  explore 42.7,57.6 "Ameth'Aran" achievement 844 criteria 6
-  explore 42.9,77.1 "Grove of the Ancients" achievement 844 criteria 9
-  explore 34.9,85.3 "Remtravel's Excavation" achievement 844 criteria 3
-  explore 41.4,88.7 "The Master's Glaive" achievement 844 criteria 7
+  explore 42.7,57.6 "Ameth'Aran" achievement 844 criteria 1319
+  explore 42.9,77.1 "Grove of the Ancients" achievement 844 criteria 1320
+  explore 34.9,85.3 "Remtravel's Excavation" achievement 844 criteria 1321
+  explore 41.4,88.7 "The Master's Glaive" achievement 844 criteria 1322
 
 step Ashenvale (1/3)
   only Alliance
@@ -73,32 +73,32 @@ step Ashenvale (1/3)
   tip 18 areas to discover here, levels 19-29.
   note "Follow Darkshore's coast road south into Ashenvale. Astranaar is the Alliance town."
   note "Flight path here: Astranaar (Daelyshia)."
-  explore 13,22.1 "The Zoram Strand" achievement 845 criteria 18
-  explore 20.5,40.4 "Lake Falathim" achievement 845 criteria 13
-  explore 22.2,52.8 "The Shrine of Aessina" achievement 845 criteria 3
-  explore 26.7,63.6 "Fire Scar Shrine" achievement 845 criteria 9
-  explore 33.4,67.4 "The Ruins of Stardust" achievement 845 criteria 4
-  explore 37.2,51.6 "Astranaar" achievement 845 criteria 2
+  explore 13,22.1 "The Zoram Strand" achievement 845 criteria 1323
+  explore 20.5,40.4 "Lake Falathim" achievement 845 criteria 1324
+  explore 22.2,52.8 "The Shrine of Aessina" achievement 845 criteria 1327
+  explore 26.7,63.6 "Fire Scar Shrine" achievement 845 criteria 1328
+  explore 33.4,67.4 "The Ruins of Stardust" achievement 845 criteria 1331
+  explore 37.2,51.6 "Astranaar" achievement 845 criteria 1329
 
 step Ashenvale (2/3)
   only Alliance
   zone Ashenvale
-  explore 29.2,25.8 "Maestra's Post" achievement 845 criteria 15
-  explore 36.9,36.7 "Thistlefur Village" achievement 845 criteria 1
-  explore 46.4,46.8 "Iris Lake" achievement 845 criteria 10
-  explore 52.75,37.59 "The Howling Vale" achievement 845 criteria 12
-  explore 60.9,51.6 "Raynewood Retreat" achievement 845 criteria 16
-  explore 71.62,49.81 "Night Run / Splintertree Post" achievement 845 criteria 11 -- any one of these names counts
+  explore 29.2,25.8 "Maestra's Post" achievement 845 criteria 1325
+  explore 36.9,36.7 "Thistlefur Village" achievement 845 criteria 1326
+  explore 46.4,46.8 "Iris Lake" achievement 845 criteria 1330
+  explore 52.75,37.59 "The Howling Vale" achievement 845 criteria 1333
+  explore 60.9,51.6 "Raynewood Retreat" achievement 845 criteria 1334
+  explore 71.62,49.81 "Night Run / Splintertree Post" achievement 845 criteria 1336 -- any one of these names counts
 
 step Ashenvale (3/3)
   only Alliance
   zone Ashenvale
-  explore 81.8,48.3 "Satyrnaar" achievement 845 criteria 6
-  explore 93.8,36.3 "Bough Shadow" achievement 845 criteria 7
-  explore 91.1,59.1 "Warsong Lumber Camp" achievement 845 criteria 8
-  explore 83.1,77.5 "Felfire Hill" achievement 845 criteria 17
-  explore 69.1,82 "Fallen Sky Lake / The Dor'Danil Barrow Den" achievement 845 criteria 14 -- any one of these names counts
-  explore 49.4,73.4 "Mystral Lake / Silverwind Refuge / Greenpaw Village" achievement 845 criteria 5 -- any one of these names counts
+  explore 81.8,48.3 "Satyrnaar" achievement 845 criteria 1337
+  explore 93.8,36.3 "Bough Shadow" achievement 845 criteria 1338
+  explore 91.1,59.1 "Warsong Lumber Camp" achievement 845 criteria 1339
+  explore 83.1,77.5 "Felfire Hill" achievement 845 criteria 1340
+  explore 69.1,82 "Fallen Sky Lake / The Dor'Danil Barrow Den" achievement 845 criteria 1335 -- any one of these names counts
+  explore 49.4,73.4 "Mystral Lake / Silverwind Refuge / Greenpaw Village" achievement 845 criteria 1332 -- any one of these names counts
 
 step Stonetalon Mountains (1/2)
   only Alliance
@@ -106,21 +106,21 @@ step Stonetalon Mountains (1/2)
   tip 11 areas to discover here, levels 15-25.
   note "The Stonetalon Mountains border Ashenvale to the south-west; Stonetalon Peak in the north is the Alliance flight point."
   note "Flight path here: Stonetalon Peak (Teloren)."
-  explore 69.9,50.5 "Windshear Crag / The Talondeep Path" achievement 847 criteria 7 -- any one of these names counts
-  explore 60.4,68.5 "Webwinder Path" achievement 847 criteria 9
-  explore 49.2,40.8 "Mirkfallon Lake" achievement 847 criteria 3
-  explore 37.2,13.5 "Stonetalon Peak" achievement 847 criteria 11
-  explore 31.9,67 "The Charred Vale" achievement 847 criteria 4
-  explore 46.4,58.4 "Sun Rock Retreat" achievement 847 criteria 8 -- Horde guards: touch the edge of Sun Rock Retreat and move on
+  explore 69.9,50.5 "Windshear Crag / The Talondeep Path" achievement 847 criteria 1356 -- any one of these names counts
+  explore 60.4,68.5 "Webwinder Path" achievement 847 criteria 1353
+  explore 49.2,40.8 "Mirkfallon Lake" achievement 847 criteria 1359
+  explore 37.2,13.5 "Stonetalon Peak" achievement 847 criteria 1360
+  explore 31.9,67 "The Charred Vale" achievement 847 criteria 1358
+  explore 46.4,58.4 "Sun Rock Retreat" achievement 847 criteria 1357 -- Horde guards: touch the edge of Sun Rock Retreat and move on
 
 step Stonetalon Mountains (2/2)
   only Alliance
   zone Stonetalon Mountains
-  explore 54.4,74.9 "Sishir Canyon" achievement 847 criteria 6
-  explore 64.9,92.8 "Boulderslide Ravine" achievement 847 criteria 2
-  explore 72.9,94.7 "Malaka'jin" achievement 847 criteria 10 -- Horde guards: touch the edge of Malaka'jin and move on
-  explore 75.6,86.8 "Grimtotem Post" achievement 847 criteria 1
-  explore 77.3,92.4 "Camp Aparaje" achievement 847 criteria 5
+  explore 54.4,74.9 "Sishir Canyon" achievement 847 criteria 1355
+  explore 64.9,92.8 "Boulderslide Ravine" achievement 847 criteria 1354
+  explore 72.9,94.7 "Malaka'jin" achievement 847 criteria 1352 -- Horde guards: touch the edge of Malaka'jin and move on
+  explore 75.6,86.8 "Grimtotem Post" achievement 847 criteria 1351
+  explore 77.3,92.4 "Camp Aparaje" achievement 847 criteria 1350
 
 step The Barrens (1/4)
   only Alliance
@@ -128,107 +128,107 @@ step The Barrens (1/4)
   tip 25 areas to discover here, levels 10-33.
   note "The road east out of south-eastern Stonetalon comes down into the Barrens at Honor's Stand. The Crossroads and Camp Taurajo are Horde towns; Ratchet is a neutral port."
   note "Flight path here: Ratchet (Bragok)."
-  explore 37.4,28.4 "Honor's Stand" achievement 750 criteria 18
-  explore 43.2,48.3 "Agama'gor" achievement 750 criteria 17
-  explore 45.7,61 "Camp Taurajo" achievement 750 criteria 4 -- Horde guards: touch the edge of Camp Taurajo and move on
-  explore 41.7,79 "Blackthorn Ridge" achievement 750 criteria 11
-  explore 40.9,88.3 "Razorfen Kraul" achievement 750 criteria 22
-  explore 48.9,91.7 "Razorfen Downs" achievement 750 criteria 23
-  explore 47.7,83.8 "Bael Modan" achievement 750 criteria 21
+  explore 37.4,28.4 "Honor's Stand" achievement 750 criteria 923
+  explore 43.2,48.3 "Agama'gor" achievement 750 criteria 934
+  explore 45.7,61 "Camp Taurajo" achievement 750 criteria 936 -- Horde guards: touch the edge of Camp Taurajo and move on
+  explore 41.7,79 "Blackthorn Ridge" achievement 750 criteria 938
+  explore 40.9,88.3 "Razorfen Kraul" achievement 750 criteria 940
+  explore 48.9,91.7 "Razorfen Downs" achievement 750 criteria 941
+  explore 47.7,83.8 "Bael Modan" achievement 750 criteria 939
 
 step The Barrens (2/4)
   only Alliance
   zone The Barrens
-  explore 46.2,70.7 "Field of Giants" achievement 750 criteria 3
-  explore 50.6,58.4 "Bramblescar" achievement 750 criteria 6
-  explore 61.1,55.4 "Northwatch Hold" achievement 750 criteria 9
-  explore 63.6,45.3 "The Merchant Coast" achievement 750 criteria 20
-  explore 62.6,37.4 "Ratchet" achievement 750 criteria 10
-  explore 55.6,42.7 "The Stagnant Oasis" achievement 750 criteria 19
-  explore 57.4,52.14 "Raptor Grounds" achievement 750 criteria 25
+  explore 46.2,70.7 "Field of Giants" achievement 750 criteria 937
+  explore 50.6,58.4 "Bramblescar" achievement 750 criteria 935
+  explore 61.1,55.4 "Northwatch Hold" achievement 750 criteria 931
+  explore 63.6,45.3 "The Merchant Coast" achievement 750 criteria 930
+  explore 62.6,37.4 "Ratchet" achievement 750 criteria 929
+  explore 55.6,42.7 "The Stagnant Oasis" achievement 750 criteria 928
+  explore 57.4,52.14 "Raptor Grounds" achievement 750 criteria 932
 
 step The Barrens (3/4)
   only Alliance
   zone The Barrens
-  explore 46.7,38.9 "Lushwater Oasis" achievement 750 criteria 16
-  explore 51.6,28.4 "The Crossroads" achievement 750 criteria 15 -- Horde guards: touch the edge of The Crossroads and move on
-  explore 56.9,28.4 "Thorn Hill" achievement 750 criteria 24
-  explore 61.1,21.3 "Far Watch Post" achievement 750 criteria 5
-  explore 55.6,19.1 "Grol'dom Farm" achievement 750 criteria 1
-  explore 48.4,18.3 "Dreadmist Peak" achievement 750 criteria 14
-  explore 45.4,23.6 "The Forgotten Pools" achievement 750 criteria 8
+  explore 46.7,38.9 "Lushwater Oasis" achievement 750 criteria 933
+  explore 51.6,28.4 "The Crossroads" achievement 750 criteria 927 -- Horde guards: touch the edge of The Crossroads and move on
+  explore 56.9,28.4 "Thorn Hill" achievement 750 criteria 926
+  explore 61.1,21.3 "Far Watch Post" achievement 750 criteria 925
+  explore 55.6,19.1 "Grol'dom Farm" achievement 750 criteria 924
+  explore 48.4,18.3 "Dreadmist Peak" achievement 750 criteria 920
+  explore 45.4,23.6 "The Forgotten Pools" achievement 750 criteria 922
 
 step The Barrens (4/4)
   only Alliance
   zone The Barrens
-  explore 39.7,14.6 "The Dry Hills" achievement 750 criteria 7
-  explore 47.9,6.7 "The Mor'shan Rampart" achievement 750 criteria 13
-  explore 55.4,7.5 "The Sludge Fen" achievement 750 criteria 12
-  explore 61.9,6.7 "Boulder Lode Mine" achievement 750 criteria 2
+  explore 39.7,14.6 "The Dry Hills" achievement 750 criteria 921
+  explore 47.9,6.7 "The Mor'shan Rampart" achievement 750 criteria 919
+  explore 55.4,7.5 "The Sludge Fen" achievement 750 criteria 918
+  explore 61.9,6.7 "Boulder Lode Mine" achievement 750 criteria 917
 
 step Durotar (1/2)
   only Alliance
   zone Durotar
   tip 11 areas to discover here, levels 5-10.
   note "Cross the Southfury River east from the northern Barrens into Durotar: Horde country, with guards at Razor Hill, Sen'jin Village and Orgrimmar."
-  explore 46.9,5.2 "Orgrimmar" achievement 728 criteria 10 -- Horde guards: touch the edge of Orgrimmar and move on
-  explore 53.6,12 "Skull Rock" achievement 728 criteria 1
-  explore 52.4,24.7 "Drygulch Ravine / Razorwind Canyon" achievement 728 criteria 9 -- any one of these names counts
-  explore 40.7,24.3 "Thunder Ridge" achievement 728 criteria 3
-  explore 41.2,43.4 "Razormane Grounds" achievement 728 criteria 11
-  explore 54.6,42.7 "Razor Hill" achievement 728 criteria 8 -- Horde guards: touch the edge of Razor Hill and move on
+  explore 46.9,5.2 "Orgrimmar" achievement 728 criteria 832 -- Horde guards: touch the edge of Orgrimmar and move on
+  explore 53.6,12 "Skull Rock" achievement 728 criteria 831
+  explore 52.4,24.7 "Drygulch Ravine / Razorwind Canyon" achievement 728 criteria 830 -- any one of these names counts
+  explore 40.7,24.3 "Thunder Ridge" achievement 728 criteria 829
+  explore 41.2,43.4 "Razormane Grounds" achievement 728 criteria 828
+  explore 54.6,42.7 "Razor Hill" achievement 728 criteria 827 -- Horde guards: touch the edge of Razor Hill and move on
 
 step Durotar (2/2)
   only Alliance
   zone Durotar
-  explore 57.6,56.1 "Tiragarde Keep" achievement 728 criteria 4
-  explore 44.4,67 "Valley of Trials" achievement 728 criteria 2 -- Horde guards: touch the edge of Valley of Trials and move on
-  explore 48.9,79.3 "Kolkar Crag" achievement 728 criteria 7
-  explore 56.1,73 "Sen'jin Village" achievement 728 criteria 6 -- Horde guards: touch the edge of Sen'jin Village and move on
-  explore 65.4,84.6 "Echo Isles" achievement 728 criteria 5
+  explore 57.6,56.1 "Tiragarde Keep" achievement 728 criteria 826
+  explore 44.4,67 "Valley of Trials" achievement 728 criteria 822 -- Horde guards: touch the edge of Valley of Trials and move on
+  explore 48.9,79.3 "Kolkar Crag" achievement 728 criteria 824
+  explore 56.1,73 "Sen'jin Village" achievement 728 criteria 823 -- Horde guards: touch the edge of Sen'jin Village and move on
+  explore 65.4,84.6 "Echo Isles" achievement 728 criteria 825
 
 step Mulgore (1/2)
   only Alliance
   zone Mulgore
   tip 14 areas to discover here, levels 5-10.
   note "Go back west across the Barrens; the road west from Camp Taurajo climbs through the only pass into Mulgore, tauren country with guards at Bloodhoof Village and Thunder Bluff."
-  explore 57,55.4 "The Venture Co. Mine" live achievement 736 criteria 13
-  explore 52,52.6 "Ravaged Caravan" live achievement 736 criteria 9
-  explore 44.4,50 "Thunderhorn Water Well" live achievement 736 criteria 3
-  explore 49.5,39.8 "The Golden Plains" live achievement 736 criteria 4
-  explore 57.8,31.6 "Red Rocks" live achievement 736 criteria 14
-  explore 50.6,20.5 "Windfury Ridge" live achievement 736 criteria 12
-  explore 42.6,24.3 "Wildmane Water Well" live achievement 736 criteria 5
+  explore 57,55.4 "The Venture Co. Mine" live achievement 736 criteria 907
+  explore 52,52.6 "Ravaged Caravan" live achievement 736 criteria 908
+  explore 44.4,50 "Thunderhorn Water Well" live achievement 736 criteria 909
+  explore 49.5,39.8 "The Golden Plains" live achievement 736 criteria 916
+  explore 57.8,31.6 "Red Rocks" live achievement 736 criteria 912
+  explore 50.6,20.5 "Windfury Ridge" live achievement 736 criteria 913
+  explore 42.6,24.3 "Wildmane Water Well" live achievement 736 criteria 915
 
 step Mulgore (2/2)
   only Alliance
   zone Mulgore
-  explore 39.4,36.2 "Thunder Bluff" live achievement 736 criteria 11 -- Horde guards: touch the edge of Thunder Bluff and move on
-  explore 36.3,52.2 "Bael'dun Digsite" live achievement 736 criteria 7
-  explore 37,64.6 "Palemane Rock" live achievement 736 criteria 1
-  explore 46.7,82.9 "Red Cloud Mesa" live achievement 736 criteria 8
-  explore 47,62.4 "Bloodhoof Village" live achievement 736 criteria 10 -- Horde guards: touch the edge of Bloodhoof Village and move on
-  explore 51.9,68.9 "Winterhoof Water Well" live achievement 736 criteria 2
-  explore 60.4,68.1 "The Rolling Plains" live achievement 736 criteria 6
+  explore 39.4,36.2 "Thunder Bluff" live achievement 736 criteria 911 -- Horde guards: touch the edge of Thunder Bluff and move on
+  explore 36.3,52.2 "Bael'dun Digsite" live achievement 736 criteria 910
+  explore 37,64.6 "Palemane Rock" live achievement 736 criteria 904
+  explore 46.7,82.9 "Red Cloud Mesa" live achievement 736 criteria 903
+  explore 47,62.4 "Bloodhoof Village" live achievement 736 criteria 914 -- Horde guards: touch the edge of Bloodhoof Village and move on
+  explore 51.9,68.9 "Winterhoof Water Well" live achievement 736 criteria 905
+  explore 60.4,68.1 "The Rolling Plains" live achievement 736 criteria 906
 
 step Thousand Needles (1/2)
   only Alliance
   zone Thousand Needles
   tip 9 areas to discover here, levels 24-35.
   note "Leave Mulgore by the same pass and ride south through the Barrens to the Great Lift down into Thousand Needles. Freewind Post is a Horde town."
-  explore 32.2,22.5 "The Great Lift" achievement 846 criteria 5
-  explore 16.2,17.6 "Camp E'thok / Whitereach Post" achievement 846 criteria 8 -- any one of these names counts
-  explore 14.06,32.59 "Highperch" achievement 846 criteria 4
-  explore 30.7,47.5 "The Screeching Canyon" achievement 846 criteria 2
-  explore 34.9,36.3 "Darkcloud Pinnacle" achievement 846 criteria 1
+  explore 32.2,22.5 "The Great Lift" achievement 846 criteria 1341
+  explore 16.2,17.6 "Camp E'thok / Whitereach Post" achievement 846 criteria 1348 -- any one of these names counts
+  explore 14.06,32.59 "Highperch" achievement 846 criteria 1349
+  explore 30.7,47.5 "The Screeching Canyon" achievement 846 criteria 1343
+  explore 34.9,36.3 "Darkcloud Pinnacle" achievement 846 criteria 1342
 
 step Thousand Needles (2/2)
   only Alliance
   zone Thousand Needles
-  explore 47.9,41.2 "Splithoof Crag" achievement 846 criteria 3
-  explore 46.2,52.8 "Freewind Post" achievement 846 criteria 9 -- Horde guards: touch the edge of Freewind Post and move on
-  explore 62.4,55 "Windbreak Canyon" achievement 846 criteria 6
-  explore 78.3,73 "The Shimmering Flats" achievement 846 criteria 7 -- level 35 area, well above this guide's range
+  explore 47.9,41.2 "Splithoof Crag" achievement 846 criteria 1345
+  explore 46.2,52.8 "Freewind Post" achievement 846 criteria 1344 -- Horde guards: touch the edge of Freewind Post and move on
+  explore 62.4,55 "Windbreak Canyon" achievement 846 criteria 1346
+  explore 78.3,73 "The Shimmering Flats" achievement 846 criteria 1347 -- level 35 area, well above this guide's range
 
 # ---------------------------------------------------------------- Horde
 
@@ -238,21 +238,21 @@ step Durotar (1/2)
   tip Discovering an area gives experience scaled to its level, so this runs alongside leveling. Horde starts in Durotar; tauren can begin at the Mulgore step, undead arrive by zeppelin at Orgrimmar. 11 areas to discover here, levels 5-10.
   note "Exploring the entire world map on one character is a Forever Legacy Challenge (1 account-wide Legacy Point)."
   note "The Valley of Trials opens onto Durotar; Razor Hill is north along the road."
-  explore 44.4,67 "Valley of Trials" achievement 728 criteria 2
-  explore 48.9,79.3 "Kolkar Crag" achievement 728 criteria 7
-  explore 65.4,84.6 "Echo Isles" achievement 728 criteria 5
-  explore 56.1,73 "Sen'jin Village" achievement 728 criteria 6
-  explore 57.6,56.1 "Tiragarde Keep" achievement 728 criteria 4
-  explore 54.6,42.7 "Razor Hill" achievement 728 criteria 8
+  explore 44.4,67 "Valley of Trials" achievement 728 criteria 822
+  explore 48.9,79.3 "Kolkar Crag" achievement 728 criteria 824
+  explore 65.4,84.6 "Echo Isles" achievement 728 criteria 825
+  explore 56.1,73 "Sen'jin Village" achievement 728 criteria 823
+  explore 57.6,56.1 "Tiragarde Keep" achievement 728 criteria 826
+  explore 54.6,42.7 "Razor Hill" achievement 728 criteria 827
 
 step Durotar (2/2)
   only Horde
   zone Durotar
-  explore 52.4,24.7 "Drygulch Ravine / Razorwind Canyon" achievement 728 criteria 9 -- any one of these names counts
-  explore 53.6,12 "Skull Rock" achievement 728 criteria 1
-  explore 46.9,5.2 "Orgrimmar" achievement 728 criteria 10
-  explore 40.7,24.3 "Thunder Ridge" achievement 728 criteria 3
-  explore 41.2,43.4 "Razormane Grounds" achievement 728 criteria 11
+  explore 52.4,24.7 "Drygulch Ravine / Razorwind Canyon" achievement 728 criteria 830 -- any one of these names counts
+  explore 53.6,12 "Skull Rock" achievement 728 criteria 831
+  explore 46.9,5.2 "Orgrimmar" achievement 728 criteria 832
+  explore 40.7,24.3 "Thunder Ridge" achievement 728 criteria 829
+  explore 41.2,43.4 "Razormane Grounds" achievement 728 criteria 828
 
 step The Barrens (1/4)
   only Horde
@@ -260,67 +260,67 @@ step The Barrens (1/4)
   tip 25 areas to discover here, levels 10-33.
   note "Cross the Southfury River bridges west out of Durotar into the Barrens. Northwatch Hold in the east is an Alliance fort."
   note "Flight paths here: Ratchet (Bragok), Crossroads (Devrak), Camp Taurajo (Omusa Thunderhorn)."
-  explore 61.9,6.7 "Boulder Lode Mine" achievement 750 criteria 2
-  explore 55.4,7.5 "The Sludge Fen" achievement 750 criteria 12
-  explore 47.9,6.7 "The Mor'shan Rampart" achievement 750 criteria 13
-  explore 39.7,14.6 "The Dry Hills" achievement 750 criteria 7
-  explore 37.4,28.4 "Honor's Stand" achievement 750 criteria 18
-  explore 45.4,23.6 "The Forgotten Pools" achievement 750 criteria 8
-  explore 48.4,18.3 "Dreadmist Peak" achievement 750 criteria 14
+  explore 61.9,6.7 "Boulder Lode Mine" achievement 750 criteria 917
+  explore 55.4,7.5 "The Sludge Fen" achievement 750 criteria 918
+  explore 47.9,6.7 "The Mor'shan Rampart" achievement 750 criteria 919
+  explore 39.7,14.6 "The Dry Hills" achievement 750 criteria 921
+  explore 37.4,28.4 "Honor's Stand" achievement 750 criteria 923
+  explore 45.4,23.6 "The Forgotten Pools" achievement 750 criteria 922
+  explore 48.4,18.3 "Dreadmist Peak" achievement 750 criteria 920
 
 step The Barrens (2/4)
   only Horde
   zone The Barrens
-  explore 51.6,28.4 "The Crossroads" achievement 750 criteria 15
-  explore 56.9,28.4 "Thorn Hill" achievement 750 criteria 24
-  explore 55.6,19.1 "Grol'dom Farm" achievement 750 criteria 1
-  explore 61.1,21.3 "Far Watch Post" achievement 750 criteria 5
-  explore 62.6,37.4 "Ratchet" achievement 750 criteria 10
-  explore 63.6,45.3 "The Merchant Coast" achievement 750 criteria 20
-  explore 61.1,55.4 "Northwatch Hold" achievement 750 criteria 9
+  explore 51.6,28.4 "The Crossroads" achievement 750 criteria 927
+  explore 56.9,28.4 "Thorn Hill" achievement 750 criteria 926
+  explore 55.6,19.1 "Grol'dom Farm" achievement 750 criteria 924
+  explore 61.1,21.3 "Far Watch Post" achievement 750 criteria 925
+  explore 62.6,37.4 "Ratchet" achievement 750 criteria 929
+  explore 63.6,45.3 "The Merchant Coast" achievement 750 criteria 930
+  explore 61.1,55.4 "Northwatch Hold" achievement 750 criteria 931
 
 step The Barrens (3/4)
   only Horde
   zone The Barrens
-  explore 55.6,42.7 "The Stagnant Oasis" achievement 750 criteria 19
-  explore 46.7,38.9 "Lushwater Oasis" achievement 750 criteria 16
-  explore 43.2,48.3 "Agama'gor" achievement 750 criteria 17
-  explore 57.4,52.14 "Raptor Grounds" achievement 750 criteria 25
-  explore 50.6,58.4 "Bramblescar" achievement 750 criteria 6
-  explore 47.7,83.8 "Bael Modan" achievement 750 criteria 21
-  explore 48.9,91.7 "Razorfen Downs" achievement 750 criteria 23
+  explore 55.6,42.7 "The Stagnant Oasis" achievement 750 criteria 928
+  explore 46.7,38.9 "Lushwater Oasis" achievement 750 criteria 933
+  explore 43.2,48.3 "Agama'gor" achievement 750 criteria 934
+  explore 57.4,52.14 "Raptor Grounds" achievement 750 criteria 932
+  explore 50.6,58.4 "Bramblescar" achievement 750 criteria 935
+  explore 47.7,83.8 "Bael Modan" achievement 750 criteria 939
+  explore 48.9,91.7 "Razorfen Downs" achievement 750 criteria 941
 
 step The Barrens (4/4)
   only Horde
   zone The Barrens
-  explore 40.9,88.3 "Razorfen Kraul" achievement 750 criteria 22
-  explore 41.7,79 "Blackthorn Ridge" achievement 750 criteria 11
-  explore 46.2,70.7 "Field of Giants" achievement 750 criteria 3
-  explore 45.7,61 "Camp Taurajo" achievement 750 criteria 4
+  explore 40.9,88.3 "Razorfen Kraul" achievement 750 criteria 940
+  explore 41.7,79 "Blackthorn Ridge" achievement 750 criteria 938
+  explore 46.2,70.7 "Field of Giants" achievement 750 criteria 937
+  explore 45.7,61 "Camp Taurajo" achievement 750 criteria 936
 
 step Mulgore (1/2)
   only Horde
   zone Mulgore
   tip 14 areas to discover here, levels 5-10.
   note "The road west from Camp Taurajo climbs through the only pass into Mulgore."
-  explore 57,55.4 "The Venture Co. Mine" live achievement 736 criteria 13
-  explore 52,52.6 "Ravaged Caravan" live achievement 736 criteria 9
-  explore 44.4,50 "Thunderhorn Water Well" live achievement 736 criteria 3
-  explore 49.5,39.8 "The Golden Plains" live achievement 736 criteria 4
-  explore 57.8,31.6 "Red Rocks" live achievement 736 criteria 14
-  explore 50.6,20.5 "Windfury Ridge" live achievement 736 criteria 12
-  explore 42.6,24.3 "Wildmane Water Well" live achievement 736 criteria 5
+  explore 57,55.4 "The Venture Co. Mine" live achievement 736 criteria 907
+  explore 52,52.6 "Ravaged Caravan" live achievement 736 criteria 908
+  explore 44.4,50 "Thunderhorn Water Well" live achievement 736 criteria 909
+  explore 49.5,39.8 "The Golden Plains" live achievement 736 criteria 916
+  explore 57.8,31.6 "Red Rocks" live achievement 736 criteria 912
+  explore 50.6,20.5 "Windfury Ridge" live achievement 736 criteria 913
+  explore 42.6,24.3 "Wildmane Water Well" live achievement 736 criteria 915
 
 step Mulgore (2/2)
   only Horde
   zone Mulgore
-  explore 39.4,36.2 "Thunder Bluff" live achievement 736 criteria 11
-  explore 36.3,52.2 "Bael'dun Digsite" live achievement 736 criteria 7
-  explore 37,64.6 "Palemane Rock" live achievement 736 criteria 1
-  explore 46.7,82.9 "Red Cloud Mesa" live achievement 736 criteria 8
-  explore 47,62.4 "Bloodhoof Village" live achievement 736 criteria 10
-  explore 51.9,68.9 "Winterhoof Water Well" live achievement 736 criteria 2
-  explore 60.4,68.1 "The Rolling Plains" live achievement 736 criteria 6
+  explore 39.4,36.2 "Thunder Bluff" live achievement 736 criteria 911
+  explore 36.3,52.2 "Bael'dun Digsite" live achievement 736 criteria 910
+  explore 37,64.6 "Palemane Rock" live achievement 736 criteria 904
+  explore 46.7,82.9 "Red Cloud Mesa" live achievement 736 criteria 903
+  explore 47,62.4 "Bloodhoof Village" live achievement 736 criteria 914
+  explore 51.9,68.9 "Winterhoof Water Well" live achievement 736 criteria 905
+  explore 60.4,68.1 "The Rolling Plains" live achievement 736 criteria 906
 
 step Stonetalon Mountains (1/2)
   only Horde
@@ -328,21 +328,21 @@ step Stonetalon Mountains (1/2)
   tip 11 areas to discover here, levels 15-25.
   note "Leave Mulgore by the same pass, ride north through the Barrens and west at Honor's Stand into the Stonetalon Mountains. Sun Rock Retreat is the Horde town; Stonetalon Peak in the north is Alliance."
   note "Flight path here: Sun Rock Retreat (Tharm)."
-  explore 72.9,94.7 "Malaka'jin" achievement 847 criteria 10
-  explore 77.3,92.4 "Camp Aparaje" achievement 847 criteria 5
-  explore 75.6,86.8 "Grimtotem Post" achievement 847 criteria 1
-  explore 64.9,92.8 "Boulderslide Ravine" achievement 847 criteria 2
-  explore 54.4,74.9 "Sishir Canyon" achievement 847 criteria 6
-  explore 60.4,68.5 "Webwinder Path" achievement 847 criteria 9
+  explore 72.9,94.7 "Malaka'jin" achievement 847 criteria 1352
+  explore 77.3,92.4 "Camp Aparaje" achievement 847 criteria 1350
+  explore 75.6,86.8 "Grimtotem Post" achievement 847 criteria 1351
+  explore 64.9,92.8 "Boulderslide Ravine" achievement 847 criteria 1354
+  explore 54.4,74.9 "Sishir Canyon" achievement 847 criteria 1355
+  explore 60.4,68.5 "Webwinder Path" achievement 847 criteria 1353
 
 step Stonetalon Mountains (2/2)
   only Horde
   zone Stonetalon Mountains
-  explore 69.9,50.5 "Windshear Crag / The Talondeep Path" achievement 847 criteria 7 -- any one of these names counts
-  explore 49.2,40.8 "Mirkfallon Lake" achievement 847 criteria 3
-  explore 46.4,58.4 "Sun Rock Retreat" achievement 847 criteria 8
-  explore 31.9,67 "The Charred Vale" achievement 847 criteria 4
-  explore 37.2,13.5 "Stonetalon Peak" achievement 847 criteria 11 -- Alliance guards: touch the edge of Stonetalon Peak and move on
+  explore 69.9,50.5 "Windshear Crag / The Talondeep Path" achievement 847 criteria 1356 -- any one of these names counts
+  explore 49.2,40.8 "Mirkfallon Lake" achievement 847 criteria 1359
+  explore 46.4,58.4 "Sun Rock Retreat" achievement 847 criteria 1357
+  explore 31.9,67 "The Charred Vale" achievement 847 criteria 1358
+  explore 37.2,13.5 "Stonetalon Peak" achievement 847 criteria 1360 -- Alliance guards: touch the edge of Stonetalon Peak and move on
 
 step Ashenvale (1/3)
   only Horde
@@ -350,72 +350,72 @@ step Ashenvale (1/3)
   tip 18 areas to discover here, levels 19-29.
   note "The Talondeep Path tunnel in eastern Stonetalon leads north into Ashenvale. Splintertree Post and Zoram'gar Outpost are Horde; Astranaar is Alliance."
   note "Flight paths here: Zoram'gar Outpost (Andruk), Splintertree Post (Vhulgra)."
-  explore 13,22.1 "The Zoram Strand" achievement 845 criteria 18
-  explore 20.5,40.4 "Lake Falathim" achievement 845 criteria 13
-  explore 22.2,52.8 "The Shrine of Aessina" achievement 845 criteria 3
-  explore 26.7,63.6 "Fire Scar Shrine" achievement 845 criteria 9
-  explore 33.4,67.4 "The Ruins of Stardust" achievement 845 criteria 4
-  explore 49.4,73.4 "Mystral Lake / Silverwind Refuge / Greenpaw Village" achievement 845 criteria 5 -- any one of these names counts
+  explore 13,22.1 "The Zoram Strand" achievement 845 criteria 1323
+  explore 20.5,40.4 "Lake Falathim" achievement 845 criteria 1324
+  explore 22.2,52.8 "The Shrine of Aessina" achievement 845 criteria 1327
+  explore 26.7,63.6 "Fire Scar Shrine" achievement 845 criteria 1328
+  explore 33.4,67.4 "The Ruins of Stardust" achievement 845 criteria 1331
+  explore 49.4,73.4 "Mystral Lake / Silverwind Refuge / Greenpaw Village" achievement 845 criteria 1332 -- any one of these names counts
 
 step Ashenvale (2/3)
   only Horde
   zone Ashenvale
-  explore 69.1,82 "Fallen Sky Lake / The Dor'Danil Barrow Den" achievement 845 criteria 14 -- any one of these names counts
-  explore 83.1,77.5 "Felfire Hill" achievement 845 criteria 17
-  explore 91.1,59.1 "Warsong Lumber Camp" achievement 845 criteria 8
-  explore 93.8,36.3 "Bough Shadow" achievement 845 criteria 7
-  explore 81.8,48.3 "Satyrnaar" achievement 845 criteria 6
-  explore 71.62,49.81 "Night Run / Splintertree Post" achievement 845 criteria 11 -- any one of these names counts
+  explore 69.1,82 "Fallen Sky Lake / The Dor'Danil Barrow Den" achievement 845 criteria 1335 -- any one of these names counts
+  explore 83.1,77.5 "Felfire Hill" achievement 845 criteria 1340
+  explore 91.1,59.1 "Warsong Lumber Camp" achievement 845 criteria 1339
+  explore 93.8,36.3 "Bough Shadow" achievement 845 criteria 1338
+  explore 81.8,48.3 "Satyrnaar" achievement 845 criteria 1337
+  explore 71.62,49.81 "Night Run / Splintertree Post" achievement 845 criteria 1336 -- any one of these names counts
 
 step Ashenvale (3/3)
   only Horde
   zone Ashenvale
-  explore 60.9,51.6 "Raynewood Retreat" achievement 845 criteria 16
-  explore 52.75,37.59 "The Howling Vale" achievement 845 criteria 12
-  explore 46.4,46.8 "Iris Lake" achievement 845 criteria 10
-  explore 37.2,51.6 "Astranaar" achievement 845 criteria 2 -- Alliance guards: touch the edge of Astranaar and move on
-  explore 36.9,36.7 "Thistlefur Village" achievement 845 criteria 1
-  explore 29.2,25.8 "Maestra's Post" achievement 845 criteria 15
+  explore 60.9,51.6 "Raynewood Retreat" achievement 845 criteria 1334
+  explore 52.75,37.59 "The Howling Vale" achievement 845 criteria 1333
+  explore 46.4,46.8 "Iris Lake" achievement 845 criteria 1330
+  explore 37.2,51.6 "Astranaar" achievement 845 criteria 1329 -- Alliance guards: touch the edge of Astranaar and move on
+  explore 36.9,36.7 "Thistlefur Village" achievement 845 criteria 1326
+  explore 29.2,25.8 "Maestra's Post" achievement 845 criteria 1325
 
 step Darkshore (1/2)
   only Horde
   zone Darkshore
   tip 9 areas to discover here, levels 11-19.
   note "Follow Ashenvale's road north-west to the coast and into Darkshore, Alliance country with guards at Auberdine."
-  explore 41.4,88.7 "The Master's Glaive" achievement 844 criteria 7
-  explore 34.9,85.3 "Remtravel's Excavation" achievement 844 criteria 3
-  explore 42.9,77.1 "Grove of the Ancients" achievement 844 criteria 9
-  explore 42.7,57.6 "Ameth'Aran" achievement 844 criteria 6
-  explore 39.2,43.8 "Auberdine" achievement 844 criteria 4 -- Alliance guards: touch the edge of Auberdine and move on
+  explore 41.4,88.7 "The Master's Glaive" achievement 844 criteria 1322
+  explore 34.9,85.3 "Remtravel's Excavation" achievement 844 criteria 1321
+  explore 42.9,77.1 "Grove of the Ancients" achievement 844 criteria 1320
+  explore 42.7,57.6 "Ameth'Aran" achievement 844 criteria 1319
+  explore 39.2,43.8 "Auberdine" achievement 844 criteria 1314 -- Alliance guards: touch the edge of Auberdine and move on
 
 step Darkshore (2/2)
   only Horde
   zone Darkshore
-  explore 44.9,36.3 "Bashal'Aran" achievement 844 criteria 1
-  explore 53.6,33.3 "Cliffspring River / Cliffspring Falls" achievement 844 criteria 8 -- any one of these names counts
-  explore 56.4,26.2 "Tower of Althalaxx" achievement 844 criteria 5
-  explore 58.6,16.5 "Ruins of Mathystra" achievement 844 criteria 2
+  explore 44.9,36.3 "Bashal'Aran" achievement 844 criteria 1318
+  explore 53.6,33.3 "Cliffspring River / Cliffspring Falls" achievement 844 criteria 1317 -- any one of these names counts
+  explore 56.4,26.2 "Tower of Althalaxx" achievement 844 criteria 1316
+  explore 58.6,16.5 "Ruins of Mathystra" achievement 844 criteria 1315
 
 step Teldrassil (1/2)
   only Horde
   zone Teldrassil
   tip 11 areas to discover here, levels 5-11.
   note "Take the boat from Auberdine to Rut'theran Village. Teldrassil is night elf country: Dolanaar and Shadowglen have guards, and Darnassus is reached only through the portal in Rut'theran Village."
-  explore 55.6,90.9 "Rut'theran Village" achievement 842 criteria 1 -- Alliance guards: touch the edge of Rut'theran Village and move on
-  explore 57.6,71.1 "Lake Al'Ameth" achievement 842 criteria 3
-  explore 55.1,56.9 "Dolanaar" achievement 842 criteria 6 -- Alliance guards: touch the edge of Dolanaar and move on
-  explore 46.4,57.3 "Ban'ethil Hollow" achievement 842 criteria 5
-  explore 43.9,74.9 "Gnarlpine Hold" achievement 842 criteria 11
-  explore 40.4,63.6 "Pools of Arlithrien" achievement 842 criteria 2
+  explore 55.6,90.9 "Rut'theran Village" achievement 842 criteria 1309 -- Alliance guards: touch the edge of Rut'theran Village and move on
+  explore 57.6,71.1 "Lake Al'Ameth" achievement 842 criteria 1303
+  explore 55.1,56.9 "Dolanaar" achievement 842 criteria 1301 -- Alliance guards: touch the edge of Dolanaar and move on
+  explore 46.4,57.3 "Ban'ethil Hollow" achievement 842 criteria 1300
+  explore 43.9,74.9 "Gnarlpine Hold" achievement 842 criteria 1302
+  explore 40.4,63.6 "Pools of Arlithrien" achievement 842 criteria 1304
 
 step Teldrassil (2/2)
   only Horde
   zone Teldrassil
-  explore 27.4,57.6 "Darnassus / Warrior's Terrace / Tradesmen's Terrace" achievement 842 criteria 10 -- Alliance guards: touch the edge of Darnassus and move on; any one of these names counts
-  explore 37.9,36.3 "The Oracle Glade" achievement 842 criteria 8
-  explore 46.9,35.6 "Wellspring Lake / Wellspring River" achievement 842 criteria 9 -- any one of these names counts
-  explore 59.6,40 "Shadowglen" achievement 842 criteria 4 -- Alliance guards: touch the edge of Shadowglen and move on
-  explore 65.6,57.6 "Starbreeze Village" achievement 842 criteria 7
+  explore 27.4,57.6 "Darnassus / Warrior's Terrace / Tradesmen's Terrace" achievement 842 criteria 1308 -- Alliance guards: touch the edge of Darnassus and move on; any one of these names counts
+  explore 37.9,36.3 "The Oracle Glade" achievement 842 criteria 1306
+  explore 46.9,35.6 "Wellspring Lake / Wellspring River" achievement 842 criteria 1307 -- any one of these names counts
+  explore 59.6,40 "Shadowglen" achievement 842 criteria 1299 -- Alliance guards: touch the edge of Shadowglen and move on
+  explore 65.6,57.6 "Starbreeze Village" achievement 842 criteria 1305
 
 step Thousand Needles (1/2)
   only Horde
@@ -423,16 +423,16 @@ step Thousand Needles (1/2)
   tip 9 areas to discover here, levels 24-35.
   note "Fly to Camp Taurajo and walk south through the Barrens to the Great Lift down into Thousand Needles."
   note "Flight path here: Freewind Post (Nyse)."
-  explore 32.2,22.5 "The Great Lift" achievement 846 criteria 5
-  explore 16.2,17.6 "Camp E'thok / Whitereach Post" achievement 846 criteria 8 -- any one of these names counts
-  explore 14.06,32.59 "Highperch" achievement 846 criteria 4
-  explore 30.7,47.5 "The Screeching Canyon" achievement 846 criteria 2
-  explore 34.9,36.3 "Darkcloud Pinnacle" achievement 846 criteria 1
+  explore 32.2,22.5 "The Great Lift" achievement 846 criteria 1341
+  explore 16.2,17.6 "Camp E'thok / Whitereach Post" achievement 846 criteria 1348 -- any one of these names counts
+  explore 14.06,32.59 "Highperch" achievement 846 criteria 1349
+  explore 30.7,47.5 "The Screeching Canyon" achievement 846 criteria 1343
+  explore 34.9,36.3 "Darkcloud Pinnacle" achievement 846 criteria 1342
 
 step Thousand Needles (2/2)
   only Horde
   zone Thousand Needles
-  explore 47.9,41.2 "Splithoof Crag" achievement 846 criteria 3
-  explore 46.2,52.8 "Freewind Post" achievement 846 criteria 9
-  explore 62.4,55 "Windbreak Canyon" achievement 846 criteria 6
-  explore 78.3,73 "The Shimmering Flats" achievement 846 criteria 7 -- level 35 area, well above this guide's range
+  explore 47.9,41.2 "Splithoof Crag" achievement 846 criteria 1345
+  explore 46.2,52.8 "Freewind Post" achievement 846 criteria 1344
+  explore 62.4,55 "Windbreak Canyon" achievement 846 criteria 1346
+  explore 78.3,73 "The Shimmering Flats" achievement 846 criteria 1347 -- level 35 area, well above this guide's range
