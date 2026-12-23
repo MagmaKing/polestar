@@ -2,9 +2,10 @@
 // The dungeon kind (docs/DESIGN.md, "The Guide Window" and "The Dungeon Tracker"): outside, the window's
 // regions (Core/KindDungeon.lua: the picture and name, one line only under the dungeon's floor, the way in
 // with a key still missing; no range chip, group row or "Quests for the run"); inside, the run
-// (Dungeons/Run.lua: bosses checked off as they die, "Loot <item> from <boss>" until it is in the bags,
-// three minutes pass or the next boss is pulled) and the tracker (UI/DungeonTracker.lua: it shows while
-// the guide window waits out the dungeon, docks into the window when that is shown, hides on leaving).
+// (Dungeons/Run.lua: the bosses that died, "Loot <item> from <boss>" until it is in the bags, three
+// minutes pass or the next boss is pulled) and the tracker (UI/DungeonTracker.lua: only the quests here and
+// what to loot, no boss list; it shows while the guide window waits out the dungeon, docks into the window
+// when that is shown, hides on leaving, and is not there when nothing here is for a quest).
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -107,13 +108,11 @@ w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, 
 enter()
 local R = Polestar.Dungeons.Run
 local function pick(m)
-	local b = {}
-	for _, x in ipairs(m.bosses) do b[#b + 1] = x.name .. ":" .. x.state end
 	local loot = {}
 	for _, e in ipairs(m.loot) do loot[#loot + 1] = e.itemName .. " from " .. e.boss .. " for " .. e.questTitle end
 	local o = {}
 	for _, q in ipairs(m.quests) do for _, x in ipairs(q.objectives) do o[#o + 1] = x.text .. " " .. x.cur .. "/" .. x.max .. " " .. tostring(x.boss) .. (x.pending and " pending" or "") end end
-	return { bosses = b, loot = loot, done = m.bossesDone, total = m.bossesTotal, obj = o }
+	return { loot = loot, obj = o, bossList = m.bosses ~= nil or m.bossesDone ~= nil or m.bossesTotal ~= nil }
 end
 emit(pick(R.Model()))
 stub.fire("ENCOUNTER_END", 586, "Lord Cobrahn", 1, 5, 1)
@@ -122,17 +121,14 @@ w.items[9738] = 1
 stub.fire("BAG_UPDATE_DELAYED")
 emit(pick(R.Model()))
 `);
-	assert.deepEqual(m0.bosses, ['Lady Anacondra:next', 'Lord Cobrahn:ahead', 'Skum:ahead', 'Mutanus the Devourer:ahead', 'Deviate Faerie Dragon:ahead']);
-	assert.equal(m0.total, 4, 'the rare after the encounters does not count');
+	assert.equal(m0.bossList, false, 'no boss list or boss count in the model: the tracker is only the quests here');
 	assert.deepEqual(m0.obj, ['Gem of Cobrahn 0/1 Lord Cobrahn', 'Gem of Anacondra 0/1 Lady Anacondra']);
 	assert.deepEqual(m1.loot, ['Gem of Cobrahn from Lord Cobrahn for Leaders of the Fang']);
-	assert.equal(m1.done, 1);
-	assert.ok(m1.bosses.includes('Lord Cobrahn:dead'));
 	assert.ok(m1.obj.includes('Gem of Cobrahn 0/1 Lord Cobrahn pending'));
 	assert.equal(Object.keys(m2.loot).length, 0, 'looted: the reminder goes');
 });
 
-test('inside: the reminder goes after three minutes, or when the next boss is pulled; a boss without an encounter id dies in the combat log', () => {
+test('inside: the reminder goes after three minutes, or when the next boss is pulled; a boss without an encounter id dies by UNIT_DIED', () => {
 	const [timed, pulled, skum] = run(`
 w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, { text = "Gem of Anacondra: 0/1", type = "item", required = 1 } }, "Leaders of the Fang")
 w.onQuest(7001, { { text = "Skum slain: 0/1", type = "monster", required = 1 } }, "Skum's Fin")
@@ -145,16 +141,30 @@ stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
 local before = #R.Model().loot
 stub.fire("ENCOUNTER_START", 593, "Mutanus the Devourer", 1, 5)
 emit({ before = before, after = #R.Model().loot })
-CombatLogGetCurrentEventInfo = function() return 0, "UNIT_DIED", false, nil, nil, 0, 0, "Creature-0-1-43-1-3674-000000AB" end
-stub.fire("COMBAT_LOG_EVENT_UNFILTERED")
-local states = {}
-for _, b in ipairs(R.Model().bosses) do states[b.name] = b.state end
-emit(states)
+stub.fire("UNIT_DIED", "Creature-0-1-43-1-3674-000000AB")
+local dead = Polestar.CharState().dungeonRun.dead
+emit({ skum = dead[3] or false, anacondra = dead[1] or false })
 `);
 	assert.equal(timed, 0);
 	assert.deepEqual(pulled, { before: 1, after: 0 });
-	assert.equal(skum.Skum, 'dead');
-	assert.equal(skum['Lady Anacondra'], 'dead');
+	assert.deepEqual(skum, { skum: true, anacondra: true });
+});
+
+// Forever closes the combat log to addons: registering COMBAT_LOG_EVENT_UNFILTERED drew the game's "Polestar has
+// been blocked from an action only available to the Blizzard UI" on entering Uldaman (0.4.4: a boss without an
+// encounter id listened for its death there), with or without a quest held.
+test('entering a dungeon with a boss without an encounter id registers no event the game forbids', () => {
+	const [held, none] = run(`
+w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, { text = "Gem of Anacondra: 0/1", type = "item", required = 1 } }, "Leaders of the Fang")
+enter()
+emit(table.concat(stub.forbidden, ", "))
+leave()
+w.abandon(914)
+enter()
+emit(table.concat(stub.forbidden, ", "))
+`);
+	assert.equal(held, '', 'with a quest held for the run');
+	assert.equal(none, '', 'with none');
 });
 
 test('inside: no quest held for the instance, no tracker; the kills are kept over a reload of the same run', () => {
@@ -166,9 +176,44 @@ w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, 
 stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
 stub.fire("PLAYER_ENTERING_WORLD", false, true)
 stub.advance(0.3)
-emit(R.Model().bossesDone)
+emit(Polestar.CharState().dungeonRun.dead[1] or false)
 `);
-	assert.deepEqual(out, [true, 1]);
+	assert.deepEqual(out, [true, true]);
+});
+
+// Nothing here for a quest (none held, no loot reminder): no tracker, floating or docked, whatever the settings
+// (the try builds' "Without quests too" showed the boss list alone). A boss that drops what starts a quest is quest
+// information: its reminder alone shows the tracker, with no quests part.
+test('inside with no quest held: no tracker, floating or docked; a "starts a quest" loot reminder alone shows it', () => {
+	const [none, docked, starts] = run(`
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/barrens", pack = "test", title = "The Barrens", minLevel = 17, maxLevel = 21,
+	steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } } })
+Polestar.Engine.SetGuide("test/barrens")
+Polestar.Set("trackers.dungeon.bossesAlone", true)
+Polestar.Set("ui.shown", false)
+enter()
+stub.advance(0.5)
+local GF = Polestar.UI.GuideFrame
+local function shown() local T = _G.PolestarDungeonTracker; return T ~= nil and T:IsShown() end
+emit({ model = Polestar.Dungeons.Run.Model() ~= nil, tracker = shown() })
+Polestar.Set("ui.shown", true)
+stub.advance(0.5)
+GF.Render()
+emit({ docked = GF.RegionShown("tracker") and true or false })
+Polestar.Set("ui.shown", false)
+stub.advance(0.3)
+-- Mutanus drops the Glowing Shard, which starts a quest not held or done.
+stub.fire("ENCOUNTER_END", 593, "Mutanus the Devourer", 1, 5, 1)
+stub.advance(0.5)
+local m = Polestar.Dungeons.Run.Model()
+local view
+for _, c in ipairs({ _G.PolestarDungeonTracker:GetChildren() }) do if rawget(c, "Label") then view = c end end
+emit({ loot = m and #m.loot or 0, quests = m and #m.quests or -1, tracker = shown(), questsPart = view ~= nil and view:IsShown() })
+`);
+	assert.deepEqual(none, { model: false, tracker: false });
+	assert.deepEqual(docked, { docked: false });
+	assert.deepEqual(starts, { loot: 1, quests: 0, tracker: true, questsPart: false });
 });
 
 test('the tracker shows inside while the guide window waits out the dungeon, docks into the window when it is shown, and hides on leaving', () => {
@@ -318,6 +363,75 @@ emit(ready())
 	assert.equal(atFloor.shown, false, 'level 17 is the floor itself: not under it');
 });
 
+// Super compact (Jandro's "plain over"): the goal alone on its pill; the place and the level warning one plain line
+// a pill gap (GF.PILL_GAP) over it, out of the card, "Wailing Caverns  ·  Level 15: come back at 17"; the goal's dim
+// detail in its tooltip. Grow upward keeps the line right over the goal.
+test('super compact: the place and level warning are one plain line right over the goal\'s pill, its detail in the tooltip', () => {
+	const [compact, pill, up, slim, phase] = run(OUTSIDE + `
+Polestar.Set("ui.shown", true)
+w.level = 15
+Polestar.Dungeons.PickUp("wailing-caverns")
+stub.advance(0.5)
+local GF = Polestar.UI.GuideFrame
+-- A detail line under the goal, as a pick-up step's "Needed for …" (UI.GoalSubline).
+local subline = Polestar.UI.GoalSubline
+Polestar.UI.GoalSubline = function(g, ...) return subline(g, ...) or "Needed for the run." end
+local function pillOn(f) local pp = rawget(f, "psPill"); return pp and pp.ground.top:IsShown() or false end
+local function first() for _, r in ipairs(GF.rows) do if r:IsShown() and r.psGoal then return r end end end
+local function tip(r)
+	GameTooltip:Hide(); GameTooltip.lines = {}
+	r:GetScript("OnEnter")(r)
+	local t = GameTooltip:IsShown() and plain(table.concat(GameTooltip.lines or {}, " / ")) or ""
+	r:GetScript("OnLeave")(r)
+	return t
+end
+Polestar.Set("ui.compact", true)
+GF.Render() GF.Layout()
+local r = first()
+emit({ sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or "" })
+local function look()
+	GF.Render() GF.Layout(); stub.advance(0.5); GF.Layout()
+	local brief, ready, card, body = GF.RegionFrame("brief"), GF.RegionFrame("ready"), GF.parts.card, GF.parts.body
+	local _, rel, _, _, by = brief:GetPoint(1)
+	local _, _, _, _, cy = card:GetPoint(1)
+	local row = first()
+	return { line = plain(brief.Line.Text:GetText()), ready = ready:IsShown(), out = rel == body,
+		over = by - brief:GetHeight() - GF.PILL_GAP == cy, card = pillOn(card), goal = pillOn(row),
+		sub = row.Sub:IsShown(), tip = tip(row) }
+end
+Polestar.Set("ui.minimal", true)
+Polestar.Set("ui.minimalPill", true)
+emit(look())
+Polestar.Set("ui.growUp", true)
+emit(look())
+-- The slim bar: the same, its goal's ground square.
+Polestar.Set("ui.growUp", false)
+Polestar.Set("ui.minimalPill", false)
+emit(look())
+Polestar.Set("ui.minimalPill", true)
+-- At the floor: what the step does in the warning's place; the way in on the last step; Compact keeps the name.
+w.level = 19
+Polestar.Set("ui.growUp", false)
+local phase = { pickup = look().line }
+E.Goto(#E.GetGuide().steps); stub.advance(0.5)
+phase.enter = look().line
+Polestar.Set("ui.minimal", false)
+GF.Render() GF.Layout()
+phase.compact = plain(GF.RegionFrame("brief").Line.Text:GetText())
+emit(phase)
+`);
+	assert.ok(compact.sub !== '', 'Compact: the goal has a detail line');
+	for (const [name, o] of [['pill', pill], ['grow upward', up], ['slim', slim]]) {
+		assert.equal(o.line, 'Wailing Caverns  ·  Level 15: come back at 17', `${name}: the place and the warning on one line`);
+		assert.deepEqual([o.ready, o.out, o.over], [false, true, true], `${name}: no line of the warning's own; the line out of the card, a pill gap over it`);
+		assert.deepEqual([o.card, o.goal], [false, true], `${name}: the goal on a pill of its own, the line on none`);
+		assert.equal(o.sub, false, `${name}: no detail line under the goal`);
+		assert.ok(o.tip.includes(compact.sub), `${name}: the detail in the goal's tooltip (${o.tip})`);
+	}
+	assert.deepEqual(phase, { pickup: 'Wailing Caverns  ·  Picking up quests', enter: 'Wailing Caverns  ·  Go to the dungeon', compact: 'Wailing Caverns' },
+		'at the floor: what the step does after the place; Compact the name alone');
+});
+
 // The Codex's floor is to a tenth of a level (Maraudon 48.1, Gnomeregan 31.4: players' recorded entries): a level 48
 // was told "Level 48: come back at 48". The line names the first whole level at or over the floor.
 test('outside: a floor inside a level (17.4) is "come back at 18" under it, and no line from 18', () => {
@@ -457,7 +571,7 @@ emit(E.KindModel("ready", { guide = { dungeon = "wailing-caverns" } }, "dungeon"
 	assert.deepEqual(ready, { level: 15, floor: 17 });
 });
 
-test('docked: the head names the dungeon unless the open guide is its own; an item boss row shows its glyph and names the item on hover', () => {
+test('docked: the head names the dungeon unless the open guide is its own; no boss list, no boss count', () => {
 	const [other, own] = run(`
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.RegisterGuide({ id = "test/barrens", pack = "test", title = "The Barrens", minLevel = 17, maxLevel = 21,
@@ -468,14 +582,21 @@ local GF = Polestar.UI.GuideFrame
 Polestar.UI.DungeonTracker.ShowSample(true)
 stub.advance(0.5)
 GF.Render()
+local function plain(s) return ((s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 local function look()
-	local v = GF.RegionFrame("tracker").psView
-	local rows = {}
-	for i = 1, v.Bosses.n do
-		local r = v.Bosses.Lines[i]
-		rows[i] = { text = r.Right:GetText() or "", glyph = r.RightIcon:IsShown(), hit = r.Hit:IsShown(), tip = r.Hit.psTip }
+	local f = GF.RegionFrame("tracker")
+	local v = f.psView
+	-- Every text the docked tracker shows.
+	local texts = {}
+	local function walk(x)
+		if not x:IsShown() then return end
+		for _, r in ipairs({ x:GetRegions() }) do
+			if r:IsShown() and r.GetText and r:GetText() and r:GetText() ~= "" then texts[#texts + 1] = plain(r:GetText()) end
+		end
+		for _, c in ipairs({ x:GetChildren() }) do walk(c) end
 	end
-	return { head = v.Head:IsShown(), name = v.Head.Name:GetText(), right = v.Bosses.Right:GetText(), rows = rows }
+	walk(f)
+	return { head = v.Head:IsShown(), name = v.Head.Name:GetText(), bosses = v.Bosses ~= nil, texts = table.concat(texts, " | ") }
 end
 emit(look())
 Polestar.Dungeons.PickUp("wailing-caverns")
@@ -485,12 +606,276 @@ emit(look())
 `);
 	assert.equal(other.head, true, 'a leveling guide open: the head says which dungeon the list is');
 	assert.equal(other.name, 'Wailing Caverns');
-	assert.match(other.right, /in kill order/);
 	assert.equal(own.head, false, "the dungeon's own guide names it in its tab");
-	assert.match(own.right, /^2 \/ 8/, 'and the count and time move to the bosses heading');
-	// Anacondra (dead, item): the glyph alone, the item on hover; Cobrahn (loot pending) and Mutanus (starts a quest) say it.
-	assert.deepEqual(other.rows[0], { text: '', glyph: true, hit: true, tip: 'Gem of Anacondra' });
-	assert.match(other.rows[1].text, /loot it/);
-	assert.equal(other.rows[1].hit, false);
-	assert.match(other.rows[7].text, /starts a quest/);
+	for (const v of [other, own]) {
+		assert.equal(v.bosses, false, 'no Bosses part');
+		assert.doesNotMatch(v.texts, /Bosses|bosses|kill order|Kresh|Skum|Verdan/, v.texts);
+		assert.match(v.texts, /Quests here/);
+	}
+});
+
+// A skin written for the try builds' tracker still answers trackerPlace for "bosses" (its boss list): it is never
+// asked for it, and the tracker draws its two parts with no error.
+test('a skin whose trackerPlace still handles "bosses" is never asked for it', () => {
+	const [out] = run(`
+local asked = {}
+local T = Polestar.Theme
+local ok = T.RegisterSkin("oldboss", { name = "Old boss", addon = "Test_OldBoss", api = 2, base = "polestar",
+	hooks = { trackerPlace = function(name, frame)
+		asked[#asked + 1] = name
+		if name == "bosses" then error("asked for the boss list") end
+	end } })
+Polestar.Set("ui.skin", "oldboss")
+stub.advance(0.3)
+Polestar.Set("ui.shown", false)
+Polestar.UI.DungeonTracker.ShowSample()
+stub.advance(0.5)
+local T2 = _G.PolestarDungeonTracker
+emit({ registered = ok and true or false, asked = table.concat(asked, ","), shown = T2 ~= nil and T2:IsShown(), failed = Polestar.Theme.SkinInfo("oldboss").failed or false })
+`);
+	assert.equal(out.registered, true);
+	assert.ok(out.asked.length > 0, 'the skin was asked for its parts');
+	assert.doesNotMatch(out.asked, /bosses/);
+	assert.match(out.asked, /loot/);
+	assert.match(out.asked, /quests/);
+	assert.equal(out.shown, true);
+	assert.equal(out.failed, false);
+});
+
+// A layout that puts the quests on a card of its own (Atlas) leaves the floating tracker a one-pixel anchor: its
+// frame goes bare, the player's own border too, so no skin's corners stand over the cards; without it, the frame.
+test('the tracker is a bare anchor while a layout carries its quests on a card', () => {
+	const [plain, onCard] = run(`
+Polestar.Theme.RegisterSkin("cards", { name = "Cards", addon = "Test_Cards", api = 2, base = "polestar",
+	hooks = { trackerPlace = function(name) return name == "quests" end } })
+Polestar.Set("trackers.dungeon.borderSize", 2)
+Polestar.Set("ui.shown", false)
+local T = Polestar.UI.DungeonTracker
+local F
+local function look()
+	local border = false
+	for _, e in ipairs(F.psBorder or {}) do border = border or e:IsShown() end
+	return { shown = F:IsShown(), height = math.floor(F:GetHeight() + 0.5), bg = F.psSkin.bg:IsShown(), border = border }
+end
+T.ShowSample()
+stub.advance(0.5)
+F = _G.PolestarDungeonTracker
+emit(look())
+T.HideSample()
+Polestar.Set("ui.skin", "cards")
+stub.advance(0.3)
+T.ShowSample()
+stub.advance(0.5)
+emit(look())
+`);
+	assert.equal(plain.shown, true);
+	assert.ok(plain.height > 1, 'its own parts: the frame holds them');
+	assert.equal(plain.bg, true, 'its own parts: the skin paints the frame');
+	assert.equal(plain.border, true, "its own parts: the player's border");
+	assert.equal(onCard.shown, true);
+	assert.equal(onCard.height, 1, 'quests on a card: the frame is only their anchor');
+	assert.equal(onCard.bg, false, 'quests on a card: no ground');
+	assert.equal(onCard.border, false, 'quests on a card: no border');
+});
+
+// Atlas's cards wear the tracker's ground as the player set it: the anchor's bareness never reaches them, on the
+// first paint or any repaint after it.
+test('Atlas: the dungeon cards keep their ground while the tracker under them is a bare anchor', () => {
+	const [first, later] = run(`
+Polestar.Set("ui.layout", "atlas")
+Polestar.Set("ui.shown", false)
+local T = Polestar.UI.DungeonTracker
+T.ShowSample()
+stub.advance(0.5)
+local F = _G.PolestarDungeonTracker
+local function look()
+	local cards, ground = 0, true
+	for _, c in ipairs({ _G.PolestarAtlasDungeonCards:GetChildren() }) do
+		if c:IsShown() and c.psSkin then
+			cards = cards + 1
+			ground = ground and c.psSkin.bg:IsShown() and not c.psBare
+		end
+	end
+	return { anchor = F.psBare == true, cards = cards, ground = ground }
+end
+emit(look())
+T.Refresh(); stub.advance(0.5)
+T.Refresh(); stub.advance(0.5)
+emit(look())
+`, { addons: ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/AtlasDungeon.lua', 'Layouts/Atlas/Atlas.lua'] }] });
+	for (const v of [first, later]) {
+		assert.equal(v.anchor, true, 'the tracker is their bare anchor');
+		assert.ok(v.cards > 0, 'the sample stands on cards');
+		assert.equal(v.ground, true, 'every card keeps its ground');
+	}
+});
+
+// Its Style (trackers.dungeon.style): Transparent leaves the floating tracker no ground and no border at its full
+// height, its text outlined without touching the Outline setting, through repaints; Solid a ground at full opacity
+// (whatever Background says) and a border; Theme as it was.
+test('the tracker style: transparent, solid, then theme again', () => {
+	const [theme, clear, clearLater, solid, back] = run(`
+Polestar.Set("ui.shown", false)
+Polestar.Set("trackers.dungeon.bgAlpha", 0.5)
+local T = Polestar.UI.DungeonTracker
+T.ShowSample()
+stub.advance(0.5)
+local F = _G.PolestarDungeonTracker
+local function look()
+	local border = false
+	for _, e in ipairs(F.psBorder or {}) do border = border or e:IsShown() end
+	return { height = math.floor(F:GetHeight() + 0.5), bg = F.psSkin.bg:IsShown(), alpha = F.psBgAlpha or false, border = border,
+		flags = select(3, F.psTracker.titles[1]:GetFont()) or "", outline = Polestar.Get("trackers.dungeon.outline") }
+end
+emit(look())
+Polestar.Set("trackers.dungeon.style", "transparent")
+stub.advance(0.3)
+emit(look())
+Polestar.Theme.Repaint(F)
+T.Refresh(); stub.advance(0.5)
+T.Refresh(); stub.advance(0.5)
+emit(look())
+Polestar.Set("trackers.dungeon.style", "solid")
+stub.advance(0.3)
+emit(look())
+Polestar.Set("trackers.dungeon.style", "theme")
+stub.advance(0.3)
+emit(look())
+`);
+	assert.equal(theme.bg, true, 'theme: the ground');
+	assert.ok(theme.alpha < 1, "theme: at the player's Background");
+	for (const v of [clear, clearLater]) {
+		assert.equal(v.bg, false, 'transparent: no ground');
+		assert.equal(v.border, false, 'transparent: no border');
+		assert.equal(v.height, theme.height, 'transparent: its full height, not an anchor');
+		assert.match(v.flags, /OUTLINE/, 'transparent: its text outlined');
+		assert.equal(v.outline, theme.outline, 'the Outline setting is never written');
+	}
+	assert.equal(solid.bg, true, 'solid: the ground');
+	assert.equal(solid.alpha, 1, 'solid: at full opacity, the Background slider aside');
+	assert.equal(solid.border, true, 'solid: a border');
+	assert.deepEqual(back, theme, 'theme again: as it was');
+});
+
+// Atlas: the Transparent style reaches the dungeon cards (no ground, no border, their headings outlined) through
+// repaints, and Theme gives them their ground back.
+test('Atlas: the dungeon cards follow the tracker style', () => {
+	const [clear, later, theme] = run(`
+Polestar.Set("ui.layout", "atlas")
+Polestar.Set("ui.shown", false)
+Polestar.Set("trackers.dungeon.style", "transparent")
+local T = Polestar.UI.DungeonTracker
+T.ShowSample()
+stub.advance(0.5)
+local F = _G.PolestarDungeonTracker
+local function look()
+	local cards, bare, ground, border, outlined = 0, true, false, false, true
+	for _, c in ipairs({ _G.PolestarAtlasDungeonCards:GetChildren() }) do
+		if c:IsShown() and c.psSkin then
+			cards = cards + 1
+			bare = bare and c.psBare == true
+			ground = ground or c.psSkin.bg:IsShown()
+			for _, e in ipairs(c.psBorder or {}) do border = border or e:IsShown() end
+			outlined = outlined and (select(3, c.Head:GetFont()) or ""):find("OUTLINE") ~= nil
+		end
+	end
+	return { anchor = F.psBare == true, height = math.floor(F:GetHeight() + 0.5), cards = cards, bare = bare, ground = ground,
+		border = border, outlined = outlined }
+end
+emit(look())
+T.Refresh(); stub.advance(0.5)
+T.Refresh(); stub.advance(0.5)
+emit(look())
+Polestar.Set("trackers.dungeon.style", "theme")
+stub.advance(0.5)
+emit(look())
+`, { addons: ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/AtlasDungeon.lua', 'Layouts/Atlas/Atlas.lua'] }] });
+	for (const v of [clear, later]) {
+		assert.ok(v.cards > 0, 'the sample stands on cards');
+		assert.equal(v.anchor, true, 'the tracker is still their anchor');
+		assert.equal(v.height, 1, 'one pixel high');
+		assert.equal(v.bare, true, 'transparent: every card bare');
+		assert.equal(v.ground, false, 'transparent: no card ground');
+		assert.equal(v.border, false, 'transparent: no card border');
+		assert.equal(v.outlined, true, 'transparent: the card headings outlined');
+	}
+	assert.ok(theme.cards > 0);
+	assert.equal(theme.bare, false, 'theme: the cards not bare');
+	assert.equal(theme.ground, true, 'theme: the cards keep their ground');
+	assert.equal(theme.outlined, false, 'theme: the headings as before');
+});
+
+// While Atlas carries the quests on its card, the tracker anchor draws nothing of its own (its head: the dungeon's
+// icon and name), whatever its style. With Only what's left on and nothing left, the quests part empties: its card
+// goes with it and the tracker's head comes back; a card left behind had the head drawn over its heading.
+test('Atlas: the tracker draws no title or icon over the quests card, and an emptied quests part takes its card away', () => {
+	for (const style of ['theme', 'transparent', 'solid']) {
+		const [full, compact, empty] = run(`
+Polestar.Set("ui.layout", "atlas")
+Polestar.Set("ui.shown", false)
+Polestar.Set("trackers.dungeon.style", "${style}")
+local T = Polestar.UI.DungeonTracker
+T.ShowSample()
+stub.advance(0.5)
+local F = _G.PolestarDungeonTracker
+local function look()
+	local head, text = nil, false
+	for _, c in ipairs({ F:GetChildren() }) do
+		if rawget(c, "Name") and rawget(c, "Icon") then head = c end
+		if rawget(c, "Label") then text = c.Label:IsShown() or c.Right:IsShown() end
+	end
+	local quests = false
+	for _, c in ipairs({ _G.PolestarAtlasDungeonCards:GetChildren() }) do
+		if c:IsShown() and c.Head and (c.Head:GetText() or ""):upper():find("QUESTS") then quests = true end
+	end
+	return { head = head:IsShown(), text = text, quests = quests }
+end
+emit(look())
+Polestar.Set("trackers.dungeon.compact", true)
+stub.advance(0.5)
+emit(look())
+for _, q in ipairs(T.SAMPLE.quests) do
+	q.done = true
+	for _, o in ipairs(q.objectives) do o.done, o.cur = true, o.max end
+end
+T.Refresh(); stub.advance(0.5)
+emit(look())
+`, { addons: ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/AtlasDungeon.lua', 'Layouts/Atlas/Atlas.lua'] }] });
+		for (const [v, what] of [[full, 'the run'], [compact, "only what's left"]]) {
+			assert.equal(v.quests, true, `${style}, ${what}: the quests stand on their card`);
+			assert.equal(v.head, false, `${style}, ${what}: no title or icon of the tracker over the card`);
+			assert.equal(v.text, false, `${style}, ${what}: no heading or count of the tracker's own over the card`);
+		}
+		assert.equal(empty.quests, false, `${style}, nothing left: the quests card goes`);
+		assert.equal(empty.head, true, `${style}, nothing left: the tracker's own head names the dungeon`);
+	}
+});
+
+// Atlas's quests card stands its heading (the dungeon, its count) where the part kept room for its own. With
+// Only what's left the part keeps none: the card makes the room, or the first objective is drawn over the heading.
+test('Atlas: the quests card\'s rows start under its heading, with Only what\'s left on as off', () => {
+	const [full, compact] = run(`
+Polestar.Set("ui.layout", "atlas")
+Polestar.Set("ui.shown", false)
+local T = Polestar.UI.DungeonTracker
+T.ShowSample()
+stub.advance(0.5)
+local F = _G.PolestarDungeonTracker
+local function look()
+	local part
+	for _, c in ipairs({ F:GetChildren() }) do if rawget(c, "Label") then part = c end end
+	local card = select(2, part:GetPoint(1))
+	local first
+	for _, r in ipairs(part.Lines) do if r:IsShown() then first = r; break end end
+	return { onCard = card ~= F and (card.Head:GetText() or ""):upper():find("QUESTS") ~= nil,
+		top = -select(5, part:GetPoint(1)) - select(5, first:GetPoint(1)) }
+end
+emit(look())
+Polestar.Set("trackers.dungeon.compact", true)
+stub.advance(0.5)
+emit(look())
+`, { addons: ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/AtlasDungeon.lua', 'Layouts/Atlas/Atlas.lua'] }] });
+	for (const v of [full, compact]) assert.equal(v.onCard, true, 'the quests stand on their card');
+	assert.ok(full.top >= 24, `the run: its first row under the card's heading (${full.top}px down)`);
+	assert.equal(compact.top, full.top, "only what's left: the first row as far under the heading");
 });

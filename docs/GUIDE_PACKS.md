@@ -205,8 +205,9 @@ You need Node 24 or newer, and Lua 5.1 or LuaJIT for `play` and `playtest`.
 [PACKS.md, "Setup"](PACKS.md#setup) has the install command for each system.
 
 ```sh
-git clone https://github.com/fitzforge/polestar.git
+git clone --recurse-submodules https://github.com/fitzforge/polestar.git
 cd polestar
+# in an existing clone without submodules: git submodule update --init
 npm link               # puts `polestar` on your PATH
 cd rust && cargo build --release -p forge && cd ..   # or a prebuilt forge from the Releases page
 rust/target/release/forge data build    # the reference data every guide command reads
@@ -400,7 +401,7 @@ dungeon's. Title the guide with the dungeon's name as the Dungeons page
 writes it ("Wailing Caverns"). Pick up the quests, end the way there with
 `enter "<Dungeon>" @x,y` at its entrance, then the run's objectives and the
 hand-ins. Inside, the dungeon tracker shows the quests you hold there and
-the bosses, whatever guide is open. After the run, the Dungeons page's
+what to loot for them, whatever guide is open. After the run, the Dungeons page's
 **Hand in the quests** leads to every finished quest of that dungeon,
 whichever guide took it. The
 example is in the [Cookbook](GUIDE_FORMAT.md#dungeon-guides).

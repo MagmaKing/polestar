@@ -447,6 +447,38 @@ fn the_committed_traveldata_lua_has_the_riverglades_inns_and_a_character_bound_a
 	assert_eq!(hearth("Alliance", "Powderfuse Port", 78.5, 54.4), json!(["hearth", 255894]));
 }
 
+// #6702: Talrendis Point's inn (Berdun Cliffbrew, 240482, Azshara) stands on the committed travel graph
+// with AreaTable area 3137, so an Alliance character bound there hearths straight back from Stormwind
+// instead of taking a cross-continent teleport and flight.
+#[test]
+fn the_committed_traveldata_lua_has_talrendis_point_inn_and_a_bound_character_hearths_there_6702() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_nav.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Nav/Nav.xml"])],
+		login: true,
+		script: r#"
+			local nav = stub.nav
+			nav.era[1447] = { c = 1, top = 5341.667, bottom = 1960.417, left = -3277.083, right = -8347.916, name = "Azshara" }
+			local found
+			for _, inn in ipairs(Polestar.Nav.GetTravelData().inns) do
+				if inn.map == 1447 then found = { inn.npc, inn.names[1], inn.area or false, inn.faction or false, inn.f or false, inn.x, inn.y } end
+			end
+			nav.faction, nav.bind = "Alliance", "Talrendis Point"
+			nav.items[6948] = 1
+			nav.place(-8867, 673, 0) -- Stormwind City
+			Polestar.Nav.SetTarget(1447, 28.9, 59.8, "Spitelash Warrior", "e")
+			local legs, ci = Polestar.Nav.GetRoute()
+			local l = legs and legs[ci or 1]
+			emit({ found = found or false, kind = l and l.kind or false, npc = l and l.to and l.to.npc or false })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["found"], json!([240482, "Talrendis Point", 3137, 1, "l", 12.51, 77.33]), "{out}");
+	assert_eq!(out["kind"], json!("hearth"), "{out}");
+	assert_eq!(out["npc"], json!(240482), "{out}");
+}
+
 // Zephras Isle's airships (Forever TaxiPaths 11398 and 11457): with nothing else off the isle, an Alliance Skyborne at
 // the Valanaar Skydocks bound for the Kirin Tor camp west of Dalaran rides the skycutter, and a Horde one bound for
 // northern Mulgore the airship. Before, the planner knew no way off the isle (and no Hearthstone here).
@@ -531,12 +563,13 @@ fn from_lorthunas_terrace_to_elaadrin_in_valanaar_the_route_takes_the_portal_dow
 	assert!(portals.contains(&json!("portal-rohashi-spires")), "the shrine's portal up is known too ({portals:?})");
 }
 
-// Dalaran's Skyborne Portals (reported on CurseForge: a High Order Skyborne in Dalaran sent to Stormwind was told to run
+// Dalaran's Skyborne Portal (reported on CurseForge: a High Order Skyborne in Dalaran sent to Stormwind was told to run
 // to Southshore and on). The Skyborne Portal to Stormwind (Forever's world DB gameobject 631299, Alterac Mountains
 // 12.04,56.21) sets a player down in the Wizard's Sanctum's chamber (49.87,86.67 on the live map; 52 recorded uses by 35
-// High Order Skyborne, none by any other race), and the one in the chamber (654168) leads back. Only a High Order
-// Skyborne (Alliance, race Skyborne) is sent through them. Alterac Mountains on its Era frame, Stormwind City on its
-// live frame (data/forever/map-frames.json), nothing bound, no flights known.
+// High Order Skyborne, none by any other race). Only a High Order Skyborne (Alliance, race Skyborne) is sent through it.
+// The world DB's Skyborne Portal to Dalaran in the chamber (654168) is not a way back: no one is recorded using it, and a
+// High Order Skyborne sent there found none (#4933). Alterac Mountains on its Era frame, Stormwind City on its live
+// frame (data/forever/map-frames.json), nothing bound, no flights known.
 fn skyborne_route(faction: &str, race: &str, from: (u32, f64, f64, &str), to: (u32, f64, f64, &str)) -> Vec<String> {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_nav.lua"],
@@ -585,13 +618,13 @@ fn from_dalaran_a_high_order_skyborne_bound_for_stormwind_takes_the_skyborne_por
 }
 
 #[test]
-fn from_stormwind_a_high_order_skyborne_bound_for_dalaran_takes_the_chamber_portals_and_the_skyborne_portal_back() {
+fn from_stormwind_a_high_order_skyborne_bound_for_dalaran_is_not_sent_into_the_chamber_for_a_portal_back() {
+	// #4933: "Take the portal to Dalaran" in the Wizard's Sanctum's chamber, where a High Order Skyborne found no portal.
 	let inn = (1453, 60.39, 75.27, "l");
 	let dalaran = (1416, 12.9, 52.01, "e");
-	assert_eq!(skyborne_route("Alliance", "Skyborne", inn, dalaran), ["portal-sanctum-chamber", "portal-skyborne-dalaran"]);
-	for (faction, race) in [("Alliance", "Human"), ("Horde", "Skyborne"), ("Horde", "Orc")] {
+	for (faction, race) in [("Alliance", "Skyborne"), ("Alliance", "Human"), ("Horde", "Skyborne"), ("Horde", "Orc")] {
 		let route = skyborne_route(faction, race, inn, dalaran);
-		assert!(!route.iter().any(|id| id.starts_with("portal-skyborne")), "{faction} {race}: {route:?}");
+		assert!(!route.iter().any(|id| id.starts_with("portal-skyborne") || id == "portal-sanctum-chamber"), "{faction} {race}: {route:?}");
 	}
 }
 

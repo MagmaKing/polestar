@@ -380,14 +380,17 @@ fn documented_categories_are_accepted_case_insensitively_others_warn_and_pass_th
 		l.extend(["", "step S", "  level 2"]);
 		guide_text(&l)
 	};
-	for c in ["Leveling", "Class", "Professions", "Reputation", "Legacy", "Exploration", "Collectibles", "Miscellaneous", "Dungeons"] {
+	for c in ["Leveling", "Class", "Professions", "Reputation", "Legacy", "Exploration", "Collectibles", "Events", "Miscellaneous", "Dungeons"] {
 		let r = compile(&base(&c.to_lowercase()));
 		assert_eq!(r.guides[0].get("category").to_js_string(), c);
 		assert!(r.warnings.is_empty(), "{c}: {:?}", r.warnings);
 	}
 	let odd = compile(&base("Fishing Tales"));
 	assert_eq!(odd.guides[0].get("category").to_js_string(), "Fishing Tales");
-	assert_eq!(odd.warnings, ["test.guide:5: unknown category \"Fishing Tales\" (known: Leveling, Class, Professions, Reputation, Legacy, Exploration, Collectibles, Miscellaneous, Dungeons)"]);
+	assert_eq!(
+		odd.warnings,
+		["test.guide:5: unknown category \"Fishing Tales\" (known: Leveling, Class, Professions, Reputation, Legacy, Exploration, Collectibles, Events, Miscellaneous, Dungeons)"]
+	);
 }
 
 #[test]
@@ -465,4 +468,40 @@ fn prerequisites_are_any_of_one_turned_in_prerequisite_suffices_none_of_them_war
 	let one = "guide t/one\ntitle One\nlevels 1-5\nzone Elwynn Forest\nnext t/two\n\nstep S\n  accept 9201\n  turnin 9201\n";
 	let two = "guide t/two\ntitle Two\nlevels 1-5\nzone Elwynn Forest\n\nstep S\n  accept 9500\n";
 	assert!(only(&compile_map(&[("1.guide", one), ("2.guide", two)]).warnings, pat).is_empty());
+}
+
+#[test]
+fn reward_choice_lines_are_numbered_only_when_a_guide_has_more_than_one() {
+	// A guide whose reward has several choice lines (a piece per slot, a cut per spec) numbers each line's
+	// entries (`group`) for the guide menu's rows; with one choice line the entries stay as they were.
+	let class = |rewards: &[&str]| {
+		let mut l = vec!["guide t/r", "title R", "levels 1-5", "zone Elwynn Forest", "category Class"];
+		l.extend_from_slice(rewards);
+		l.extend(["why Gear.", "", "step S", "  level 2"]);
+		guide_text(&l)
+	};
+	let rows = compile(&class(&[r#"reward item 990001 "Crown" 990002 "Faceguard""#, r#"reward item 990003 "Belt""#, r#"reward item 990004 "Bracers" 990005 "Wristguards""#]));
+	assert!(rows.errors.is_empty(), "{}", rows.text);
+	assert_eq!(
+		plain(&rows.guides[0])["reward"],
+		json!([
+			{ "item": 990001, "itemName": "Crown", "choice": true, "group": 1 },
+			{ "item": 990002, "itemName": "Faceguard", "choice": true, "group": 1 },
+			{ "item": 990003, "itemName": "Belt" },
+			{ "item": 990004, "itemName": "Bracers", "choice": true, "group": 2 },
+			{ "item": 990005, "itemName": "Wristguards", "choice": true, "group": 2 },
+		])
+	);
+	assert!(emit(&rows.guides).contains(r#"{ item = 990004, itemName = "Bracers", choice = true, group = 2 }"#));
+	let one = compile(&class(&[r#"reward item 990001 "Crown" 990002 "Faceguard" 990004 "Bracers""#, r#"reward item 990003 "Belt""#]));
+	assert!(one.errors.is_empty(), "{}", one.text);
+	assert_eq!(
+		plain(&one.guides[0])["reward"],
+		json!([
+			{ "item": 990001, "itemName": "Crown", "choice": true },
+			{ "item": 990002, "itemName": "Faceguard", "choice": true },
+			{ "item": 990004, "itemName": "Bracers", "choice": true },
+			{ "item": 990003, "itemName": "Belt" },
+		])
+	);
 }

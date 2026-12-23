@@ -2,7 +2,7 @@
 -- The Trackers page's Dungeon tracker tab (Polestar_Options/UI/Looks/Trackers.lua; UI/Trackers.lua,
 -- UI/DungeonTracker.lua, Dungeons/Run.lua) on the whole addon: inside a Wailing Caverns of our own with Leaders
 -- of the Fang in the log, the guide window waiting out the dungeon; the live tracker read as drawn: its size,
--- ground, border and type, its list, whether it stays in a fight or inside, and whether it shows with no quest held.
+-- ground, border and type, its list, and whether it stays in a fight or inside.
 local w
 local function rgba(t) local r, g, b, a = t:GetVertexColor(); return { r, g, b, a } end
 local function size(fs) return (select(2, fs:GetFont())) end
@@ -56,6 +56,11 @@ return {
 		["trackers.dungeon.border"] = function() return border(tracker()) end,
 		["trackers.dungeon.titleSize"] = function() return size(tracker().psTracker.titles[1]) end,
 		["trackers.dungeon.outline"] = function() return flags(tracker().psTracker.titles[1]) end,
+		-- Its style: Transparent takes its ground and border away and outlines its text; Solid a full ground and a border.
+		["trackers.dungeon.style"] = function()
+			local f = tracker()
+			return { f.psSkin.bg:IsShown(), ground(f), border(f), flags(f.psTracker.titles[1]) }
+		end,
 		["trackers.dungeon.bodySize"] = function() return size(tracker().psTracker.bodies[1]) end,
 		-- Only what is left: the list shorter.
 		["trackers.dungeon.compact"] = function() return tracker():GetHeight() end,
@@ -65,9 +70,5 @@ return {
 			cleanup = function() stub.inCombat = false; stub.fire("PLAYER_REGEN_ENABLED"); stub.advance(0.3) end },
 		-- Inside (where it always is): kept or not.
 		["trackers.dungeon.instance"] = shown,
-		-- No quest held for the dungeon: its bosses alone, or nothing.
-		["trackers.dungeon.bossesAlone"] = {
-			prepare = function() w.abandon(914); refresh() end, probe = shown,
-			cleanup = function() w.onQuest(914, GEMS, "Leaders of the Fang"); refresh() end },
 	},
 }

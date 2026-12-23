@@ -28,7 +28,9 @@
 --   the auction house". Under them, the running profession guide's materials
 --   to buy (Materials.BuyRows: their way is Buy, still to get after the bags,
 --   bank and mail), each with its range and price. Opened from the cards, the
---   guide window's menu and /polestar ah; at the Auction House it opens
+--   guide window's menu ("Auction house buys (N)", and "Shopping list" while a
+--   profession guide with materials runs), the profession step's shopping list
+--   line, Settings (Profession guides) and /polestar ah; at the Auction House it opens
 --   beside the game's window while either group has something to buy and goes
 --   with it. When supported, Search opens the native buy view or Auctionator
 --   with the count filled in (Materials.Search). One search is out at a time:
@@ -43,6 +45,7 @@
 --   UI.AuctionBuys.Show() / .Hide() / .Layout()      the list window
 --   UI.AuctionBuys.CardModel(kind, list, town) -> model   kind "guide" | "town"
 --   UI.AuctionBuys.CheckGuide(id) / .CheckTown() -> true when a card shows
+--   UI.AuctionBuys.AuctioneerHere(load) -> the auctioneer's place | nil: the town the character is in has one
 --   UI.AuctionBuys.MenuItem() -> the guide menu's entry | nil
 
 local ADDON, ns = ...
@@ -65,6 +68,7 @@ local HEAD_H = 56
 local ROW_H = 40
 local BODY_MAX = 320
 local ICON = 28
+local ICON_GAP = 10
 local DOT = "  \194\183  "
 
 local function AB() return ns.AuctionBuys end
@@ -90,6 +94,7 @@ function AU.Why(e)
 		return format(L["Needs %s to gather"], skill)
 	end
 	if e.why == "made" then return L["Crafted: nothing drops it"] end
+	if e.why == "listed" then return L["No known source. Auction price available."] end
 	return L["The guide sends you to the auction house for it"]
 end
 
@@ -208,7 +213,7 @@ end
 -- The auctioneer of the town the character is in, or nil: one in its zone
 -- within REACH yards while it rests there (the town's rest area), else
 -- within NEAR yards. Loads the Codex only when `load`.
-local function auctioneerHere(load)
+function AU.AuctioneerHere(load)
 	local X = ns.Codex
 	local N = ns.Nav and ns.Nav.nearby
 	if not (X and X.IsLoaded and N and N.Near) then return nil end
@@ -228,7 +233,7 @@ function AU.CheckTown()
 	local loaded = X and X.IsLoaded and X.IsLoaded()
 	local place
 	if loaded then
-		place = auctioneerHere(false)
+		place = AU.AuctioneerHere(false)
 		-- Out of every auctioneer's reach: the visit is over.
 		if not place then
 			st.auctionVisit = nil
@@ -246,9 +251,9 @@ function AU.CheckTown()
 	if (E and E.EscortRunning and E.EscortRunning()) or not windowShown() then return false end
 	local list = AB().List("all")
 	if #list == 0 then return false end
-	place = place or auctioneerHere(true)
+	place = place or AU.AuctioneerHere(true)
 	if not place or st.auctionVisit == place.map then return false end
-	local town = C.GetMapName(place.map) or (GetRealZoneText and GetRealZoneText()) or ""
+	local town = C.GetMapName(place.map) or (GetRealZoneText and C.Readable(GetRealZoneText())) or ""
 	if showCard(AU.CardModel("town", list, town), AU.CheckTown) then
 		st.auctionVisit = place.map
 		return true
@@ -325,6 +330,11 @@ local function build()
 	F.MatHead = W.Text(F.Body, "caption", "textDim")
 	F.MatHead:SetJustifyH("LEFT")
 	F.MatHead:SetWordWrap(false)
+	-- What the materials to buy come to, under the list (#4274).
+	F.MatTotal = W.Text(F, "label", "text")
+	F.MatTotal:SetWidth(WIDTH - PAD * 2)
+	F.MatTotal:SetJustifyH("LEFT")
+	F.MatTotal:SetWordWrap(true)
 
 	F.rows, F.mrows = {}, {}
 	F:SetScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
@@ -352,16 +362,16 @@ local function row(i, pool)
 	r.Item.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 	r.Item:SetScript("OnEnter", function(self) if self.psItem then W.ItemTip(self, self.psItem) end end)
 	r.Item:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-	r.Item:SetScript("OnClick", function(self) if self.psItem then W.ItemClick(self.psItem) end end)
+	r.Item:SetScript("OnClick", ns.Hook("click AuctionBuys r.Item", function(self) if self.psItem then W.ItemClick(self.psItem) end end))
 	r.Search = W.Button(r, L["Search"], search, { height = 24 })
 	r.Search:SetPoint("RIGHT", r, "RIGHT", 0, 0)
 	r.Wait = CreateFrame("Button", nil, r)
 	r.Wait:SetAllPoints(r.Search)
 	r.Wait:SetFrameLevel(r.Search:GetFrameLevel() + 2)
-	r.Wait:SetScript("OnClick", search)
+	r.Wait:SetScript("OnClick", ns.Hook("click AuctionBuys r.Wait", search))
 	r.Wait:Hide()
 	r.Title = W.Text(r, "label", "text")
-	r.Title:SetPoint("TOPLEFT", r.Item, "TOPRIGHT", 10, 0)
+	r.Title:SetPoint("TOPLEFT", r.Item, "TOPRIGHT", ICON_GAP, 0)
 	r.Title:SetJustifyH("LEFT")
 	r.Title:SetWordWrap(true)
 	r.Why = W.Text(r, "note", "textDim")
@@ -392,11 +402,13 @@ local function fill(r, item, count, title, why, open, price, wait)
 	W.SetButtonText(r.Search, wait and L["Wait…"] or L["Search"])
 	r.Search:SetEnabled(not wait)
 	r.Wait:SetShown(open and wait or false)
-	local right = open and r.Search or r
-	local point = open and "LEFT" or "RIGHT"
-	r.Title:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
-	r.Why:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
-	r.Price:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
+	-- The scroll area is sized after the rows. Give the text its wrapping
+	-- width now so GetStringHeight counts every line on the first layout.
+	local room = F.Body:GetWidth() - W.ScrollBarRoom(F.Scroll) - ICON - ICON_GAP
+	local width = math.max(1, room - (open and r.Search:GetWidth() + 8 or 0))
+	r.Title:SetWidth(width)
+	r.Why:SetWidth(width)
+	r.Price:SetWidth(width)
 	r:Show()
 	local height = 13 + r.Title:GetStringHeight() + r.Why:GetStringHeight()
 	if price then height = height + 3 + r.Price:GetStringHeight() end
@@ -405,7 +417,11 @@ end
 
 local function quoteText(price, info)
 	local money = ns.MoneyText(price)
-	if info and info.source == "auctionator" then return format(L["Auctionator estimate: %s"], money) end
+	local source = info and info.source
+	if source == "auctionator" then return format(L["Auctionator estimate: %s"], money) end
+	if source == "broker" then return format(L["Forever Price Broker estimate: %s"], money) end
+	if source == "profiteer" then return format(L["Forever Profiteer estimate: %s"], money) end
+	if source == "tsm" then return format(L["TSM estimate: %s"], money) end
 	local estimate = Theme.Approx() .. " " .. money
 	if info and info.short then return format(L["%s (%d still unpriced)"], estimate, info.short) end
 	return estimate
@@ -502,6 +518,22 @@ function AU.Layout()
 	F.Scroll:SetShown(view > 0)
 	W.SetScrollContent(F.Scroll, y, view)
 	y = top + view
+	-- The materials' total, from the prices Polestar has seen (Materials.Price: the searches made through this
+	-- list, or Auctionator's): every one priced, "about" the sum; some not yet, the sum of those priced and how
+	-- many they are. A material priced for only part of its count (`short`) counts as not priced. None: no line.
+	local matCost, matPriced = 0, 0
+	for _, e in ipairs(mats) do
+		if e.price and not (e.info and e.info.short) then matCost, matPriced = matCost + e.price, matPriced + 1 end
+	end
+	F.MatTotal:SetShown(matPriced > 0)
+	if matPriced > 0 then
+		local money = ns.MoneyText(matCost)
+		F.MatTotal:SetText(matPriced == #mats and format(L["Materials: about %s"], money)
+			or format(L["Materials: about %s for %d of %d (others not priced yet)"], money, matPriced, #mats))
+		F.MatTotal:ClearAllPoints()
+		F.MatTotal:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -(y + 10))
+		y = y + 10 + F.MatTotal:GetStringHeight() + 6
+	end
 	-- At the Auction House already, nothing to point the arrow at.
 	local go = (#list + #mats) > 0 and not open
 	F.Go:ClearAllPoints()
@@ -540,11 +572,34 @@ function AU.CanBuyGoal(goal)
 end
 
 -- The guide window's menu: "Auction house buys (N)" while there are any.
-function AU.MenuItem()
+function AU.MenuItem(cachedOnly)
 	if not on() then return nil end
-	local n = #AB().List("all")
+	local A = AB()
+	local list
+	if cachedOnly and A.CachedList then
+		list = A.CachedList("all")
+		if not list then
+			local E = ns.Engine
+			local hasGuide = E and E.GetGuide and E.GetGuide()
+			local log = ns.Compat and ns.Compat.GetLogQuests and ns.Compat.GetLogQuests()
+			if not hasGuide and not (log and log[1]) then return nil end
+			return { text = L["Auction house buys"], icon = "icon-buy", onClick = AU.Show }
+		end
+	else
+		list = A.List("all")
+	end
+	local n = #list
 	if n == 0 then return nil end
 	return { text = format(L["Auction house buys (%d)"], n), icon = "icon-buy", onClick = AU.Show }
+end
+
+-- The guide window's menu while a profession guide with materials runs (Engine.MaterialRows): "Shopping list (N)",
+-- N the materials still to buy (Materials.BuyRows), or "Shopping list" with none left; the same window (#4274).
+function AU.ShoppingMenuItem()
+	local E = ns.Engine
+	if not (E and E.MaterialRows and E.MaterialRows()[1]) then return nil end
+	local n = #materials()
+	return { text = n > 0 and format(L["Shopping list (%d)"], n) or L["Shopping list"], icon = "icon-buy", onClick = AU.Show }
 end
 
 ---------------------------------------------------------------------------
@@ -597,6 +652,13 @@ ns.On("AUCTION_BUYS_CHANGED", function(arrived)
 	AU.Layout()
 	refreshCard()
 	if arrived and AU.startDue then AU.CheckGuide(AU.startDue) end
+	checkTownSoon()
+end)
+
+-- Quests/AuctionBuys.lua judges again once for a burst of price messages and says so with AUCTION_BUYS_CHANGED. A card
+-- still waiting looks again on every message, from the kept lists: cheap.
+ns.On("MATERIALS_PRICES", function()
+	if AU.startDue then AU.CheckGuide(AU.startDue) end
 	checkTownSoon()
 end)
 
