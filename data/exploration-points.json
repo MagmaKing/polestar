@@ -18,6 +18,7 @@
 	},
 	"1423": {
 		"5062": { "x": 44.89, "y": 16.18, "outsideHitRect": true, "source": "#7278, client named Quel'Lithien Lodge at the reported position and discovered it there, west of the hit rect but inside the texture" },
+		"5066": { "x": 42.64, "y": 62.93, "outsideHitRect": true, "outsideTexture": true, "source": "#7280, client named The Infectis Scar at the reported position and discovered it there, west of its map art" },
 		"5073": { "x": 56.3, "y": 16.77, "outsideHitRect": true, "source": "#7277, client named Zul'Mashar at the reported position and discovered it there, west of the hit rect but inside the texture" }
 	},
 	"1440": {
