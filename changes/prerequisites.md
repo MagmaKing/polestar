@@ -1,10 +1,9 @@
 ---
 section: players
 ---
-- New option, Prerequisites (Options, Automation, Quests): after
-  out-levelling a zone in dungeons, go back to an earlier leveling guide while
-  the later one is open in another tab and it keeps only the quests the later
-  guides need (their lead-ins and the quests they hand in), plus quests on
-  their way that pay at least half what a quest at your level does.
-  Everything else is left out, and the guide window says why. The
-  fresh-start note offers it too.
+- Turn on Prerequisites under Guide, Automation, Quests to go back to an
+  earlier leveling guide while a later one is open in another tab. The earlier
+  guide keeps quests the later guides need. With the Codex, it also keeps
+  nearby quests worth at least half the usual XP for your level. Expand
+  “left out here” to see why a quest was skipped or turn the filter off.
+  (Thanks aivarnit, #4826.)

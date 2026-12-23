@@ -1,6 +1,6 @@
 ---
 section: players
 ---
-- A guide open in a tab that left out quests because their lead-ins are in
-  another guide (a fresh start) brings them back as soon as you accept or hand
-  in one of those lead-ins, without reopening it.
+- An open guide updates when you accept, hand in or abandon a quest it
+  depends on in another guide. You can leave both tabs open.
+  (Thanks aivarnit, #4826.)
