@@ -36,7 +36,9 @@ one into the other. The addons:
 | `Polestar_Nav` (`addon/Polestar_Nav/`) | Polestar's walking router (started from Shortest Path Forever v1.16.0 by Cillian Berragan, GPL-3.0-or-later; Polestar's since 2026-10-16) with the walking maps of Eastern Kingdoms, Kalimdor and Zephras Isle (maps format 5: Leffe's navigation maps, his surfaces, graph, jumps and drops, with our area names and chokepoints; format 3 from our grid when packed without `--leffe`) and the walk's chokepoints, for the arrow's walking routes; loaded on demand at login, unless Polestar hands off to Shortest Path Forever or yields to its journey (Nav, "In-game walking routes (Polestar_Nav)", "Hand-off to Shortest Path Forever") | the router hand-written (`Routing/`); `forge nav pack --leffe` (the maps, `PACK.json`, from Leffe's navigation maps, the navigation grid and the ground layers) | yes | yes, always |
 | `Polestar_Nav_EK`, `Polestar_Nav_Kalimdor` (`addon/Polestar_Nav_EK/`, `addon/Polestar_Nav_Kalimdor/`) | The map parts of each continent's walking maps when they are Leffe's (maps format 5; their metadata stays in Polestar_Nav); loaded on demand by Polestar_Nav's router the first time it searches that continent (Polestar searches only the player's continent and those already loaded), never in combat ("Leffe's navigation maps in game") | `forge nav pack --leffe` | yes | yes, when written |
 | `Polestar_Travel` (`addon/Polestar_Travel/`) | Zone crossings for the travel planner, from an optional local crossings file; loaded with Polestar | `travel build` | no (local, gitignored) | no, never packaged (Nav, "Travel planner and zone crossings") |
-| `Polestar_Options` (`addon/Polestar_Options/`) | The settings window, its Look pages and previews, the Profiles page and profile strings, Move frames; loaded on demand the first time the settings open (`UI/OptionsLoader.lua` is its door in the core) | hand-written | yes | yes |
+| `Polestar_Options` (`addon/Polestar_Options/`) | The settings window, its Look pages and previews, the Profiles page and profile strings and the frame registry; loaded on demand the first time the settings open (`UI/OptionsLoader.lua` is its door in the core) | hand-written | yes | yes |
+| `Polestar_Movers` (`addon/Polestar_Movers/`) | The frame editor, loaded after Settings on the first move or reset | hand-written | yes | yes |
+| `Polestar_Lookup` (`addon/Polestar_Lookup/`) | The hub's Lookup window; loaded on demand the first time Lookup opens (`UI/Lookup.lua` is its door in the core and keeps the guide menu's Codex rows before then) | hand-written | yes | yes |
 | `Polestar_FreeMode` (`addon/Polestar_FreeMode/`) | The quest-log modes: Free mode (`Free.lua`, #3701) and the finished-quest guide's planner (`Route.lua`, `Handins.lua`, #2486). Opening or restoring either guide loads it; the core keeps their doors (`Lookup/Free.lua`, `Lookup/Handins.lua`) and the guide menu's count of ready quests. | hand-written | yes | yes |
 | `Polestar_GroundTrail` (`addon/Polestar_GroundTrail/`) | The ground trail (#705): its camera math (`Math.lua`), heights and line of sight from the walking maps (`Terrain.lua`), the painter (`Render.lua`) and its introduction (`Intro.lua`). Loaded when the trail is on at login or is turned on, or its introduction is asked for, never in combat; the core keeps its door (`Nav/WorldTrail.lua`: the settings, the looks, `/polestar trail`), so with the trail off none of it is in memory and it has no frame or event. | hand-written | yes | yes |
 | `Polestar_Language` (`addon/Polestar_Language/`) | The Language setting's early copy, `PolestarLanguageEarly`: loads before Polestar, so Polestar's files load in the chosen language (Localisation, "The Language setting"). | hand-written | yes | yes |
@@ -12379,9 +12381,15 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   picking one opens the Lookup section at it. The round Polestar button
   in the quest details header opens the shared quest menu and follows
   Polestar's visibility setting.
-- **Lookup** (`UI/Lookup.lua`, the hub section "Lookup", order 20;
+- **Lookup** (`Polestar_Lookup/UI/LookupWindow.lua`, the hub section "Lookup", order 20;
   `UI.ShowLookup({ query, kind, id })` and `SHOW_LOOKUP(query, kind, id)` open
-  the hub at it). Search only, never browsing: the hub's search box drives it
+  the hub at it). The core's `UI/Lookup.lua` registers the section with a
+  `load` that loads `Polestar_Lookup` the first time it is shown (from the rail,
+  `UI.ShowLookup` or the guide menu's Codex rows; the Picker's `ShowSection`
+  asks it before building), never in combat: asked then, it says so in chat
+  once and opens Lookup when the fight ends. The window then registers the
+  section again with its build and render and puts its `UI.ShowLookup` in
+  place of the core's. Search only, never browsing: the hub's search box drives it
   (`Search.Query`, run when typing pauses for 0.15 s; the section's `search`,
   `enter`, `step` hooks); an empty search lists the recent lookups
   (`CharState().ui.recentLookups`, newest first, at most 10, kept when the

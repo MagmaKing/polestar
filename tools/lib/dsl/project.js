@@ -550,8 +550,8 @@ function textsDirRefusal(dir, packId) {
 }
 
 // Addon folders of the release: always these (Polestar_Nav is committed:
-// Polestar's walking router and maps, `nav pack`; Polestar_Options is the
-// settings window and Polestar_FreeMode Free mode and the finished-quest planner, both loaded
+// Polestar's walking router and maps, `nav pack`; Polestar_Options and Polestar_Lookup are the
+// settings and Lookup windows and Polestar_FreeMode Free mode and the finished-quest planner, all loaded
 // on demand; the game looks, the Skin API's checks
 // and the tab styles are inside Polestar since 0.4.3), Polestar_Skins (our
 // skins and layouts, loaded on demand) and Polestar_GroundTrail (the
@@ -563,7 +563,7 @@ function textsDirRefusal(dir, packId) {
 // compile` and `forge data names`, committed; the client loads only its own).
 // Polestar_Arcade lives in its own repository and releases separately; never in
 // the main release.
-const RELEASE_ADDONS = ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options'];
+const RELEASE_ADDONS = ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options', 'Polestar_Lookup'];
 // forge-release addons.rs LANGUAGE (the Language setting's early copy, loaded
 // before Polestar), SKINS, GROUND_TRAIL and MOVERS.
 const LANGUAGE = 'Polestar_Language';

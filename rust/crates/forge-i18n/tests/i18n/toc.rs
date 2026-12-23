@@ -47,6 +47,7 @@ fn the_translations_keep_polestars_name_fill_every_locale_and_the_language_folde
 		"Polestar_Guides",
 		"Polestar_ItemDB",
 		"Polestar_Nav",
+		"Polestar_Lookup",
 		"Polestar_Movers",
 		"Polestar_Options",
 		"Polestar_QuestDB",
