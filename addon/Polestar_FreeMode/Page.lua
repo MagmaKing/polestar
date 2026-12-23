@@ -141,7 +141,7 @@ local function filterMenu(anchor)
 		{ text = L["All zones"], icon = "icon-freemode", checked = zf == "all", onClick = function() Free.SetZoneFilter("all") end },
 		{ text = L["Current zone"], icon = "icon-goto", checked = zf == "current", onClick = function() Free.SetZoneFilter("current") end },
 	}
-	local zones = Free.AllZones()
+	local zones = Free.Zones()
 	if #zones > 0 then
 		items[#items + 1] = { separator = true }
 		for _, z in ipairs(zones) do
@@ -149,7 +149,7 @@ local function filterMenu(anchor)
 				onClick = function() Free.SetZoneFilter(z.zone) end }
 		end
 	end
-	W.ShowMenu(anchor, items, { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -4, short = true })
+	W.ShowMenu(anchor, items, { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -4, current = true })
 end
 
 ---------------------------------------------------------------------------
@@ -393,7 +393,6 @@ function P.Build(parent, shell)
 	parts.EmptyTitle = W.Text(body, "display", "text")
 	parts.EmptyTitle:SetText(L["No quests to lead to"])
 	parts.EmptyNote = wrapped(W.Text(body, "note", "textDim"))
-	parts.EmptyNote:SetText(L["Pick up quests and Free mode leads you to them."])
 
 	-- The quests left out, and the quick actions that leave out many at once.
 	parts.OutH = foldHeader(L["Left out"])
@@ -781,6 +780,7 @@ local function layQuests(on, route, quests, ready, y, width)
 	y = y + 34
 	if #route == 0 then
 		at(parts.EmptyTitle, PAD, y)
+		parts.EmptyNote:SetText(Free.EmptyText())
 		parts.EmptyNote:SetWidth(width)
 		at(parts.EmptyNote, PAD, y + 30)
 		y = y + 30 + parts.EmptyNote:GetStringHeight() + 20
@@ -871,7 +871,9 @@ end
 ---------------------------------------------------------------------------
 
 function P.Refresh()
-	if root and root:IsVisible() then P.Render() end
+	if not (root and root:IsVisible()) then return end
+	-- The sidebar shows the filtered count too.
+	if UI.Picker and UI.Picker.Render then UI.Picker.Render() else P.Render() end
 end
 
 -- The quest log's bursts make one draw.
@@ -888,6 +890,9 @@ end
 for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN" }) do
 	ns.RegisterEvent(event, later)
 end
+ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", function()
+	if Free.ZoneFilter() == "current" then later() end
+end)
 ns.On("TABS_CHANGED", later)
 ns.On("FREE_CHANGED", P.Refresh)
 ns.On("FREE_MODE", later)

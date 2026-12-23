@@ -2735,7 +2735,7 @@ GF.Part(function(GF)
 			glyph = "icon-freemode"
 			empty.Title:SetText(L["No quests to lead to"])
 			local back = ns.Free.ReturnTitle()
-			empty.Text:SetText(L["Pick up quests and Free mode leads you to them."] .. "\n"
+			empty.Text:SetText(ns.Free.EmptyText() .. "\n"
 				.. (back and string.format(L["Takes you back to %s"], "|c" .. Theme.Hex("text") .. back .. "|r") or L["Leaves you with no guide open: pick one under Guides."]))
 			W.SetButtonText(empty.Primary, L["Turn off Free mode"])
 			empty.Primary.psAction = function() ns.Free.Stop() end
