@@ -234,7 +234,7 @@ fn without_the_codex_only_the_chain_stays() {
 	}
 }
 
-// Later open, then Early opened beside it (the fresh-start note's link): only the chain to Onward and the quest
+// Later open, then Early opened beside it: only the chain to Onward and the quest
 // Later hands in stay.
 const BEHIND: &str = r#"
 E.SetGuide("test/later"); flush()
@@ -285,4 +285,166 @@ fn with_no_later_guide_open_or_the_setting_off_the_guide_is_whole() {
 		let here: Vec<&str> = out["out"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
 		assert!(!here.iter().any(|h| h.contains("chainOnly")), "{out}");
 	}
+}
+
+#[test]
+fn one_alternative_is_enough_but_all_required_quests_stay_until_satisfied() {
+	let script = r#"
+local a = Polestar.Guides.Get("test/later").steps[1].goals[1]
+a.pre, a.preAll = { 303, 305 }, { 302, 304 }
+local w = stub.world
+"#;
+	let report = r#"
+local held, other, all = TURNIN(305), ACCEPT(303), ACCEPT(302)
+w.abandon(305); flush()
+local restored = ACCEPT(303)
+w.accept(303, {}); w.turnIn(303); flush()
+local redundant, required = ACCEPT(305), ACCEPT(302)
+w.accept(401, {}); flush()
+local taken = ACCEPT(302)
+w.abandon(401); flush()
+local back = ACCEPT(302)
+w.accept(401, {}); w.turnIn(401); flush()
+emit({ held = held, other = other, all = all, restored = restored, redundant = redundant,
+	required = required, taken = taken, back = back, done = ACCEPT(302) })
+"#;
+	let out = run_with(GUIDES, true, &(script.to_owned() + BEHIND), report);
+	for key in ["held", "all", "restored", "required", "back"] {
+		assert_ne!(out[key], "na", "{key}: {out}");
+	}
+	for key in ["other", "redundant", "taken", "done"] {
+		assert_eq!(out[key], "na", "{key}: {out}");
+	}
+}
+
+#[test]
+fn later_quests_for_other_characters_or_missing_professions_do_not_keep_lead_ins() {
+	for restriction in [
+		"step.when = { { k = 'rep', faction = 576, standing = 5 } }; Polestar.Compat.GetFactionStanding = function() return 3 end",
+		"step.when = { { k = 'level', op = '<', n = 27 } }",
+		"step.only = { races = { 'Dwarf' } }",
+		"a.only = { classes = { 'MAGE' } }",
+		"a.only = { factions = { 'Horde' } }",
+		"a.profLine, a.profRank = 197, 50; Polestar.Compat.GetSkillRank = function() return 20 end; Polestar.Compat.Supports = function() return true end",
+	] {
+		let setup = format!("local step = Polestar.Guides.Get('test/later').steps[1]; local a = step.goals[1]; {restriction}\n{BEHIND}");
+		let out = run(true, &setup);
+		assert_eq!(out["a302"], "na", "{restriction}: {out}");
+		assert_ne!(out["a304"], "na", "{restriction}: {out}");
+	}
+}
+
+#[test]
+fn lite_keeps_the_chain_without_using_an_already_loaded_codex() {
+	let script = format!("{CODEX}\nPolestar.SetLiteMode(true)\n{BEHIND}");
+	let out = run_with(NEAR_GUIDES, true, &script, NEAR_REPORT);
+	assert_eq!(out["a306"], "na", "{out}");
+	assert_ne!(out["a302"], "na", "{out}");
+}
+
+#[test]
+fn abandoning_a_lead_in_restores_the_later_tabs_original_plan() {
+	let report = r#"
+E.SetGuide("test/later"); flush()
+local function hidden() return not not (E.GetGuide().hidden or {})[401] end
+local before = hidden()
+stub.world.accept(302, { 1 }); flush()
+local taken = hidden()
+stub.world.abandon(302); flush()
+emit({ before = before, taken = taken, abandoned = hidden() })
+"#;
+	for pre in ["pre = { 302 }", "pre = { 302, 307 }", "preAll = { 302 }"] {
+		let out = run_with(&NEAR_GUIDES.replace("pre = { 302 }", pre), false, "", report);
+		assert_eq!(out, serde_json::json!({ "before": true, "taken": false, "abandoned": true }), "{pre}");
+	}
+}
+
+#[test]
+fn a_future_level_gate_keeps_a_deep_chain_and_a_cycle_terminates() {
+	let script = r#"
+local later = Polestar.Guides.Get("test/later")
+local last = 302
+for i = 1, 80 do
+	local q = 500 + i
+	later.steps[#later.steps + 1] = { goals = { { t = "accept", quest = q, qlvl = 5, preAll = { last } } } }
+	last = q
+end
+later.steps[1].goals[1].pre = { last }
+later.steps[1].goals[1].minLevel = 30
+later.steps[4].goals[1].preAll = { 302, last }
+"#;
+	let out = run(true, &(script.to_owned() + BEHIND));
+	assert!(s(&out, "a301").contains("Onward"), "{out}");
+	assert_eq!(out["a303"], "na", "{out}");
+}
+
+#[test]
+fn a_secret_log_reward_uses_the_codex_estimate() {
+	let script = format!(
+		r#"{CODEX}
+stub.world.onQuest(306, {{ 1 }})
+GetQuestLogRewardXP = function() return 42 end
+issecretvalue = function(v) return v == 42 end
+{BEHIND}"#
+	);
+	let out = run_with(NEAR_GUIDES, true, &script, NEAR_REPORT);
+	assert_ne!(out["a306"], "na", "{out}");
+}
+
+#[test]
+fn a_full_tab_bar_leaves_the_filter_and_the_current_guide_alone() {
+	let out = run_with(
+		GUIDES,
+		false,
+		r#"
+E.SetGuide("test/later"); flush()
+for i = 1, 5 do
+	local id = "test/extra" .. i
+	Polestar.RegisterGuide({ id = id, pack = "test", title = id, minLevel = 1, maxLevel = 30,
+		steps = { { goals = { { t = "level", level = 30 } } } } })
+	assert(E.OpenTab(id, false))
+end
+"#,
+		r#"
+emit({ failed = E.OpenTab("test/early", true) == nil, enabled = Polestar.Get("behavior.chainOnly"), guide = E.GetGuide().id })
+"#,
+	);
+	assert_eq!(out, serde_json::json!({ "failed": true, "enabled": false, "guide": "test/later" }));
+}
+
+#[test]
+fn skip_grey_does_not_override_a_required_lead_in_or_carried_hand_in() {
+	let guides = GUIDES.replace("maxLevel = 26", "maxLevel = 23").replace("qlvl = 22", "qlvl = 15").replace("qlvl = 23", "qlvl = 16").replace("qlvl = 24", "qlvl = 17");
+	let out = run_with(&guides, true, &format!("Polestar.Set('behavior.skipGrey', true)\n{BEHIND}"), REPORT);
+	for key in ["a301", "a302", "a304"] {
+		assert!(!s(&out, key).starts_with("na"), "{key}: {out}");
+	}
+	assert!(!out["out"].to_string().contains("catchup"), "{out}");
+	assert_eq!(out["a303"], "na", "{out}");
+}
+
+#[test]
+fn reading_cached_prerequisites_allocates_nothing() {
+	let out = run_with(
+		NEAR_GUIDES,
+		true,
+		&(CODEX.to_owned() + BEHIND),
+		r#"
+local function read()
+	for i = 1, 1000 do
+		assert(E.Applies(1, 1))
+		assert(E.Applies(3, 1))
+		assert(not E.Applies(4, 1))
+	end
+end
+read()
+collectgarbage("collect"); collectgarbage("stop")
+local n = collectgarbage("count")
+read()
+local delta = collectgarbage("count") - n
+collectgarbage("restart")
+emit(delta)
+"#,
+	);
+	assert_eq!(out.as_f64(), Some(0.0));
 }

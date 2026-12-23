@@ -358,9 +358,9 @@ function Own.chainOf(g, base)
 		chainNeedsCache[g.steps] = c
 	end
 	local open = {}
-	local pres, accepts = {}, {}
-	-- laterTurnins: the hand-ins of the guides after g ({ goal, ... }, once per quest), for Prerequisites.
-	local laterTurnins, turninSeen = {}, {}
+	local pres, accepts = not base and {}, {}
+	-- laterTurnins: the hand-ins of the guides after g ({ goal, ... }), for Prerequisites.
+	local laterTurnins, gates = base and {}, base and {}
 	-- unknown: a guide down the chain is not loaded, so what it needs is not known.
 	local unknown = false
 	local seenIds, queue, head = {}, { g }, 1
@@ -370,9 +370,20 @@ function Own.chainOf(g, base)
 		if not seenIds[cur.id] then
 			seenIds[cur.id] = true
 			local src = base and cur ~= g and cur.base or cur
+			local matches = not base or Guides.GuideMatches(src, player)
 			for _, step in ipairs(src.steps) do
+				local applies = matches and (not base or Guides.Matches(step.only, player))
 				for _, goal in ipairs(step.goals) do
-					if goal.t == "accept" and goal.quest then
+					if base then
+						if applies and goal.quest and Guides.Matches(goal.only, player) then
+							if goal.t == "accept" then
+								accepts[#accepts + 1] = goal
+							elseif goal.t == "turnin" and cur ~= g then
+								laterTurnins[#laterTurnins + 1] = goal
+							end
+							if step.when and (goal.t == "accept" or goal.t == "turnin") then gates[goal] = step.when end
+						end
+					elseif goal.t == "accept" and goal.quest then
 						local list = pres[goal.quest]
 						if not list then
 							list = {}
@@ -383,9 +394,6 @@ function Own.chainOf(g, base)
 						if type(goal.pre) == "table" then list[#list + 1] = goal.pre end
 						if type(goal.preAll) == "table" then list[#list + 1] = goal.preAll end
 						accepts[#accepts + 1] = goal
-					elseif goal.t == "turnin" and goal.quest and cur ~= g and not turninSeen[goal.quest] then
-						turninSeen[goal.quest] = true
-						laterTurnins[#laterTurnins + 1] = goal
 					end
 				end
 			end
@@ -403,7 +411,7 @@ function Own.chainOf(g, base)
 		end
 	end
 	if queue[head] then unknown = true end -- past the walk's cap
-	c[ck], c[ok] = { accepts = accepts, pres = pres, unknown = unknown, ids = seenIds, laterTurnins = laterTurnins }, open
+	c[ck], c[ok] = { accepts = accepts, pres = pres, unknown = unknown, ids = base and seenIds, laterTurnins = laterTurnins, gates = gates }, open
 	return c[ck]
 end
 
@@ -695,37 +703,88 @@ local function layoutOf(g)
 end
 
 -- "Prerequisites" (behavior.chainOnly): going back to a leveling guide
--- that leads to one open in another tab (a fresh start's "Open <guide>", a
--- character out-levelling a zone in a dungeon), the guide keeps only what the
+-- that leads to one open in another tab, the guide keeps only what the
 -- guides after it need, grey or not: the prerequisites of their accepts that
 -- are not grey at the character's level (down the chain, this guide's own
 -- accepts included: a lead-in here to a quest here that opens one there), and
 -- the quests they hand in without taking them, with what those need. Each
 -- such quest maps to the accept or hand-in of the later guide it leads to.
--- Cached per guide and level beside chainNeeds. -> { [q] = goal }
+-- Only the character's own steps count. A future level requirement is
+-- expected in a later guide. A level window already passed is closed.
+function Own.professionMatches(goal)
+	if goal.profLine or goal.profName then
+		local C = Compat()
+		local q = goal.quest
+		if C.GetSkillRank and C.Supports("skill") and not (q and (C.IsOnQuest(q) or questDone(q))) then
+			local rank = goal.profLine and C.GetSkillRank(goal.profLine)
+			if not rank and goal.profName then rank = C.GetSkillRank(goal.profName) end
+			if (rank or 0) < (goal.profRank or 1) then return false end
+		end
+	end
+	return true
+end
+
+function Own.chainEligible(goal, gates)
+	if Own.questSkipped(goal.quest) or not Own.professionMatches(goal) then return false end
+	for _, p in ipairs(gates[goal] or NONE) do
+		if p.k == "rep" or p.k == "skill" or (p.k == "level" and (p.op == "<" or p.op == "<=")) then
+			if not Own.predicateHolds(p) then return false end
+		end
+	end
+	return not Own.cannotTake(goal.quest)
+end
+
+-- Keep one plan per steps table. Reuse it until the quest log, eligibility
+-- or route changes. A held quest needs its hand-in, never its own lead-ins.
+Own.chainRevision = 0
 function Own.chainOnlyNeeds(g, level)
 	local chain = Own.chainOf(g, true)
-	local c = chainNeedsCache[g.steps]
-	local key = "chainOnly:" .. level
-	local set = c[key]
-	if set then return set end
-	local l = layoutOf(g)
-	local open = {}
+	if chain.level == level and chain.revision == Own.chainRevision then return chain.needs end
+	local l, C = layoutOf(g), Compat()
+	local available, open, pres = {}, {}, {}
 	for _, goal in ipairs(chain.accepts) do
-		if not l.stepOf[goal] and not Own.greyOut(goal.qlvl, level) then open[#open + 1] = goal end
+		local q = goal.quest
+		if not questDone(q) and not C.IsOnQuest(q) and Own.chainEligible(goal, chain.gates) then
+			available[q] = goal
+			if not l.stepOf[goal] and not Own.greyOut(goal.qlvl, level) then open[#open + 1] = goal end
+		end
+	end
+	-- Every outstanding preAll, but only one pre. Prefer a quest already
+	-- held, then one this guide gives. A completed alternative settles it.
+	for q, goal in pairs(available) do
+		local list
+		for _, p in ipairs(goal.preAll or NONE) do
+			if not questDone(p) then
+				list = list or {}
+				list[#list + 1] = p
+			end
+		end
+		local pick
+		for _, p in ipairs(goal.pre or NONE) do
+			if questDone(p) then pick = nil break end
+			if C.IsOnQuest(p) then
+				pick = p
+			elseif available[p] and (not pick or (not C.IsOnQuest(pick) and not l.accepts[pick] and l.accepts[p])) then
+				pick = p
+			end
+		end
+		if pick then
+			list = list or {}
+			list[#list + 1] = pick
+		end
+		if list then pres[q] = { list } end
 	end
 	local carried = {}
 	for _, goal in ipairs(chain.laterTurnins) do
-		if l.accepts[goal.quest] then
-			carried[#carried + 1] = goal
+		local q = goal.quest
+		if l.accepts[q] and not questDone(q) and Own.chainEligible(goal, chain.gates) then
+			carried[q] = goal
 			open[#open + 1] = goal
 		end
 	end
-	set = Own.needsFrom(chain.pres, open)
-	for _, goal in ipairs(carried) do
-		if set[goal.quest] == nil then set[goal.quest] = goal end
-	end
-	c[key] = set
+	local set = Own.needsFrom(pres, open)
+	for q, goal in pairs(carried) do set[q] = set[q] or goal end
+	chain.level, chain.revision, chain.needs = level, Own.chainRevision, set
 	return set
 end
 
@@ -966,19 +1025,11 @@ local function goalApplies(goal)
 	if goal.t == "die" and not Own.deathskips() then return false end
 	-- A material's gather or Auction House goal applies while its item's way is theirs (Own.materialApplies).
 	if (goal.t == "auction" or goal.gather) and not Own.materialApplies(goal) then return false end
-	if goal.profLine or goal.profName then
-		local C = Compat()
-		local q = goal.quest
-		if C.GetSkillRank and C.Supports("skill") and not (q and (C.IsOnQuest(q) or questDone(q))) then
-			local rank = goal.profLine and C.GetSkillRank(goal.profLine)
-			if not rank and goal.profName then rank = C.GetSkillRank(goal.profName) end
-			if (rank or 0) < (goal.profRank or 1) then return false end
-		end
-	end
+	if not Own.professionMatches(goal) then return false end
 	if goal.quest and Own.chainOnlyLog(goal.quest) then return false end
 	local out = goal.quest and guide and Own.leftOut[guide.id]
 	local why = out and out[goal.quest]
-	if why and not questDone(goal.quest) then
+	if why and not Own.chainOnlyIn(guide) and not questDone(goal.quest) then
 		-- "log": a quest in the log, left out until it is ready to hand in;
 		-- true: one not taken, left out until the player takes it.
 		local C, q = Compat(), goal.quest
@@ -6214,7 +6265,7 @@ end
 function Own.questXp(q)
 	if type(GetQuestLogRewardXP) == "function" then
 		local ok, n = pcall(GetQuestLogRewardXP, q)
-		if ok and type(n) == "number" and n > 0 then return n end
+		if ok and not Compat().IsSecret(n) and type(n) == "number" and n > 0 then return n end
 	end
 	local Cx, Lv = ns.Codex, ns.Levels
 	local rec = Cx and Cx.IsLoaded and Cx.IsLoaded() and Cx.Quest and Cx.Quest(q)
@@ -7402,22 +7453,23 @@ end
 -- way: its places add at most DETOUR_SEC there and back to the route of the
 -- quests kept (Own.detours), worked out again as quests join it, and every
 -- prerequisite it lacks is kept too. Not grey, not done, not ready to hand in
--- (one ready to hand in stays anyway, Own.chainOnlyLog). Worked out once per
--- guide and level until the guide is placed again or the setting changes,
--- so a quest kept stays kept as the chain's quests are done.
+-- (one ready to hand in stays anyway, Own.chainOnlyLog). Recomputed when the plan, level,
+-- character eligibility or quest log changes.
 -- -> near ({ [q] = { near = true, quest, xp, secs } }), why ({ [q] = { xp,
 -- low = true (too little XP) | secs (the detour; nil: no place known) } }).
 -- Without the Codex: none, and nothing cached.
 Own.CHAIN_NEAR_SHARE = 0.5
-Own.chainNearCache = {} -- guideId -> { level, near, why }
+Own.chainNearCache = setmetatable({}, { __mode = "k" })
 function Own.chainOnlyNear(g, level)
-	local c = Own.chainNearCache[g.id]
-	if c and c.level == level then return c.near, c.why end
+	if ns.LiteMode() or ns.Get("lookup.enabled") == false then return NONE, NONE end
+	local needs = Own.chainOnlyNeeds(g, level)
+	local c = Own.chainNearCache[g.steps]
+	if c and c.needs == needs then return c.near, c.why end
 	-- Being worked out (Own.detours asks greyNeed): the quests kept so far.
 	if Own.chainNearBuilding then return Own.chainNearBuilding, NONE end
 	local Cx = ns.Codex
 	if not (Cx and Cx.Quest) then return NONE, NONE end
-	if not (Cx.IsLoaded and Cx.IsLoaded()) and not (ns.Get("lookup.enabled") and Cx.Load and Cx.Load()) then return NONE, NONE end
+	if not (Cx.IsLoaded and Cx.IsLoaded()) and not (ns.Get("lookup.enabled") and not Compat().InCombat() and Cx.Load and Cx.Load()) then return NONE, NONE end
 	local function codexXp(q, qlvl)
 		local rec = Cx.Quest(q)
 		if type(rec) ~= "table" or type(rec.xp) ~= "number" or rec.xp <= 0 then return nil end
@@ -7440,15 +7492,14 @@ function Own.chainOnlyNear(g, level)
 		if #xs >= 3 then break end
 	end
 	local near, why = {}, {}
-	c = { level = level, near = near, why = why }
-	Own.chainNearCache[g.id] = c
+	c = { needs = needs, near = near, why = why }
+	Own.chainNearCache[g.steps] = c
 	if #xs == 0 then return near, why end
 	table.sort(xs)
 	local least = xs[math.ceil(#xs / 2)] * Own.CHAIN_NEAR_SHARE
 	-- The candidates, and every other quest of g the chain does not keep
 	-- (judged with them, so none of them counts as the route's).
 	local C = Compat()
-	local needs = Own.chainOnlyNeeds(g, level)
 	local cand, pool = {}, {}
 	for _, step in ipairs(g.steps) do
 		if stepApplies(step) then
@@ -7515,7 +7566,7 @@ function Own.chainOnlyNear(g, level)
 	end)
 	Own.chainNearBuilding = nil
 	if not ok then
-		Own.chainNearCache[g.id] = nil
+		Own.chainNearCache[g.steps] = nil
 		error(err, 0)
 	end
 	return near, why
@@ -7791,7 +7842,7 @@ local function place()
 	local sk = skippedFor(guide.id)
 	local catchUp = ns.Get("behavior.skipGrey") and not Own.everyStep(guide)
 	Own.leftOut[guide.id], Own.leftOutWhy[guide.id] = nil, nil
-	Own.chainNearCache[guide.id] = nil
+	Own.chainNearCache[guide.steps] = nil
 	local addedAll = ns.CharState().added
 	local added = type(addedAll) == "table" and addedAll[guide.id] or nil
 	local fromTab = logReady and Own.logPlaced[guide.id]
@@ -10827,11 +10878,12 @@ end
 -- Whether a guide after guide g (Own.chainOf: `next`, every route choice) is
 -- open in a tab (Own.chainOnlyIn). The loaded tab's guide is the live one.
 function Own.behindTab(g)
-	local ids = Own.chainOf(g).ids
+	if #tabs < 2 then return false end
+	local ids = Own.chainOf(g, true).ids
 	for i = 1, #tabs do
 		local t = tabs[i]
 		local id = (t == loaded and guide or t.guide).id
-		if id ~= g.id and ids[id] then return true end
+		if id ~= g.id and ids[id] and Guides.GuideMatches(t.guide, player) then return true end
 	end
 	return false
 end
@@ -18338,9 +18390,9 @@ end
 -- from an earlier guide (Own.hiddenAt). Never a step or goal for another class or race
 -- (`only`), a dungeon run not taken (Own.dungeonHidden), a quest done, or a
 -- goal with no reason the engine knows. -> { { quest, title, kind ("catchup" |
--- "grey" | "pre" | "closed" | "level" | "skipped" | "when"), text, fix = nil |
+-- "grey" | "chainOnly" | "pre" | "closed" | "level" | "skipped" | "when"), text, fix = nil |
 -- { kind = "chain", quest } (Lookup's guide to the quest through what it
--- needs) | { kind = "skipGrey" } (turn the setting off) |
+-- needs) | { kind = "skipGrey" | "chainOnly" } (turn the setting off) |
 -- { kind = "unskip", quest[, guide, step[, goal]] } (undo the root's skip,
 -- #4505, with guide and indices for a skip saved in this guide), step }, ... }.
 -- Kept per step for the evaluation (the window asks it on every refill).
@@ -18387,7 +18439,7 @@ function Engine.LeftOutHere(i, alone)
 		if when then return add(s, goal, "when", when) end
 		local lo = Own.leftOut[guide.id]
 		local w = lo and lo[q]
-		if w and ((w == "log" and not C.IsQuestReadyForTurnIn(q)) or (w ~= "log" and not C.IsOnQuest(q))) then
+		if w and not Own.chainOnlyIn(guide) and ((w == "log" and not C.IsQuestReadyForTurnIn(q)) or (w ~= "log" and not C.IsOnQuest(q))) then
 			local y = (Own.leftOutWhy[guide.id] or NONE)[q] or NONE
 			return add(s, goal, "catchup", L["Pays %d%% XP at your level and is out of the way (Skip grey quests)"]:format(y.share and math.floor(y.share * 100 + 0.5) or share(goal.qlvl)), { kind = "skipGrey" })
 		end
@@ -24200,6 +24252,7 @@ function Engine.SkipQuest(questID, on, ownUndo)
 	local st = ns.CharState()
 	if type(st.skippedQuests) ~= "table" then st.skippedQuests = {} end
 	st.skippedQuests[questID] = on ~= false or nil
+	Own.chainRevision = Own.chainRevision + 1
 	if not next(st.skippedQuests) then st.skippedQuests = nil end
 	refreshPlayer()
 	placing = nil
@@ -24992,8 +25045,12 @@ ns.On("SETTING_CHANGED", function(path)
 	-- Turned off, every quest the catch-up left out is back at once (the guide
 	-- window's "Turn off" under "left out here", Engine.LeftOutHere).
 	if path == "behavior.skipGrey" and not ns.Get("behavior.skipGrey") then Own.leftOut, Own.leftOutWhy = {}, {} end
-	if path == "behavior.chainOnly" then Own.chainNearCache = {} end
-	if path == "behavior.groupQuests" or path == "behavior.deathskips" or path == "behavior.skipGrey" or path == "behavior.chainOnly" then requestUpdate() end
+	if path == "behavior.chainOnly" or path == "lookup.enabled" or path == "ui.mode" or path == "" then
+		Own.chainRevision = Own.chainRevision + 1
+		requestUpdate()
+		return
+	end
+	if path == "behavior.groupQuests" or path == "behavior.deathskips" or path == "behavior.skipGrey" then requestUpdate() end
 end)
 
 -- A quest that left the log while the window asks (Engine.LostQuestion) is
@@ -25998,30 +26055,37 @@ end
 -- quests that follow on from Redridge's). Accepting or handing in a quest on
 -- the way to one of them, in any guide, plans that tab again (Own.replan)
 -- once the quest log shows it, so the chain is back without reopening it.
--- Own.leadinsSeen: the quests accepted or handed in since the last log update.
+-- Own.leadinsSeen: quests taken, handed in or abandoned since the last log update.
 Own.leadinsSeen = {}
 function Own.leadsTo(g, seen)
+	if not Own.leveling(g) then return false end
+	-- An abandon can restore a hidden chain even after the last hidden
+	-- quest came back. Check the original steps, not every future guide.
 	local hidden = g.hidden
-	if type(hidden) ~= "table" or next(hidden) == nil then return false end
-	local pres = Own.chainOf(g.base or g, true).pres
-	local visited, queue, head = {}, {}, 1
-	for q, h in pairs(hidden) do
-		if seen[q] or (h.need and seen[h.need]) then return true end
-		queue[#queue + 1] = q
+	if not (hidden and next(hidden)) then
+		local abandoned = false
+		for q, event in pairs(seen) do
+			if event == "QUEST_REMOVED" and not questDone(q) then abandoned = true break end
+		end
+		if not abandoned then return false end
 	end
-	while queue[head] do
-		local q = queue[head]
-		head = head + 1
-		for _, list in ipairs(pres[q] or NONE) do
-			for _, p in ipairs(list) do
-				if seen[p] then return true end
-				if not visited[p] then
-					visited[p] = true
-					queue[#queue + 1] = p
-				end
+	for q, h in pairs(hidden or NONE) do
+		if seen[q] or (h.need and seen[h.need]) then return true end
+	end
+	local l = layoutOf(g.base or g)
+	-- layout.needs only records mandatory links. Include the alternatives
+	-- here too, since taking or abandoning any of them can change the plan.
+	if not l.external then
+		local external = {}
+		for _, list in pairs(l.accepts) do
+			for _, a in ipairs(list) do
+				for _, p in ipairs(a.goal.pre or NONE) do if not l.accepts[p] then external[p] = true end end
+				for _, p in ipairs(a.goal.preAll or NONE) do if not l.accepts[p] then external[p] = true end end
 			end
 		end
+		l.external = external
 	end
+	for q in pairs(seen) do if l.external[q] then return true end end
 	return false
 end
 
@@ -26037,15 +26101,18 @@ function Own.replanLeadins()
 	for _, id in ipairs(ids) do Own.replan(id) end
 end
 
-for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN" }) do
+for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_REMOVED" }) do
 	ns.RegisterEvent(event, function(_, a, b)
-		local q = event == "QUEST_ACCEPTED" and type(b) == "number" and b or a
-		if type(q) == "number" then Own.leadinsSeen[q] = true end
+		local q = Compat().Readable(a)
+		if event == "QUEST_ACCEPTED" and type(b) == "number" then q = Compat().Readable(b) end
+		if type(q) ~= "number" then return end
+		Own.chainRevision = Own.chainRevision + 1
+		Own.leadinsSeen[q] = event
 	end)
 end
-ns.RegisterEvent("QUEST_LOG_UPDATE", function()
-	if ns.IsLoggedIn() and logReady then Own.replanLeadins() end
-end)
+for _, event in ipairs({ "SKILL_LINES_CHANGED", "CHAT_MSG_SKILL", "UPDATE_FACTION" }) do
+	ns.RegisterEvent(event, function() Own.chainRevision = Own.chainRevision + 1 end)
+end
 
 -- Guide `id` takes `steps` in place and for the session (Polestar.API.
 -- ReplaceSteps, Core/API.lua; the registry's part is Guides.ReplaceSteps).
@@ -26123,6 +26190,7 @@ ns.RegisterEvent("QUEST_LOG_UPDATE", function()
 	Own.requestTickUpdate("log")
 	if not ns.IsLoggedIn() then return end
 	if next(Own.reworkedTabs) ~= nil then Own.followReworked() end
+	Own.replanLeadins()
 	if not Own.feedSwept then
 		Own.feedSwept = true
 		Own.feedTabs()
