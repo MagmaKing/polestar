@@ -424,6 +424,44 @@ fn skip_grey_does_not_override_a_required_lead_in_or_carried_hand_in() {
 }
 
 #[test]
+fn prerequisites_respect_quests_skipped_earlier_until_taken() {
+	let setup = format!(
+		r#"PolestarCharDB.earlier["test/early"] = {{ [301] = true, [304] = true }}
+{BEHIND}"#
+	);
+	let report = r#"
+local before = E.Applies(1, 1)
+assert(E.DismissEarlier(301))
+Polestar.Set("behavior.skipGrey", false); flush()
+local dismissed, skipped = E.Applies(1, 1), E.Applies(4, 1)
+assert(E.TakeEarlier(304))
+emit({ before = before, dismissed = dismissed, skipped = skipped, taken = E.Applies(4, 1) })
+"#;
+	let out = run_with(GUIDES, true, &setup, report);
+	assert_eq!(out, serde_json::json!({ "before": false, "dismissed": false, "skipped": false, "taken": true }));
+}
+
+#[test]
+fn a_progress_snapshot_does_not_build_a_cold_prerequisite_plan() {
+	let report = r#"
+local own
+for i = 1, 30 do
+	local key, value = debug.getupvalue(E.GetProgressSnapshot, i)
+	if key == "Own" then own = value; break end
+end
+local calls, quest = 0, Polestar.Codex.Quest
+Polestar.Codex.Quest = function(q) calls = calls + 1; return quest(q) end
+own.chainNearCache[E.GetGuide().steps] = nil
+local snapshot = E.GetProgressSnapshot()
+local before = calls
+local nearby = E.Applies(3, 1)
+emit({ stop = snapshot.upcomingStop, before = before, rebuilt = calls > 0, nearby = nearby })
+"#;
+	let out = run_with(NEAR_GUIDES, true, &(CODEX.to_owned() + BEHIND), report);
+	assert_eq!(out, serde_json::json!({ "stop": "unavailable", "before": 0, "rebuilt": true, "nearby": true }));
+}
+
+#[test]
 fn reading_cached_prerequisites_allocates_nothing() {
 	let out = run_with(
 		NEAR_GUIDES,

@@ -97,6 +97,11 @@ L["Reset everything: clear every tick and skip for the current guide, also those
 -- L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = ""
 -- L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = ""
 -- L["Free mode: Your quests"] = ""
+L["Usage: /polestar toggle <setting> or /polestar set <setting> [on/off]. Use a switch key from /polestar report. Change switches out of combat."] = "Kullanım: /polestar toggle <ayar> veya /polestar set <ayar> [on/off]. /polestar report içinde listelenen bir açma kapama ayarının anahtarını kullan. Yalnızca çatışma dışında değiştirebilirsin."
+L["No setting '%s'."] = "“%s” adlı bir ayar yok."
+L["%s is not a switch: set it in the settings window."] = "“%s” açılıp kapatılamaz. Değeri ayarlar penceresinde değiştir."
+L["<setting> Switch a setting on or off by key outside combat."] = "<ayar> Çatışma dışında anahtarını kullanarak bir ayarı aç veya kapat."
+L["<setting> [on/off] Show a switch or change it outside combat."] = "<ayar> [on/off] Ayarın durumunu göster veya çatışma dışında değiştir."
 
 -- Core/Engine.lua
 L["Quest"] = "Görev"
@@ -318,6 +323,14 @@ L["%s, %s or %d more"] = "%s, %s veya %d tane daha"
 -- L["Only if you do not pick %s"] = ""
 -- L["Only if you pick %s"] = ""
 -- L["Handed in at one talk, never in your quest log: you carry what it asks for."] = ""
+L["Reach PvP rank"] = "Şu PvP rütbesine ulaş"
+L["Optional, not handed in"] = "İsteğe bağlı, teslim edilmedi"
+L["Optional, still open: %s"] = "İsteğe bağlı, tamamlanmadı: %s"
+L["Optional, still open"] = "İsteğe bağlı, tamamlanmadı"
+-- L["Only in a party of fewer than %d players, or none"] = ""
+-- L["Only while you are not in a party"] = ""
+-- L["Only in a party of %d or more players"] = ""
+-- L["Only in a party"] = ""
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Polestar %s veya daha yeni bir sürüm gerekir."
@@ -495,6 +508,7 @@ L["Chain: this part finished"] = "Zincir: bu kısım bitti"
 -- L["In Dun Garok, use the Case of Fallrook Varietal by the fire on the lowest floor. Pick up the Sack of Homebrew Hops between the stairs and take it back to Brewmeister Bilger."] = ""
 -- L["Kill Maddened Rotclaws (25-26) in the Green Belt and the hills north of it for the Malignant Rotclaw Flesh. Use the Malignant Rotclaw Flesh at Carnage's lair on the hill north of the Dragonmaw Gates: Carnage comes out to it. Kill Carnage (level 30, elite) for Carnage's Head."] = ""
 -- L["Throw the Depleted Crystal Heart into an Unstable Mana Rift: the Nascent Pylon Protector that comes out of it is the one to kill. There is nothing to patrol for."] = ""
+-- L["Click the Corrupted Tree to summon Sunderbark. Kill him and plant the seed in his remains."] = ""
 
 -- Lookup/Sources.lua
 L["Reputation"] = "İtibar"
@@ -859,6 +873,7 @@ L["You have %s."] = "Sende %s var."
 L["Take me there"] = "Beni oraya götür"
 L["Riding trainer"] = "Binicilik eğitmeni"
 L["Right-click to bring this quest back"] = "Bu görevi geri getirmek için sağ tıkla"
+L["Right-click to show on map"] = "Haritada göstermek için sağ tıkla"
 L["Right-click to tick it done or skip this quest"] = "Bitti olarak işaretlemek ya da bu görevi atlamak için sağ tıkla"
 L["Skip this quest"] = "Bu görevi atla"
 L["This quest and the ones that follow from it are skipped, in every guide. Right-click it again to bring it back."] = "Bu görev ve ondan devam eden görevler her rehberde atlanır. Geri getirmek için yeniden sağ tıkla."
@@ -978,12 +993,17 @@ L["No guide of your route takes, works or hands these in. Click to see them and 
 L["Click to see its quests in Dungeons"] = "Zindanlar sayfasında görevlerini görmek için tıkla"
 L["Click to open it in Dungeons"] = "Zindanlar sayfasında açmak için tıkla"
 L["Click for a guide to it, through what it needs first"] = "Önce gerekenleri de yaptıran, oraya giden bir rehber için tıkla"
+L["You were further on in this guide when you started, so the route passed it."] = "Bu rehbere başladığında bu görevi çoktan geçtiğin için görev atlandı."
+L["Click to take it back into the route, × to dismiss it"] = "Rotaya geri eklemek için tıkla, listeden kaldırmak için × simgesine tıkla"
 L["Brings back the quests it leaves out. Settings, Automation turns it on again."] = "Dışarıda bıraktığı görevleri geri getirir. Ayarlar, Otomasyon'dan yeniden açabilirsin."
 L["Click to see them, each with an Abandon button"] = "Her birini yanında bir İptal et düğmesiyle görmek için tıkla"
 L["Too far below the next quests: the guide has you grind to the level they need. Or do what's around you first."] = "Sonraki görevlerin çok altındasın: rehber gereken seviyeye kadar sana yaratık kestirir. Ya da önce çevrendekileri yap."
 L["Click to see its step"] = "Adımını görmek için tıkla"
 L["You're %d: the quests after this are level %s"] = "%d. seviyedesin: bundan sonraki görevler %s. seviye"
 L["Worth doing near here: %s"] = "Buralarda yapmaya değer: %s"
+L["1 quest you skipped earlier"] = "Daha önce atladığın 1 görev"
+L["%d quests you skipped earlier"] = "Daha önce atladığın %d görev"
+L["Skipped earlier"] = "Daha önce atlananlar"
 L["%d left out here"] = "Burada %d tanesi dışarıda bırakıldı"
 L["Left out here"] = "Burada dışarıda bırakıldı"
 L["Prerequisites"] = "Ön koşullar"
@@ -992,6 +1012,7 @@ L["Turn off Skip grey quests"] = "Gri görevleri atla seçeneğini kapat"
 L["This guide stays open in its tab and picks up by itself at that level."] = "Bu rehber sekmesinde açık kalır ve o seviyede kendiliğinden devam eder."
 L["Click to switch to its tab"] = "Sekmesine geçmek için tıkla"
 L["Click to open it in a new tab"] = "Yeni sekmede açmak için tıkla"
+L["Leaves it out of the route and off this list."] = "Görevi bu listeden kaldırır ve rotanın dışında bırakır."
 L["Hides this line until more quests are off your route."] = "Rotanın dışında kalan görevler artana kadar bu satırı gizler."
 L["Level with %s meanwhile: this guide picks up at level %d"] = "Bu arada %s ile seviye atla: bu rehber %d. seviyede devam eder"
 L["%s is done."] = "%s bitti."
@@ -1024,6 +1045,14 @@ L["You skipped its objectives, and they are still open: finish them first, or sk
 -- L["Find a group for %s"] = ""
 -- L["Find a group in WoW"] = ""
 -- L["Progress includes skipped steps and steps completed out of order."] = ""
+L["%d RP"] = "%d RP"
+L["%d/%d RP (%d remaining)"] = "%d/%d RP (%d kaldı)"
+L["Rank Points"] = "Rütbe puanı"
+L["Total Rank Points"] = "Toplam rütbe puanı"
+L["Weekly rank ceiling"] = "Haftalık en yüksek rütbe"
+L["Weekly cap"] = "Haftalık sınır"
+L["Reached"] = "Ulaşıldı"
+L["Not reached"] = "Ulaşılmadı"
 
 -- UI/Lookup.lua
 L["Both factions"] = "Her iki taraf"
@@ -1262,6 +1291,8 @@ L["Paired guides"] = "Eşleştirilmiş rehberler"
 -- L["Community"] = ""
 -- L["Community pack: %s"] = ""
 -- L["Community guide pack — not an official Polestar route. Report guide issues to its author."] = ""
+L["%d/%d RP"] = "%d/%d RP"
+-- L["Go to %s with a group."] = ""
 
 -- UI/Welcome.lua
 L["level %d %s"] = "%d. seviye %s"
@@ -2385,6 +2416,10 @@ L["Shows XP from completed quests you can turn in on the game's XP bar and in it
 -- L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."] = ""
 -- L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."] = ""
 -- L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."] = ""
+L["Keep in dungeons"] = "Zindanlarda göster"
+L["When the guide hides automatically in a dungeon, the bag button still shows if your bags are nearly full."] = "Zindanda rehber otomatik olarak gizlense bile çantaların neredeyse doluysa çanta düğmesi görünür."
+L["Warn when supplies run low"] = "Malzemeler azalınca uyar"
+L["Away from merchants, warns once in chat when a supply falls to 25% of its target or less. Refill above 25% to get another warning."] = "Satıcıdan uzaktayken bir malzeme hedef miktarın %25’ine veya altına düştüğünde sohbette bir kez uyarı alırsın. Yeniden uyarı almak için miktarı %25’in üzerine çıkar."
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Görülenler"
@@ -2753,6 +2788,8 @@ L["Use Forever Leveling BiS when installed"] = "Kuruluysa Forever Leveling BiS'i
 -- L["Under a turn-in step, name the reward to take: an upgrade from ForeverLevelingBiS when installed, else the one that sells for the most. The marks on the game's reward panel are under Quest rewards."] = ""
 -- L["With ForeverLevelingBiS installed, say on a quest reward's tooltip whether it is the upgrade to take."] = ""
 -- L["ForeverLevelingBiS is detected. Full gear comparisons are unavailable. Quest rewards can still be ranked by sell price."] = ""
+L["Wish list quests in Free mode"] = "Serbest modda istek listesi görevleri"
+L["Free mode leads you to quests for items on your Forever Leveling BiS wish lists, starting with any prerequisites. Requires version 1.16.1 or later. Reward choices stay the same."] = "Serbest mod, önce gereken ön görevlerden başlayarak seni Forever Leveling BiS istek listelerindeki eşyaları veren görevlere yönlendirir. 1.16.1 veya daha yeni bir sürüm gerekir. Ödül seçimi değişmez."
 
 -- The smaller files (Complete and the report texts stay English)
 L["Enter"] = "Gir"
@@ -2988,6 +3025,8 @@ L["Locks the arrow and action buttons in place. Shift-drag still moves them."] =
 L["Turn it back on from the minimap button or /polestar arrow."] = "Mini harita düğmesinden ya da /polestar arrow ile yeniden aç."
 L["Arrow settings"] = "Ok ayarları"
 L["travel button: Hearth"] = "yolculuk düğmesi: Hearth"
+L["Point arrow at end goal"] = "Oku hedefe yönelt"
+L["On open ground, point straight at the goal or the next travel stop. Keep the route on the map and the ground."] = "Açık alanda ok doğrudan hedefi veya bir sonraki durağı gösterir. Rota haritada ve yerde görünmeye devam eder."
 
 -- Nav/Alerts.lua
 L["Tram to %s"] = "%s yönüne giden tram"
@@ -3510,10 +3549,10 @@ L["The Black Tome lies on a table up the stairs behind Archmage Arugal."] = "Bla
 -- L["Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. Alliance characters can enter through the sewer pipe in Cantrips & Crows without a key, or use the sewer grate while holding their Heart of Disruption key."] = ""
 -- L["Grants access to the Vord'anaar Prison within Barrow Deeps."] = ""
 -- L["Drops from creatures inside %s."] = ""
+-- L["Lower %s"] = ""
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Yol göstermeyi Shortest Path Forever'a bırak"
-L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."] = "Her hedefe Shortest Path Forever'ın oku, rotası ve yolculuğu götürür. Polestar'ın oku, rota çizgileri, yolculuk adımları, yolculuk düğmesi, ulaşım uyarıları, harita tıklamaları ve /way devre dışı kalır; rehber penceresi ve harita işaretleri kalır. Kapalıyken: Polestar yol gösterir ve yalnızca Shortest Path Forever'da başlattığın bir yolculuk sürerken kenara çekilir."
 
 -- Theme/Theme.lua
 L["Halo"] = "Halo"
@@ -3593,6 +3632,7 @@ L["Removed imported guide %s."] = "İçe aktarılmış %s rehberi kaldırıldı.
 L["No imported guide with id %s."] = "%s ID'li içe aktarılmış bir rehber yok."
 L["Its guide has %d entries in %s; an import string holds %d there at most."] = "Metindeki rehberde %d kayıt var (%s içinde); bir içe aktarma metni orada en fazla %d kayıt alır."
 L["Open Settings, Community guides, Import a guide; import clear / import delete <id>: remove imports"] = "Ayarlar, Topluluk rehberleri, Rehber içe aktar bölümünü aç; import clear / import delete <id>: içe aktarılanları kaldır"
+L["A looping import needs at least two plain waypoint steps, with one fixed waypoint per step and no onward guide."] = "Döngü hâlinde içe aktarılan bir rotada her biri tek bir sabit yol noktası içeren en az iki basit adım olmalı ve rota başka bir rehbere bağlanmamalıdır."
 
 -- UI/Import.lua
 L["by %s"] = "%s tarafından"
@@ -3858,6 +3898,7 @@ L["Characters is turned off. Turn it on under Settings > Discovery > Lookup."] =
 -- L["Sort: %s"] = ""
 
 -- QoL/Keep.lua
+L["Searching all guides..."] = "Tüm rehberler aranıyor..."
 L["Used in guides:"] = "Rehberlerde kullanılıyor:"
 L["Don't sell, used in guides:"] = "Satma, rehberlerde kullanılıyor:"
 L["%s: step %d (%s)"] = "%s: adım %d (%s)"
@@ -3901,6 +3942,7 @@ L["Nothing to restock. Set amounts on the settings page, or: /polestar restock <
 L["Usage: /polestar restock [drink|food|ammo|<item>] <amount>"] = "Kullanım: /polestar restock [drink|food|ammo|<eşya>] <miktar>"
 L["Restock: %s forgotten"] = "Stok yenileme: %s unutuldu"
 L["Amounts to restock at merchants: drink, food, ammo or an item"] = "Satıcılarda tamamlanacak miktarlar: içecek, yiyecek, cephane ya da bir eşya"
+L["%s low: %d of %d. Restock at a merchant."] = "%s azalıyor: %d / %d. Bir satıcıdan takviye yap."
 
 -- QoL/Flight.lua
 L["Not enough money to fly to %s: it costs %s."] = "%s uçuşu için yeterli paran yok: ücreti %s."
@@ -3911,6 +3953,8 @@ L["%s (your corpse is inside)"] = "%s (cesedin içeride)"
 L["the dungeon"] = "zindan"
 L["Your corpse is inside %s: run back in through its entrance."] = "Cesedin %s içinde: girişinden içeri geri koş."
 -- L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = ""
+L["You can resurrect here"] = "Burada dirilebilirsin"
+L["You can resurrect here."] = "Burada dirilebilirsin."
 
 -- UI/QuestRoom.lua
 L["The route passed its hand-in"] = "Rota bu görevin teslim yerini geçti"
@@ -4193,7 +4237,7 @@ L["18 new looks and matching 3D arrows. Click any card to wear it now, or browse
 L["Existing Polestar, Halo, and Hearth setups upgrade smoothly to Celestial, Halo, and Folio."] = "Mevcut Polestar, Halo ve Hearth kurulumları sorunsuzca Celestial, Halo ve Folio görünümlerine geçer."
 -- L["3D walking routes"] = ""
 -- L["The arrow follows caves under hills, leads you through doors and finds a way back up after a drop."] = ""
--- L["Each zone has its own channel. If one is blocked, Group Finder tries another."] = ""
+L["Each zone has its own channel. If one is blocked, Group Finder tries another."] = "Her bölgenin kendi kanalı var. Biri engelliyse Grup Bulucu başka bir kanal dener."
 -- L["Tabs stay visible with one guide open. Drag anywhere on the window to move it."] = ""
 -- L["Turn on All objectives to see every goal you can work on now in one bar."] = ""
 -- L["Polestar does less work when you loot items, gain skill points or zoom the map."] = ""
@@ -5161,6 +5205,7 @@ L["Grid"] = "Izgara"
 L["Lines to line frames up on; a dragged frame lands on them."] = "Çerçeveleri hizalamak için çizgiler; sürüklenen çerçeve bunlara oturur."
 L["Snap"] = "Yapışma"
 L["Frames line up with the screen's centre and with each other's edges as you drag."] = "Sürüklerken çerçeveler ekranın ortasına ve birbirlerinin kenarlarına hizalanır."
+L["Move frames could not load. Check that Polestar_Movers is installed and enabled."] = "Çerçeve taşıma yüklenemedi. Polestar_Movers eklentisinin yüklü ve etkin olduğundan emin ol."
 L["You can't move frames in combat."] = "Savaşta çerçeveleri taşıyamazsın."
 L["Move Polestar's frames (again to lock them)"] = "Polestar'ın çerçevelerini taşı (kilitlemek için tekrar tıkla)"
 L["Lock Polestar's frames in place"] = "Polestar'ın çerçevelerini yerlerine kilitle"
@@ -5213,6 +5258,7 @@ L["Reset everything"] = "Her şeyi sıfırla"
 L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = "Bu rehberdeki tüm işaretleri, atlanan adımları ve kayıtlı adımı temizler, son görev ilerlemenden öncekiler de dahil. Rehber, alabileceğin ilk görevden başlar."
 -- L["Super compact"] = ""
 L["Both modes"] = "Her iki mod"
+L["Continue route"] = "Rotaya devam et"
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "Görev verenleriyle konuştuğunda rehberin görevlerini kabul eder."
@@ -5238,6 +5284,9 @@ L["Getting around"] = "Gezinme"
 L["Hearth and travel"] = "Hearthstone ve yolculuk"
 -- L["Follow the game's waypoint"] = ""
 -- L["Follow the game's waypoint, whether you set it with Ctrl-click on the world map or another addon sets it. Clear it to return to the guide. With map clicks enabled, Ctrl-click the minimap for a temporary destination."] = ""
+L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay."] = "Her hedefe Shortest Path Forever'ın oku, rotası ve yolculuğu götürür. Polestar'ın oku, rota çizgileri, yolculuk adımları, yolculuk düğmesi, ulaşım uyarıları, harita tıklamaları ve /way devre dışı kalır; rehber penceresi ve harita işaretleri kalır."
+L["Step aside for Shortest Path Forever journeys"] = "Shortest Path Forever yolculuklarında kenara çekil"
+L["Hide Polestar's arrow, route lines and travel guidance during Shortest Path Forever journeys. Turn this off to see both arrows. Polestar still steps aside during corpse runs guided by Shortest Path Forever."] = "Shortest Path Forever yolculuklarında Polestar'ın okunu, rota çizgilerini ve yol tariflerini gizler. İki oku da görmek için bu seçeneği kapat. Shortest Path Forever seni cesedine yönlendirirken Polestar yine kenara çekilir."
 
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "Nadir yaratıklar, yolculuk ve bölgeler"
@@ -5713,6 +5762,9 @@ L["in your party too"] = "grubunda da var"
 L["waits for a group"] = "grup bekliyor"
 L["Free mode settings"] = "Serbest mod ayarları"
 -- L["In your bank"] = ""
+L["For your wish list: %s, from %s"] = "İstek listen için: %s (görev: %s)"
+L["Pick up"] = "Kabul et"
+L["Pick up: %s"] = "Kabul et: %s"
 
 -- Page.lua
 L["Hand in finished quests"] = "Biten görevleri teslim et"
@@ -5766,6 +5818,8 @@ L["Tip padding"] = "İpucu iç boşluğu"
 L["Out of compact mode: the room round the tip's text."] = "Kompakt mod dışında: ipucu metninin çevresindeki boşluk."
 L["XP row height"] = "XP satırı yüksekliği"
 L["Out of compact mode: the XP row's height."] = "Kompakt mod dışında: XP satırının yüksekliği."
+L["Current step"] = "Geçerli adım"
+L["In %d steps"] = "%d adım sonra"
 
 -- Hero.lua
 L["Activate Free mode"] = "Serbest modu etkinleştir"
@@ -6126,6 +6180,11 @@ L["Within reach (%d)"] = "Yakında (%d)"
 L["Show full route (%d)"] = "Tüm rotayı göster (%d)"
 L["Upgrades within reach (%d)"] = "Yakındaki yükseltmeler (%d)"
 L["Upgrades on your route (%d)"] = "Rotandaki yükseltmeler (%d)"
+L["No upgrades you can wear now in this part of your route."] = "Rotanın bu bölümünde şu an giyebileceğin bir yükseltme yok."
+L["Show all required levels"] = "Tüm seviyeleri göster"
+L["Only upgrades I can wear now"] = "Yalnızca şu an giyebileceğim yükseltmeler"
+L["Within reach"] = "Yakında"
+L["Show full route"] = "Tüm rotayı göster"
 
 -- Nav/GoTo.lua
 L["Mail"] = "Posta"
@@ -6206,12 +6265,14 @@ L["General (zone)"] = "General (bölge)"
 L["Looking for group"] = "LookingForGroup"
 L["Say"] = "Say"
 L["Yell"] = "Yell"
--- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
--- L["Same zone only"] = ""
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
--- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
--- L["Starts the search for the quest on your current step."] = ""
+L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "Grup bulucu: seninle aynı görevlerde olan Polestar kullanıcılarını tek tıkla bulup gruplar.\n\nAçık: arama yapabilirsin ve bulucu kanalına katılır. Kanal sohbetinden gizlidir ancak herkese açıktır: herkes katılabilir ve aramalarını (isim, seviye, sınıf, bölge ve görevler) okuyabilir.\nKapalı: hiçbir şey göndermez ve kimseye yanıt vermez.\n\nVarsayılan: açık.\n\nKomutlar: /polestar finder (panel), search, stop, announce, test (kanalı kontrol eder), debug."
+L["Same zone only"] = "Yalnızca aynı bölge"
+L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Aramandan sonra, bölgen içinde ve 350 yarda mesafede seninle ortak görevi olan bir oyuncuyla. İki oyuncuda da açık olmalıdır.\n\nOtomatik grupla açıkken, 350 yarda içinde olup olmadığını kontrol etmek için eşleşen oyuncuya konumun fısıldanır.\n\nAçık: bulucu tıklama olmadan onu davet eder veya davetini kabul eder.\nKapalı: listeden seçersin (Fısıltı, Davet Et).\n\nVarsayılan: kapalı."
+L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = "Yalnızca bulunduğun bölgedeki oyuncuları listele (otomatik grup her zaman senin bölgeni ve en fazla 350 yardayı gerektirir).\n\nAçık: diğer bölgelerdeki oyuncular listeden gizlenir.\nKapalı: diğer bölgelerdeki oyuncular elle davet için listede görünmeye devam eder.\n\nVarsayılan: açık."
+L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = "Başka bir oyuncu mevcut adımındaki bir görevi aradığında.\n\nAçık: bulucu tıklama olmadan gizli bir fısıltıyla (isim, seviye, sınıf, dil, grup boyutu ve ilerleme sayılarıyla ortak görevler; asla konumun değil) yanıt verir ve onun listesinde görünürsün.\nKapalı: yalnızca seninle aynı anda arama yapan oyuncularla karşılaşırsın.\n\nVarsayılan: açık."
+L["Starts the search for the quest on your current step."] = "Mevcut adımındaki görev için aramayı başlatır."
+L["Include group suggestions I click"] = "Seçtiğim grup görevi önerilerini dahil et"
+L["When the arrow points to a group quest you picked under While you're here, the finder opens nearby and Find a group includes that quest. Opening the panel sends nothing.\n\nThe group button on the suggestion always searches for that quest alone.\n\nDefault: on."] = "Ok, “Hazır buradayken” bölümünde seçtiğin bir grup görevini gösteriyorsa yaklaştığında bulucu açılır ve “Grup bul” bu görevi de aramaya dahil eder. Panel açıldığında hiçbir şey gönderilmez.\n\nÖnerideki grup düğmesi her zaman yalnızca o görev için arama yapar.\n\nVarsayılan: açık."
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "Polestar_Codex yüklü değil: yalnızca kasabalar ve ulaşım noktaları gösteriliyor."
@@ -6248,7 +6309,7 @@ L["%s: refused (%s)."] = "%s: reddedildi (%s)."
 L["%s: not available (%s)."] = "%s: kullanılamıyor (%s)."
 L["Search channel in use: %s."] = "Kullanılan arama kanalı: %s."
 L["No channel answered. Only whisper replies will work."] = "Hiçbir kanal yanıt vermedi. Yalnızca fısıltı yanıtları çalışacak."
--- L["all %d chat channels are full"] = ""
+L["all %d chat channels are full"] = "%d sohbet kanalının tamamı dolu"
 
 -- Comm.lua
 L["Searching is off inside an instance."] = "Instance içinde arama kapalı."
@@ -6373,7 +6434,7 @@ L["Routes, pathing, Dungeons and Attunements."] = "Rotalar, yol tarifi, Zindanla
 L["Dynamic Questing, Dungeons and Attunements"] = "Dinamik görev yapma, Zindanlar ve Attunement'lar"
 
 -- GroupFinder/Door.lua
--- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
+L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = "Grup Bulucu Lite Modunda kapalıdır. Tam Moda dönmek için /polestar full kullan."
 
 -- QoL/Rewards.lua
 -- L["Click: open Gear advice settings"] = ""
@@ -6397,28 +6458,37 @@ L["Dynamic Questing, Dungeons and Attunements"] = "Dinamik görev yapma, Zindanl
 -- L["%d kills · %d quests"] = ""
 
 -- GroupFinder/Comm.lua
--- L["Searching is paused while on a flight path."] = ""
--- L["That quest is not open in your quest log."] = ""
--- L["No quest to group for on your current step."] = ""
+L["Searching is paused while on a flight path."] = "Uçuş rotasındayken arama duraklatılır."
+L["That quest is not open in your quest log."] = "Bu görev görev günlüğünde açık değil."
+L["No quest to group for on your current step."] = "Mevcut adımında grup aranacak görev yok."
 
 -- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
--- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
--- L["Current step: %s"] = ""
--- L["No one found yet. Players who search for your current quest later show up here."] = ""
+L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = "Aramandan sonra, bölgen içinde ve 350 yarda mesafede seninle ortak bir görevi olan bir oyuncuyla eşleşir; ikisinde de açık olmalıdır. Otomatik grupla açıkken, 350 yarda içinde olup olmadığını kontrol etmek için eşleşen oyuncuya konumun fısıldanır."
+L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = "Yalnızca bulunduğun bölgedeki oyuncuları listele (otomatik grup her zaman senin bölgeni ve en fazla 350 yardayı gerektirir)."
+L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = "Diğer oyuncuların mevcut adımındaki görev aramalarına gizli bir fısıltıyla yanıt verir (isim, seviye, sınıf, dil, grup boyutu ve ortak görevler; asla konumun gönderilmez)."
+L["Current step: %s"] = "Mevcut adım: %s"
+L["No one found yet. Players who search for your current quest later show up here."] = "Henüz kimse bulunamadı. Daha sonra mevcut görevini arayan oyuncular burada görünür."
 
 -- UI/GuideOptions.lua
 -- L["Keybinds & Gamepad"] = ""
 -- L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."] = ""
+L["Questie tracker click"] = "Questie takipçisinde tıklama"
+L["Click a quest or objective in Questie's tracker to jump to its next step in your guide. If there is none, Free mode pins the quest first. Questie's own click still works."] = "Rehberde görevin bir sonraki adımına gitmek için Questie takipçisinde göreve veya bir hedefe tıkla. Böyle bir adım yoksa Serbest mod görevi en başa sabitler. Questie’nin kendi tıklama işlevi de çalışır."
+L["Left-click"] = "Sol tık"
+L["Ctrl+Left-click"] = "Ctrl+Sol tık"
+L["Alt+Left-click"] = "Alt+Sol tık"
 
 -- GroupFinder/UI/PartyBox.lua
--- L["not accepted"] = ""
+L["not accepted"] = "kabul edilmedi"
 
 -- GroupFinder/Channels.lua
--- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then try Find a group or Test again."] = ""
--- L["The game does not allow the group finder's channel %s for this character, so searches can't go out. Polestar can't lift this; whisper replies still work."] = ""
--- L["the game does not allow it"] = ""
+L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then try Find a group or Test again."] = "Grup Bulucu %s kanalına katılamadı. %d sohbet kanalının tümü dolu. Özel bir kanaldan ayrılıp Grup bul veya Test seçeneğini yeniden dene."
+L["The game does not allow the group finder's channel %s for this character, so searches can't go out. Polestar can't lift this; whisper replies still work."] = "Oyun bu karakterin %s Grup Bulucu kanalını kullanmasına izin vermediği için arama gönderilemiyor. Polestar bu kısıtlamayı kaldıramaz. Fısıltıyla yanıt vermeye devam edebilirsin."
+L["the game does not allow it"] = "oyun izin vermiyor"
+
+-- Wish.lua
+L["For your wish list: %s"] = "İstek listen için: %s"
+L["Wish list"] = "İstek listesi"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
@@ -6749,4 +6819,5 @@ L["Dynamic Questing, Dungeons and Attunements"] = "Dinamik görev yapma, Zindanl
 -- L["Feral"] = "Feral"
 -- L["The arrow's target, the stops of its travel route, the step's other goals, the areas their mobs and objects spawn in, and the route lines."] = "Okun hedefi, seyahat rotasının durakları, adımın diğer hedefleri, bunlara ait yaratıkların ve nesnelerin doğduğu alanlar ve rota çizgileri."
 -- L["Also in 0.5.0"] = "0.5.0 sürümündeki diğer yenilikler"
+-- L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."] = "Her hedefe Shortest Path Forever'ın oku, rotası ve yolculuğu götürür. Polestar'ın oku, rota çizgileri, yolculuk adımları, yolculuk düğmesi, ulaşım uyarıları, harita tıklamaları ve /way devre dışı kalır; rehber penceresi ve harita işaretleri kalır. Kapalıyken: Polestar yol gösterir ve yalnızca Shortest Path Forever'da başlattığın bir yolculuk sürerken kenara çekilir."
 -- L["The group finder could not join its channel %s. If a line above says why (a password, a ban), the finder can't search until that is lifted."] = "Grup bulucu %s kanalına katılamadı. Yukarıdaki bir satır nedenini söylüyorsa (şifre, yasaklama), bu kalkana kadar bulucu arama yapamaz."
