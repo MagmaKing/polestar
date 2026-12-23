@@ -17,6 +17,7 @@
 		"5094": { "x": 22.15, "y": 79.94, "source": "#7195, Faldir's Cove discovered at the reported position" }
 	},
 	"1423": {
+		"5062": { "x": 44.89, "y": 16.18, "outsideHitRect": true, "source": "#7278, client named Quel'Lithien Lodge at the reported position and discovered it there, west of the hit rect but inside the texture" },
 		"5073": { "x": 56.3, "y": 16.77, "outsideHitRect": true, "source": "#7277, client named Zul'Mashar at the reported position and discovered it there, west of the hit rect but inside the texture" }
 	},
 	"1440": {
