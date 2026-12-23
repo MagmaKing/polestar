@@ -343,6 +343,35 @@ emit({{ before = before, after = E.GetStepCount(), first = E.GetStepView(1).titl
 	assert_eq!(out["skipped"], json!({ "5": true }));
 }
 
+#[test]
+fn follow_blizzard_keeps_the_restored_pin_when_the_first_quest_log_replans_saved_tabs() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/Nav.xml"])],
+		saved: vec![("Polestar".to_string(), r#"PolestarCharDB = { schema = 1, tabs = { "test/07" }, activeTab = 1 }"#.to_string())],
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+FUR = {{ {NEAR} }}
+{GUIDES}
+local E, N = Polestar.Engine, Polestar.Nav
+local pin = {{ uiMapID = 1440, position = CreateVector2D(0.71, 0.64) }}
+function C_Map.GetUserWaypoint() return pin end
+function C_Map.ClearUserWaypoint() pin = nil; stub.fire("USER_WAYPOINT_UPDATED") end
+Polestar.Set("nav.followBlizzard", true)
+stub.login(); stub.advance(0.25)
+local target = N.GetTarget()
+assert(target and N.journey.IsBlizzardTarget(target))
+local before = E.GetStepCount()
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.25)
+emit({{ before, E.GetStepCount(), pin ~= nil, N.GetTarget() == target }})"#
+		),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!([5, 9, true, true]));
+}
+
 const MALIFAX_DONE: &str = "264, 421, 425, 428, 429, 430, 435, 437, 438, 439, 440, 443, 449, 460, 461, 477, 478, 479, 481, 482, 516, 743,
 	744, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 763, 764, 765, 766,
 	767, 771, 772, 773, 775, 780, 781, 819, 833, 843, 844, 845, 846, 848, 849, 850, 851, 852, 855, 858, 860, 861,
@@ -448,22 +477,22 @@ fn lines(v: &Value) -> Vec<String> {
 #[test]
 fn t_3033_unfinished_tusks_come_before_the_imported_gromgol_hand_in() {
 	let plan = |progress: i32| {
-		let mut setup = String::from("Polestar.Set('behavior.skipGrey', true); stub.world.moveTo(1434, 32.3, 27.8);");
+		let mut setup = String::from("Polestar.Set('behavior.skipGrey', true); stub.world.moveTo(1434, 35.6, 10.5); stub.world.complete({194});");
 		if progress >= 0 {
-			setup.push_str(&format!("stub.world.onQuest(581, {{9}}); stub.world.progress(581, 1, {progress});"));
+			setup.push_str(&format!("stub.world.onQuest(195, {{10}}); stub.world.progress(195, 1, {progress});"));
 		}
-		let out = shipped_with("Horde", "Orc", "WARRIOR", 40, "", "", "forever/horde/40-50/01-stranglethorn-vale", &setup);
+		let out = shipped_with("Alliance", "Human", "WARRIOR", 39, "", "", "forever/alliance/40-50/01-stranglethorn-vale", &setup);
 		lines(&out["feeders"])
 	};
-	for progress in [-1, 0, 4, 9] {
+	for progress in [-1, 0, 4, 10] {
 		let visits = plan(progress);
 		let at = |goal: &str| visits.iter().position(|line| line.split_whitespace().any(|word| word == goal));
-		let payment = at("turnin:581").expect("visit Nimboya");
-		assert!(payment <= at("accept:582").unwrap());
-		if progress < 9 {
-			assert!(at("collect:581").unwrap() < payment, "tusks before payment at {progress}/9: {visits:?}");
+		let payment = at("turnin:195").unwrap_or_else(|| panic!("visit Hemet at progress={progress}: {visits:?}"));
+		assert!(payment <= at("accept:196").unwrap());
+		if progress < 10 {
+			assert!(at("kill:195").unwrap() < payment, "raptors before hand-in at {progress}/10: {visits:?}");
 		}
-		assert_eq!(at("accept:581").is_some(), progress < 0);
+		assert_eq!(at("accept:195").is_some(), progress < 0);
 	}
 }
 

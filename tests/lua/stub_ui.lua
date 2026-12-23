@@ -9,7 +9,7 @@
 --   uistub.openTabs(list, a)  open { { id, step }, ... } as tabs, tab `a` active
 --   uistub.setStep(i), uistub.complete()
 --   uistub.goal(s, g)         the mutable goal table behind step s, goal g (active tab)
---   uistub.update()           fire STEP_UPDATED for the current step
+--   uistub.update()           fire STEP_UPDATED for the current step and run the next frame (the window updates then, #5789)
 --   uistub.guides             the sample guides, by id
 --   uistub.instance           the instance type the player is in ("party", "raid", ...); nil outside
 --   uistub.install({ noNav = true, noTabs = true })  leave Nav / the tabs API out
@@ -733,13 +733,15 @@ function Guides.Levels(g, faction) return uistub.realGuides.Levels(g, faction or
 -- Experimental guides and guides in Forever's new zones (the Forever mark): the real registry's rules.
 function Guides.IsExperimental(g) return uistub.realGuides.IsExperimental(g) end
 function Guides.InForeverZone(g) return uistub.realGuides.InForeverZone(g) end
--- The scenes' guides carry their steps: a look reads nothing in (Guides.Peek).
+-- The scenes' guides carry their steps: a look reads nothing in (Guides.Peek, Guides.ReadSteps).
 function Guides.Peek(id)
 	local g = Guides.Get(id)
 	return g and g.steps, false
 end
 function Guides.Unpeek() end
 function Guides.StepsDeferred() return false end
+function Guides.ReadSteps(g) return g.steps, false end
+function Guides.Pace(budget) return uistub.realGuides.Pace(budget) end
 
 local Nav = {}
 function Nav.SetTarget(map, x, y, label, f, stop, z)
@@ -748,6 +750,10 @@ function Nav.SetTarget(map, x, y, label, f, stop, z)
 	uistub.target = { map = map, x = x, y = y, label = label, f = f, stop = stop, z = z }
 	Polestar.Fire("WAYPOINT_CHANGED", uistub.target)
 	return uistub.target
+end
+function Nav.PointAtGoal(goal, label)
+	if not (goal and tonumber(goal.map) and tonumber(goal.x) and tonumber(goal.y)) then return false end
+	return Nav.SetTarget(goal.map, goal.x, goal.y, label, goal.f, nil, goal.z)
 end
 function Nav.ClearTarget() record("ClearTarget"); uistub.target = nil end
 -- Drops a point picked by hand: the Engine's waypoint is the target again.
@@ -925,7 +931,7 @@ function uistub.complete()
 end
 
 function uistub.goal(s, g) return guide.steps[s].goals[g] end
-function uistub.update() Polestar.Fire("STEP_UPDATED", current) end
+function uistub.update() Polestar.Fire("STEP_UPDATED", current); stub.advance(0.02) end
 
 -- Frames the UI created so far.
 function uistub.frameCount() return #stub.frames end
