@@ -1992,7 +1992,7 @@ GF.Part(function(GF)
 				return
 			end
 			if fix then
-				ns.Set("behavior.skipGrey", false)
+				ns.Set(fix == "chainOnly" and "behavior.chainOnly" or "behavior.skipGrey", false)
 				return
 			end
 			if self.psRoom then
@@ -3972,7 +3972,7 @@ GF.Part(function(GF)
 			local l = addLine("leftOut", "skip", "textMuted", string.format(L["%d left out here"], #outList), nil, L["Left out here"], open)
 			l.psOut = outList
 			if open then
-				local grey = false
+				local grey, chainOnly = false, false
 				for k, o in ipairs(outList) do
 					local kind = o.fix and o.fix.kind
 					local action = kind == "chain" and L["Guide me"] or kind == "unskip" and L["Unskip it"]
@@ -3983,10 +3983,17 @@ GF.Part(function(GF)
 					il.Chevron:SetTexture(Theme.Media("chevron-right"))
 					il.Chevron:SetShown(not not action)
 					grey = grey or kind == "skipGrey"
+					chainOnly = chainOnly or kind == "chainOnly"
 				end
 				if grey then
 					local fl = addLine("leftOutFix", "skip", "accent", "|c" .. Theme.Hex("accent") .. L["Turn off Skip grey quests"] .. "|r", nil, L["Skip grey quests"], false)
-					fl.psOutFix = true
+					fl.psOutFix = "skipGrey"
+					fl.Chevron:SetTexture(Theme.Media("chevron-right"))
+				end
+				-- Prerequisites (Engine Own.chainOnlyIn): the whole guide back.
+				if chainOnly then
+					local fl = addLine("leftOutChainFix", "skip", "accent", "|c" .. Theme.Hex("accent") .. L["Turn off Prerequisites"] .. "|r", nil, L["Prerequisites"], false)
+					fl.psOutFix = "chainOnly"
 					fl.Chevron:SetTexture(Theme.Media("chevron-right"))
 				end
 			end
