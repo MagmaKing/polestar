@@ -411,3 +411,45 @@ test('only the route setting appears beside the gear integration when installed'
 		}
 	}
 });
+
+test('the zone filter hides wish list stops outside the zone without forgetting pins or exclusions', () => {
+	const [here, selected, missing, left, reset] = run(`${START}
+F.Pin(7101, true)
+F.SetZoneFilter("current")
+stub.advance(1)
+emit({ route(), F.Pinned() })
+F.SetZoneFilter(9002)
+stub.advance(1)
+emit(route())
+w.inInstance = true
+F.SetZoneFilter("current")
+stub.advance(1)
+emit({ route(), F.Pinned() })
+w.inInstance = false
+F.LeaveOut(7101, true)
+F.SetZoneFilter("all")
+stub.advance(1)
+emit({ route(), F.LeftOut() })
+F.BringBack()
+stub.advance(1)
+emit(route())`);
+	assert.deepEqual(here, ['', 7101]);
+	assert.equal(selected, pickupLine);
+	assert.deepEqual(missing, ['', 7101]);
+	assert.deepEqual(left, ['', [7101]]);
+	assert.equal(reset, pickupLine);
+});
+
+test('filtering by zone keeps the wish list note on a matching held quest', () => {
+	const [here, selected] = run(`
+w.accept(7101, { { text = "Errand: 0/1", required = 1 } }, "Merrow's Errand")
+${START}
+F.SetZoneFilter("current")
+stub.advance(1)
+emit(route())
+F.SetZoneFilter(9002)
+stub.advance(1)
+emit(route())`);
+	assert.equal(here, '');
+	assert.match(selected, /^7101\|held\|.*For your wish list: Wish Item 8101$/);
+});

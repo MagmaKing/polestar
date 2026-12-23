@@ -135,6 +135,23 @@ local function zoneMenu(anchor)
 	if #items > 0 then W.ShowMenu(anchor, items, { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -4, short = true }) end
 end
 
+local function filterMenu(anchor)
+	local zf = Free.ZoneFilter()
+	local items = {
+		{ text = L["All zones"], icon = "icon-freemode", checked = zf == "all", onClick = function() Free.SetZoneFilter("all") end },
+		{ text = L["Current zone"], icon = "icon-goto", checked = zf == "current", onClick = function() Free.SetZoneFilter("current") end },
+	}
+	local zones = Free.Zones()
+	if #zones > 0 then
+		items[#items + 1] = { separator = true }
+		for _, z in ipairs(zones) do
+			items[#items + 1] = { text = format("%s (%d)", z.name, #z.quests), checked = zf == z.zone,
+				onClick = function() Free.SetZoneFilter(z.zone) end }
+		end
+	end
+	W.ShowMenu(anchor, items, { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -4, current = true })
+end
+
 ---------------------------------------------------------------------------
 -- A quest's facts for its row and tooltip
 ---------------------------------------------------------------------------
@@ -337,6 +354,9 @@ function P.Build(parent, shell)
 	parts.Near = segment(L["Nearest first"], "near")
 	parts.XP = segment(L["Most XP a minute first"], "xp")
 	parts.Rule = oneLine(W.Text(body, "small", "textDim"))
+	parts.ZoneLabel = oneLine(W.Text(body, "label", "textDim"))
+	parts.ZoneLabel:SetText(L["Zone"])
+	parts.ZoneFilter = W.Button(body, L["All zones"], function(self) filterMenu(self) end, { height = SEG_H })
 
 	-- The hand-in card, an action tile (the Skin API's `tile`): the finished
 	-- quests' count, the trip's time, Route.
@@ -373,7 +393,6 @@ function P.Build(parent, shell)
 	parts.EmptyTitle = W.Text(body, "display", "text")
 	parts.EmptyTitle:SetText(L["No quests to lead to"])
 	parts.EmptyNote = wrapped(W.Text(body, "note", "textDim"))
-	parts.EmptyNote:SetText(L["Pick up quests and Free mode leads you to them."])
 
 	-- The quests left out, and the quick actions that leave out many at once.
 	parts.OutH = foldHeader(L["Left out"])
@@ -580,8 +599,15 @@ local function layOrder(x, y, pick)
 	end
 	parts.Rule:SetText(Free.PickRule(pick))
 	at(parts.Rule, x, y + SEG_H + 8)
-	shown.pick, shown.rule = pick, parts.Rule:GetText()
-	return y + SEG_H + 8 + 14
+	local zy = y + SEG_H + 8 + 20
+	parts.ZoneLabel:ClearAllPoints()
+	parts.ZoneLabel:SetPoint("LEFT", body, "TOPLEFT", x, -(zy + SEG_H / 2))
+	parts.ZoneLabel:Show()
+	local zx = x + math.ceil(W.TextWidth(parts.ZoneLabel)) + 14
+	W.SetButtonText(parts.ZoneFilter, Free.ZoneFilterLabel())
+	at(parts.ZoneFilter, zx, zy)
+	shown.pick, shown.rule, shown.zoneFilter = pick, parts.Rule:GetText(), Free.ZoneFilter()
+	return zy + SEG_H
 end
 
 -- The hand-in card at y, while quests are finished -> the y under it.
@@ -764,6 +790,7 @@ local function layQuests(on, route, quests, ready, y, width)
 	y = y + 34
 	if #route == 0 then
 		at(parts.EmptyTitle, PAD, y)
+		parts.EmptyNote:SetText(Free.EmptyText())
 		parts.EmptyNote:SetWidth(width)
 		at(parts.EmptyNote, PAD, y + 30)
 		y = y + 30 + parts.EmptyNote:GetStringHeight() + 20
@@ -854,7 +881,9 @@ end
 ---------------------------------------------------------------------------
 
 function P.Refresh()
-	if root and root:IsVisible() then P.Render() end
+	if not (root and root:IsVisible()) then return end
+	-- The sidebar shows the filtered count too.
+	if UI.Picker and UI.Picker.Render then UI.Picker.Render() else P.Render() end
 end
 
 -- The quest log's bursts make one draw.
@@ -871,6 +900,9 @@ end
 for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN" }) do
 	ns.RegisterEvent(event, later)
 end
+ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", function()
+	if Free.ZoneFilter() == "current" then later() end
+end)
 ns.On("TABS_CHANGED", later)
 ns.On("FREE_CHANGED", P.Refresh)
 ns.On("FREE_MODE", later)

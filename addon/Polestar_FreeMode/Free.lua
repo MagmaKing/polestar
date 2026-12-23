@@ -448,9 +448,11 @@ local function insideOf()
 	end
 end
 
-local function questRow(q, from, p, details)
+local function questRow(q, from, p, details, filter)
 	local C, K = Codex(), ns.Compat
 	local rec = C and C.Quest(q)
+	-- Reject other zones before pricing rewards or estimating a walk.
+	if filter and rec and rec.zone and rec.zone ~= filter then return nil end
 	local title = K.GetQuestTitle(q) or (rec and rec.title) or ("#" .. q)
 	local ready = K.IsQuestReadyForTurnIn(q) and true or false
 	local banked = ready and bankedItems(rec) or nil
@@ -560,6 +562,8 @@ local function questRow(q, from, p, details)
 			row.place, row.travel = best, walk(from, best) or bestD
 		end
 	end
+	-- With no quest zone, use the next stop when it is known.
+	if filter and not (rec and rec.zone) and not (row.place and row.place.map == filter) then return nil end
 	return row
 end
 
@@ -935,6 +939,40 @@ local function fillWorth(...)
 	end
 end
 
+-- Zone filter (#5535): "all" (default) | "current" | <mapID>.
+function Free.ZoneFilter()
+	local v = saved().zoneFilter
+	if v == "current" or type(v) == "number" then return v end
+	return "all"
+end
+
+-- The best map can be a cave or town. Compat climbs to the zone and
+-- checks for secret values even when the player has no coordinates.
+local function filterZone()
+	local v = Free.ZoneFilter()
+	if v == "current" then return ns.Compat.GetUnitZone("player") end
+	return v
+end
+
+local function zoneName(map)
+	return ns.Compat.MapName(map) or (L["Unknown zone"] .. " (" .. map .. ")")
+end
+
+function Free.ZoneFilterLabel()
+	local v = Free.ZoneFilter()
+	if v == "all" then return L["All zones"] end
+	if v == "current" then
+		local map = filterZone()
+		return map and format(L["Current zone (%s)"], zoneName(map)) or L["Current zone"]
+	end
+	return zoneName(v)
+end
+
+function Free.EmptyText()
+	if Free.ZoneFilter() == "all" then return L["Pick up quests and Free mode leads you to them."] end
+	return format(L["No quests match the zone filter (%s). Try another zone or show all zones."], Free.ZoneFilterLabel())
+end
+
 function Free.Steps(from)
 	from = from or ns.PlayerPoint()
 	worldAt = {}
@@ -942,14 +980,18 @@ function Free.Steps(from)
 	local f, p = saved(), Lookup.PlayerInfo()
 	local details = ns.Get("free.details") and true or false
 	local skip = skippedQuests()
+	local map = filterZone()
+	local all = map == "all"
 	local rows, skipped = {}, {}
 	local ids = Wish and Wish.Items()
 	local logRows = ids and #ids > 0 and {} or nil
 	for _, q in ipairs(heldQuests()) do
-		if not f.out[q] then
-			local r = questRow(q, from, p, details)
-			if logRows then logRows[q] = r end
-			if skip[q] and q ~= f.pin then skipped[#skipped + 1] = r else rows[#rows + 1] = r end
+		if not f.out[q] and map then
+			local r = questRow(q, from, p, details, not all and map)
+			if r then
+				if logRows then logRows[q] = r end
+				if skip[q] and q ~= f.pin then skipped[#skipped + 1] = r else rows[#rows + 1] = r end
+			end
 		end
 	end
 	local previous = pickups
@@ -957,9 +999,12 @@ function Free.Steps(from)
 	if logRows then
 		local picks
 		picks, pickups = Wish.Rows(ids, from, p, logRows, prereqsDone, pickupRow)
+		-- Filter the stop at its giver, keeping all eligible pick-ups in
+		-- pickups so a change of zone never clears a pin or an exclusion.
 		for _, r in ipairs(picks) do
 			local q = r.quest
-			if not f.out[q] then
+			local giver = r.place or r.step.goals[1]
+			if not f.out[q] and (all or giver.map == map) then
 				if skip[q] and q ~= f.pin then skipped[#skipped + 1] = r else rows[#rows + 1] = r end
 			end
 		end
@@ -990,7 +1035,7 @@ function Free.Steps(from)
 	for _, r in ipairs(rows) do
 		if r.place then placed = true break end
 	end
-	if not placed and ns.Get("free.hints") and not Free.Maxed() then
+	if all and not placed and ns.Get("free.hints") and not Free.Maxed() then
 		local current = hint.level == p.level and hint.faction == p.faction
 		local h = current and hintStep(from)
 		if h then
@@ -1025,7 +1070,7 @@ function Free.Steps(from)
 		info.skipped[#steps] = true
 	end
 	if #steps == 0 then
-		steps[1] = { title = L["Free mode"], goals = { { t = "note", text = L["Pick up quests and Free mode leads you to them."] } } }
+		steps[1] = { title = L["Free mode"], goals = { { t = "note", text = Free.EmptyText() } } }
 	end
 	info.first = first and first.quest or nil
 	return steps, info
@@ -1130,7 +1175,8 @@ end
 -- how group quests are ordered and which quests a party member has too.
 local function signature()
 	local K, f = ns.Compat, saved()
-	local parts = { pick(), tostring(f.pin), tostring(ns.Compat.GetPlayerLevel and K.GetPlayerLevel() or ""),
+	local parts = { pick(), tostring(f.pin), tostring(f.zoneFilter), tostring(filterZone() or ""),
+		tostring(K.GetPlayerLevel and K.GetPlayerLevel() or ""),
 		tostring((ns.PlayerPoint() or {}).map), ns.Get("free.hints") and "h" or "", ns.Get("free.details") and "d" or "", tostring(hint.level),
 		tostring(ns.Get("free.group")), tostring(K.GetPlayerFaction()), tostring(hint.faction) }
 	local ids = Wish and Wish.Items()
@@ -1556,7 +1602,7 @@ function Free.Quests()
 			title = K.GetQuestTitle(q) or (rec and rec.title) or ("#" .. q),
 			level = K.GetQuestLevel(q) or (rec and rec.level),
 			zone = rec and rec.zone or nil,
-			zoneName = rec and rec.zone and K.MapName(rec.zone) or nil,
+			zoneName = rec and rec.zone and zoneName(rec.zone) or nil,
 			ready = ready,
 			group = not ready and (groupKind(q, rec)) or nil,
 			out = f.out[q] and true or false,
@@ -1635,6 +1681,14 @@ function Free.LeaveOutGroup()
 	leaveOutAll(list)
 end
 
+function Free.SetZoneFilter(v)
+	local nextVal = (v == "current" or type(v) == "number") and v or nil
+	local f = saved()
+	if f.zoneFilter == nextVal then return end
+	f.zoneFilter = nextVal
+	changed()
+end
+
 ---------------------------------------------------------------------------
 -- The guide window's rows (UI/GuideFrameMenu.lua, UI/GuideFrame.lua)
 ---------------------------------------------------------------------------
@@ -1644,6 +1698,7 @@ end
 -- the menu kept open and the row relabelled), the quests left out, and Turn
 -- off Free mode (the guide it goes back to in its tooltip).
 function Free.MenuItems()
+	if ns.LiteMode and ns.LiteMode() then return {} end
 	if not Free.IsOn() then
 		return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
 			onClick = function() Free.Toggle() end } }
@@ -1663,6 +1718,10 @@ function Free.MenuItems()
 			onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end },
 		order,
 	}
+	if Free.ZoneFilter() ~= "all" then
+		items[#items + 1] = { text = format(L["Zone: %s"], Free.ZoneFilterLabel()), icon = "icon-goto",
+			tip = L["Click to show all zones again."], onClick = function() Free.SetZoneFilter("all") end }
+	end
 	local out = Free.LeftOut()
 	if #out > 0 then
 		items[#items + 1] = { text = format(L["Bring back left-out quests (%d)"], #out), icon = "reset", onClick = Free.BringBack }
@@ -1690,7 +1749,28 @@ function Free.RowItems(q)
 end
 
 function Free.Command(arg)
-	arg = type(arg) == "string" and arg:lower():match("^%s*(%S*)") or ""
+	local raw = type(arg) == "string" and arg:lower() or ""
+	local rest
+	arg, rest = raw:match("^%s*(%S*)%s*(.-)%s*$")
+	if arg == "zone" and rest ~= "" then
+		if ns.LiteMode and ns.LiteMode() then return end
+		if rest == "all" then
+			Free.SetZoneFilter("all")
+		elseif rest == "here" or rest == "current" then
+			Free.SetZoneFilter("current")
+		else
+			local hit, matches = nil, 0
+			for _, z in ipairs(Free.Zones()) do
+				local name = z.name:lower()
+				if name == rest then hit, matches = z.zone, 1 break end
+				if name:find(rest, 1, true) then hit, matches = z.zone, matches + 1 end
+			end
+			if matches ~= 1 then return ns.Print(L["Enter a unique zone name from your quest log."]) end
+			Free.SetZoneFilter(hit)
+		end
+		ns.Print(format(L["Zone: %s"], Free.ZoneFilterLabel()))
+		return
+	end
 	if arg == "off" or arg == "back" then return Free.Stop() end
 	if arg == "balanced" then return Free.SetPick("balanced") end
 	if arg == "nearest" or arg == "near" then return Free.SetPick("near") end
@@ -1701,5 +1781,6 @@ function Free.Command(arg)
 		if not ok then Free.Say(why) end
 		return
 	end
+	if arg == "zone" then return end
 	Free.Toggle()
 end
