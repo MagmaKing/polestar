@@ -210,8 +210,11 @@ for (const c of FLOORS) {
 }
 
 test("Miner's Fortune targets the group below the lone high Overseer (#5717)", { skip }, () => {
-	const goal = compiled('forever/horde/02-the-barrens.guide').steps.flatMap((s) => s.goals).find((g) => g.item === 5097);
+	const goal = compiled('forever/horde/02-the-barrens.guide').steps.flatMap((s) => s.goals).find((g) => g.quest === 896 && g.item === 5097);
+	assert.ok(goal?.spots?.length, 'the emerald has spawn areas at Boulder Lode Mine');
+	assert.deepEqual(goal.fromNpcs.map((n) => n.npc).sort((a, b) => a - b), [3283, 3286, 9336]);
 	const camp = goal.spots.find((s) => s.x === 61.4 && s.y === 5.3);
+	assert.ok(camp && !camp.alt, 'the arrow can select the southern camp: ' + JSON.stringify(goal.spots));
 	assert.equal(camp.z, 89.8, JSON.stringify(goal.spots));
 });
 
