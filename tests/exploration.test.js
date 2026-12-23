@@ -167,7 +167,7 @@ test("#7191, #7192, #7193, #7194, #7195: Misty Shore, The Uplands, the Circles o
 	assert.match(guide, /explore 22\.15,79\.94 "Faldir's Cove" achievement 761 criteria 966\b/);
 });
 
-test("#7273, #7277, #7278, #7280: Eastern Plaguelands lists the 22 areas Explore Eastern Plaguelands counts, not New Avalon, and Zul'Mashar, Quel'Lithien Lodge and The Infectis Scar aim at the reported spots", () => {
+test("#7273, #7277, #7278, #7280, #7282: Eastern Plaguelands lists the 22 areas Explore Eastern Plaguelands counts, not New Avalon, and Zul'Mashar, Quel'Lithien Lodge, The Infectis Scar and Blackwood Lake aim at the reported spots", () => {
 	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-45-60.guide'), 'utf8');
 	const steps = guide.slice(guide.indexOf('step Eastern Plaguelands (1/3)'));
 	assert.doesNotMatch(steps, /New Avalon/);
@@ -178,6 +178,8 @@ test("#7273, #7277, #7278, #7280: Eastern Plaguelands lists the 22 areas Explore
 	assert.match(steps, /explore 44\.89,16\.18 "Quel'Lithien Lodge" live achievement 771 criteria 1099\b/);
 	// #7280: west of its map art altogether, where the client names it.
 	assert.match(steps, /explore 42\.64,62\.93 "The Infectis Scar" live achievement 771 criteria 1092\b/);
+	// #7282: west of its hit rect, inside its art.
+	assert.match(steps, /explore 44\.34,43\.75 "Blackwood Lake" live achievement 771 criteria 1095\b/);
 });
 
 test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
