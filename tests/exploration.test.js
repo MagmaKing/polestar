@@ -167,6 +167,15 @@ test("#7191, #7192, #7193, #7194, #7195: Misty Shore, The Uplands, the Circles o
 	assert.match(guide, /explore 22\.15,79\.94 "Faldir's Cove" achievement 761 criteria 966\b/);
 });
 
+test("#7273, #7277: Eastern Plaguelands lists the 22 areas Explore Eastern Plaguelands counts, not New Avalon, and Zul'Mashar aims at the reported spot", () => {
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-45-60.guide'), 'utf8');
+	const steps = guide.slice(guide.indexOf('step Eastern Plaguelands (1/3)'));
+	assert.doesNotMatch(steps, /New Avalon/);
+	assert.equal([...steps.matchAll(/^ {2}explore .* achievement 771 criteria \d+\b/gm)].length, 22);
+	// #7277: west of its hit rect, inside its art, where the client names it.
+	assert.match(steps, /explore 56\.3,16\.77 "Zul'Mashar" live achievement 771 criteria 1097\b/);
+});
+
 test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
 	const guide = (band) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', band + '.guide'), 'utf8');
 	const early = guide('kalimdor-1-30');

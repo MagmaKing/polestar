@@ -8,17 +8,19 @@ zone map 1415
 
 # Every discoverable area of The Hinterlands, Searing Gorge, Burning Steppes,
 # Deadwind Pass, Blasted Lands, Western Plaguelands, Eastern Plaguelands (78 map
-# overlays), for both factions. Each `explore` point is the centre of the area's
-# map overlay hit rect in the Forever client's tables (WorldMapOverlay,
-# UiMapXMapArt, UiMap, AreaTable via wago.tools, build 1.60.1.70338), in the
-# map's live frame (written `live` where Forever moved the map or added it, else
-# the Era frame it equals); area levels are AreaTable.ExplorationLevel; flight
-# masters come from data/forever/travel.json. Zone order and travel lines are
-# tools/lib/exploration/spec.js; inside a zone the areas are a shortest tour
-# from where you arrive towards the next zone. Only the areas a zone's Explore
-# achievement counts are listed (the Legacy Explorer challenge: Achievement,
-# CriteriaTree, Criteria), each with its criterion (`achievement <id> criteria
-# <criterion id>`) and the other areas that criterion takes, written "A / B".
+# overlays), for both factions. An `explore` point uses a recorded discovery
+# location where one is specified in data/exploration-points.json, otherwise the
+# centre of the area's map overlay hit rect in the Forever client's tables
+# (WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable via wago.tools, build
+# 1.60.1.70338), in the map's live frame (written `live` where Forever moved the
+# map or added it, else the Era frame it equals); area levels are
+# AreaTable.ExplorationLevel; flight masters come from data/forever/travel.json.
+# Zone order and travel lines are tools/lib/exploration/spec.js; inside a zone
+# the areas are a shortest tour from where you arrive towards the next zone.
+# Only the areas a zone's Explore achievement counts are listed (the Legacy
+# Explorer challenge: Achievement, CriteriaTree, Criteria), each with its
+# criterion (`achievement <id> criteria <criterion id>`) and the other areas
+# that criterion takes, written "A / B".
 
 step The Hinterlands (1/2)
   zone The Hinterlands
@@ -144,7 +146,7 @@ step Eastern Plaguelands (1/3)
   explore 53.8,74 "Lake Mereldar" live achievement 771 criteria 1089
   explore 68.4,76.4 "Tyr's Hand" live achievement 771 criteria 1090
   explore 84.3,41.5 "The Noxious Glade" live achievement 771 criteria 1093
-  explore 73.1,14.6 "Zul'Mashar" live achievement 771 criteria 1097
+  explore 56.3,16.77 "Zul'Mashar" live achievement 771 criteria 1097
 
 step Eastern Plaguelands (2/3)
   zone Eastern Plaguelands
