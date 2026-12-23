@@ -281,8 +281,16 @@ function Own.chainPast(q)
 	Own.pastGen[q], Own.pastVal[q] = stamp, found
 	return found or nil
 end
+Own.chainRevision, Own.leadinsSeen = 0, {}
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_REMOVED" }) do
-	ns.RegisterEvent(event, function() Own.logStamp = Own.logStamp + 1 end)
+	ns.RegisterEvent(event, function(_, a, b)
+		Own.logStamp = Own.logStamp + 1
+		local q = Compat().Readable(a)
+		if event == "QUEST_ACCEPTED" and type(b) == "number" then q = Compat().Readable(b) end
+		if type(q) ~= "number" then return end
+		Own.chainRevision = Own.chainRevision + 1
+		Own.leadinsSeen[q] = event
+	end)
 end
 
 -- First blocking prerequisite of an `accept` the character still lacks, or
@@ -736,7 +744,6 @@ end
 
 -- Keep one plan per steps table. Reuse it until the quest log, eligibility
 -- or route changes. A held quest needs its hand-in, never its own lead-ins.
-Own.chainRevision = 0
 function Own.chainOnlyNeeds(g, level)
 	local chain = Own.chainOf(g, true)
 	if chain.level == level and chain.revision == Own.chainRevision then return chain.needs end
@@ -21858,7 +21865,10 @@ end
 function Own.hereChanged() Own.hereDirty = true end
 -- A rank can unlock a pickup without moving the live step.
 for _, event in ipairs({ "UPDATE_FACTION", "CHAT_MSG_COMBAT_FACTION_CHANGE" }) do
-	ns.RegisterEvent(event, function() if Own.hereRep then Own.hereDirty = true end end)
+	ns.RegisterEvent(event, function()
+		Own.chainRevision = Own.chainRevision + 1
+		if Own.hereRep then Own.hereDirty = true end
+	end)
 end
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(event, Own.hereChanged)
@@ -24926,6 +24936,7 @@ end
 -- own read skills changed rank or cap.
 for _, event in ipairs({ "SKILL_LINES_CHANGED", "CHAT_MSG_SKILL" }) do
 	ns.RegisterEvent(event, function()
+		Own.chainRevision = Own.chainRevision + 1
 		if Own.hereSkill then Own.hereDirty = true end
 		Own.nonTickDirty = true
 		Own.requestTickUpdate("skill")
@@ -26056,7 +26067,6 @@ end
 -- the way to one of them, in any guide, plans that tab again (Own.replan)
 -- once the quest log shows it, so the chain is back without reopening it.
 -- Own.leadinsSeen: quests taken, handed in or abandoned since the last log update.
-Own.leadinsSeen = {}
 function Own.leadsTo(g, seen)
 	if not Own.leveling(g) then return false end
 	-- An abandon can restore a hidden chain even after the last hidden
@@ -26099,19 +26109,6 @@ function Own.replanLeadins()
 		if Own.leadsTo(t.guide, seen) then ids[#ids + 1] = t.guide.id end
 	end
 	for _, id in ipairs(ids) do Own.replan(id) end
-end
-
-for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_REMOVED" }) do
-	ns.RegisterEvent(event, function(_, a, b)
-		local q = Compat().Readable(a)
-		if event == "QUEST_ACCEPTED" and type(b) == "number" then q = Compat().Readable(b) end
-		if type(q) ~= "number" then return end
-		Own.chainRevision = Own.chainRevision + 1
-		Own.leadinsSeen[q] = event
-	end)
-end
-for _, event in ipairs({ "SKILL_LINES_CHANGED", "CHAT_MSG_SKILL", "UPDATE_FACTION" }) do
-	ns.RegisterEvent(event, function() Own.chainRevision = Own.chainRevision + 1 end)
 end
 
 -- Guide `id` takes `steps` in place and for the session (Polestar.API.
