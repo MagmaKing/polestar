@@ -118,11 +118,13 @@ emit(F.ZoneFilterLabel())`);
 test('a bare zone order or an ambiguous name cannot silently change the filter', () => {
 	const [bare, partial] = run(`
 F.SetZoneFilter("current")
+local printed = false
+Polestar.Print = function() printed = true end
 F.Command("zone")
-emit(F.ZoneFilter())
+emit({ F.ZoneFilter(), printed })
 F.Command("zone e")
 emit(F.ZoneFilter())`);
-	assert.deepEqual([bare, partial], ['current', 'current']);
+	assert.deepEqual([bare, partial], [['current', false], 'current']);
 });
 
 test('the menu and filter command stay out of Lite mode after the folder loads', () => {
