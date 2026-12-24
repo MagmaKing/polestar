@@ -1705,3 +1705,8 @@ test('End of the Dark Horde (84377) hands in only to Master Mathias Shaw (332) (
 	assert.equal(set.races, 4294967373);
 	assert.deepEqual(set.end, { npc: [332], object: [] });
 });
+
+// MagmaKing (#7311): Learn Fishing led to 47.51,62.5, about 5 yd from the fishing trainer on the shore of Crystal Lake.
+test('Lee Brown stands on the shore of Crystal Lake where players meet him (#7311)', () => {
+	assert.deepEqual(corrections.npcs[1651]?.set?.spawns, { 1429: { f: 'e', pts: [[47.61, 62.32]] } });
+});

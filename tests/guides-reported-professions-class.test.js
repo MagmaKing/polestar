@@ -1781,3 +1781,12 @@ test('Dungeon Set 2 (#7010): Blackrock Depths steps point at the BRD portal, not
 		}
 	}
 });
+
+test('#7311: Learn Fishing leads to Lee Brown on the shore of Crystal Lake', { skip: skip || needs('professions.json') }, () => {
+	const spot = { map: 1429, x: 47.61, y: 62.32 };
+	const lee = goals('forever/professions/fishing-cooking.guide')
+		.filter(({ goal }) => goal.t === 'train')
+		.flatMap(({ goal }) => (goal.candidates || []).filter((c) => c.npc === 1651));
+	assert.ok(lee.length, 'Lee Brown teaches Fishing');
+	for (const c of lee) assert.ok(yards(c, spot) < 1, `Lee Brown at ${c.x},${c.y}`);
+});

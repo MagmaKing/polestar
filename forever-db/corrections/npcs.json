@@ -15,6 +15,27 @@
 		],
 		"note": "Ian Strom, the rogue trainer in Booty Bay, serves both sides. The merged data had no faction for him, so he was left out of every `train class` candidate set and Core/ClassTrainers.lua (#1357 sweep)."
 	},
+	"1651": {
+		"set": {
+			"spawns": {
+				"1429": {
+					"f": "e",
+					"pts": [[47.61, 62.32]]
+				}
+			}
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#7311: MagmaKing stood at the right spot and marked 47.61,62.32 (client 1.60.1.71619)"
+			},
+			{
+				"kind": "cmangos",
+				"ref": "creature spawn of 1651, map 0 at -9382.1,-117.0,59 (47.61,62.32 on map 1429)"
+			}
+		],
+		"note": "Lee Brown, the fishing trainer on the shore of Crystal Lake, stands at Elwynn Forest 47.61,62.32 (map 1429). The guides had him at 47.51,62.5, about 5 yards away, so Learn Fishing led beside him (#7311). His single spawn in forever-db/data/spawn.jsonl (-9382, -117, 59) is the same spot."
+	},
 	"1738": {
 		"addSpawns": {
 			"1420": {
